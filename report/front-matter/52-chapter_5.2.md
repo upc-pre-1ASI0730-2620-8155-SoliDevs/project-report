@@ -55,7 +55,7 @@ Durante este Sprint, el equipo trabajó de manera colaborativa en la construcci�
   <img src="../assets/jira/product-backlog-5.png">
 </div>
 
-A continuación, se detallan las User Stories priorizadas y las tareas asociadas:
+Cada historia se descompuso en tareas de ingeniería de 4 a 8 horas, vinculadas con los commits que las implementaron (sección 5.2.3.4). A continuación, se detallan las User Stories priorizadas y sus tareas:
 
 | US Id | Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
 |------|------|--------|------------|------------|-------------------|-------------|--------|
@@ -212,7 +212,7 @@ El objetivo de este sprint backlog 2 fue designar las tareas de implementación 
 
 Durante este Sprint, el equipo trabajó de manera colaborativa y en paralelo —un responsable líder por contexto—, garantizando que el flujo completo de atención quedara operativo e integrado a través del bus de eventos.
 
-A continuación, se detallan las User Stories priorizadas y las tareas asociadas:
+Cada historia se descompuso en tareas de ingeniería de 4 a 8 horas, vinculadas con los commits que las implementaron (sección 5.2.3.4). A continuación, se detallan las User Stories priorizadas y sus tareas:
 
 | US Id | Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
 |------|------|--------|------------|------------|-------------------|-------------|--------|
@@ -470,30 +470,49 @@ URL del tablero: https://webwarriors-aquanetix-202610.atlassian.net/jira/softwar
 
 Las User Stories de la tabla usan los mismos identificadores del Product Backlog de la sección 3.3; las tareas técnicas de despliegue, versionado y documentación no dependen de una User Story en particular.
 
-A continuación, se detallan las User Stories priorizadas y las tareas asociadas:
+Cada historia se descompuso en tareas de ingeniería de 4 a 8 horas, vinculadas con los commits que las implementaron (sección 5.2.3.4). A continuación, se detallan las User Stories priorizadas y sus tareas:
 
 | US Id | Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
 |------|------|--------|------------|------------|-------------------|-------------|--------|
-| US-50 | Endpoint de generación de token | T-01 | Implementar el bounded context IAM | Agregados User y Session, servicios de comando y consulta, hashing y tokens JWT | 6 | Hernan Huayta | Done |
-| US-40 | Autenticación del personal | T-02 | Exponer login y registro de personal con RBAC | UsersController y fachada REST con roles; sesiones para el cliente web | 5 | Hernan Huayta | Done |
-| US-51 | Contratación de plan institucional | T-03 | Implementar el bounded context Subscription | Agregados Subscription e Institution, portal de pago simulado, planes y checkout | 5 | Hernan Huayta | Done |
-| US-46 | Endpoint de cálculo de prioridad | T-04 | Implementar el motor NT-158 en el backend | NT158Engine con tabla normativa y agregado Classification con estados | 5 | Hernan Huayta | Done |
-| US-47 | Endpoint de confirmación de triaje | T-05 | Exponer /triage-classifications | ClassificationsController con creación, consulta por episodio y transiciones de estado | 4 | Hernan Huayta | Done |
-| US-49 | Endpoint de transmisión de alertas | T-06 | Implementar el dominio Alerting | Agregado Alert con métrica, nivel y estado; comandos de ciclo de vida | 4 | Nicolás Castro | Done |
-| US-29 | Auditoría de alertas emitidas | T-07 | Exponer /alerts con CRUD completo | AlertsController, recursos de entrada y assemblers; consultas de alertas activas en memoria | 5 | Nicolás Castro | Done |
-| US-30 | Recomendación de especialidad | T-08 | Implementar SpecialtyRules y catálogo | Reglas clínicas US30-US33, catálogo de dieciséis síntomas y semilla de especialidades | 4 | Hernan Huayta | Done |
-| US-31 | Asignación a consultorio | T-09 | Exponer derivaciones y comprobantes | Referrals con especialidad por nombre, síntoma e institución; vouchers persistidos | 5 | Hernan Huayta | Done |
-| US-44 | Endpoint de registro de paciente | T-10 | Exponer pacientes y episodios desde el backend | PatientRegistration con perfiles temporales, regularización y episodios con signos confirmados | 5 | Enrique Ochoa | Done |
-| US-45 | Endpoint captura de signos vía IoT | T-11 | Implementar el bounded context Devices | Agregado Device con estado online, vínculo a episodio e institución | 5 | Enrique Ochoa y Mitchell Adriano | Done |
-| US-45 | Endpoint captura de signos vía IoT | T-12 | Exponer CRUD de dispositivos con registro del frontend | DevicesController con create/put/delete alineados al record del cliente web | 4 | Enrique Ochoa | Done |
-| US-44 | Endpoint de registro de paciente | T-13 | Reconectar Patient Registration al API | Assemblers de paciente y episodio, sincronía de estados start-triage y referred, errores de validación | 5 | Enrique Ochoa | Done |
-| US-45 | Endpoint captura de signos vía IoT | T-14 | Alinear contratos de signos vitales y estados | Vitales persistidos en el episodio, estados Assigned/Confirmed y normalización RTDB acotada | 4 | Hernan Huayta | Done |
-| US-28 | Escalamiento de paciente crítico | T-15 | Ajustar la UX del centro de alertas | Reconocimiento directo sin confirmación; escalamiento con modal a Trauma Shock | 2 | Hernan Huayta | Done |
-| — | Tarea técnica: despliegue de la solución | T-16 | Contenedor Docker y despliegue en Render | Dockerfile multi-etapa .NET 10, Scalar público, base MySQL gestionada en Aiven | 4 | Hernan Huayta | Done |
-| — | Tarea técnica: despliegue de la solución | T-17 | Redesplegar la Web Application en Firebase | .env.production apuntando al API desplegada y verificación E2E del stack público | 3 | Hernan Huayta | Done |
-| — | Tarea técnica: versionado del backend | T-18 | CHANGELOG y tags por versión | Semver 0.1.0→1.0.0, un tag anotado por merge a develop y changelog del release | 3 | Hernan Huayta | Done |
-| — | Tarea técnica: documentación de servicios | T-19 | Documentar endpoints por bounded context | Tabla de servicios del sprint y ADRs del frontend (001-010) | 3 | Nicolás Castro y Enrique Ochoa | Done |
-| US-04 | Planes de suscripción | T-20 | Actualizar la Landing Page hacia el producto desplegado | CTAs por rol en el hero, eliminación del checkout legacy, planes de prueba enlazados al registro del app desplegada | 3 | Hernan Huayta | Done |
+| US-40 | Autenticación del personal | T-01 | Dominio IAM | Agregados User, Session y PatientSession, comandos y eventos de dominio | 6 | Hernan Huayta | Done |
+| US-50 | Endpoint de generación de token | T-02 | Servicios de autenticación | Sign-in del personal y del paciente, hashing BCrypt y emisión de JWT | 6 | Hernan Huayta | Done |
+| US-40 | Autenticación del personal | T-03 | API de IAM | Controladores auth, sessions y users; middleware de autorización por rol | 5 | Hernan Huayta | Done |
+| US-51 | Contratación de plan institucional | T-04 | Dominio Subscription | Agregados Subscription, Institution y Plan; puerto IPaymentGateway | 5 | Hernan Huayta | Done |
+| US-51 | Contratación de plan institucional | T-05 | Persistencia de suscripciones | Repositorios EF Core, SimulatedPaymentGateway y semilla de planes | 4 | Hernan Huayta | Done |
+| US-52 | Renovación y estado de la suscripción | T-06 | API de suscripciones | Endpoints de instituciones, planes, suscripciones, renovación y auto-cargo | 5 | Hernan Huayta | Done |
+| US-19 | Sugerencia de nivel de prioridad | T-07 | Motor NT-158 | NT158Engine y value objects ETriageLevel, EClassificationState y VitalSignsSummary | 6 | Hernan Huayta | Done |
+| US-46 | Endpoint de cálculo de prioridad | T-08 | Agregado Classification | Comandos, eventos ClassificationConfirmed/Modified y repositorio | 5 | Hernan Huayta | Done |
+| US-47 | Endpoint de confirmación de triaje | T-09 | API de clasificaciones | ClassificationsController: sugerir, confirmar, modificar y consultas por episodio | 5 | Hernan Huayta | Done |
+| US-20 | Aprobación de prioridad sugerida | T-10 | Alineación con el cliente web | Estado Assigned y aprobación antes de confirmar la clasificación | 4 | Hernan Huayta | Done |
+| US-49 | Endpoint de transmisión de alertas | T-11 | Dominio Alerting | Agregado Alert con nivel, métrica y estado | 5 | Nicolás Castro | Done |
+| US-49 | Endpoint de transmisión de alertas | T-12 | Ciclo de vida de alertas | Comandos crear, reconocer, escalar y resolver; repositorio EF Core | 5 | Nicolás Castro | Done |
+| US-49 | Endpoint de transmisión de alertas | T-13 | API de alertas | AlertsController con recursos, assemblers y consulta de alertas activas | 5 | Nicolás Castro | Done |
+| US-27 | Reconocimiento de alerta | T-14 | Centro de alertas web | Reconocimiento directo y escalamiento con confirmación a Trauma Shock | 5 | Nicolás Castro | Done |
+| US-30 | Recomendación de especialidad | T-15 | Reglas de especialidad | SpecialtyRules (US30 a US33) y catálogo codificado de dieciséis síntomas | 5 | Hernan Huayta | Done |
+| US-30 | Recomendación de especialidad | T-16 | Catálogo de especialidades | Semilla de especialidades y endpoint de síntomas | 4 | Hernan Huayta | Done |
+| US-31 | Asignación a consultorio | T-17 | Dominio Specialty Assignment | Agregados Referral, Specialty y Voucher; comandos y eventos de dominio | 6 | Hernan Huayta | Done |
+| US-31 | Asignación a consultorio | T-18 | Servicio de derivaciones | SpecialtyAssignmentService y repositorios EF Core | 5 | Hernan Huayta | Done |
+| US-33 | Comprobante de derivación | T-19 | API de derivaciones | Endpoints de derivación, reasignación y comprobantes | 5 | Hernan Huayta | Done |
+| US-44 | Endpoint de registro de paciente | T-20 | Dominio Patient Registration | Agregados Patient y TriageEpisode, comandos, value objects y eventos | 6 | Enrique Ochoa | Done |
+| US-44 | Endpoint de registro de paciente | T-21 | Servicios de registro | Registro, perfil temporal, regularización de identidad y transiciones del episodio | 5 | Enrique Ochoa | Done |
+| US-44 | Endpoint de registro de paciente | T-22 | API de pacientes y episodios | PatientsController y TriageEpisodesController con recursos y assemblers | 5 | Enrique Ochoa | Done |
+| US-45 | Endpoint captura de signos vía IoT | T-23 | Dominio Devices | Agregados Device y VitalSignsReading; value object EDeviceType | 5 | Mitchell Adriano | Done |
+| US-45 | Endpoint captura de signos vía IoT | T-24 | Persistencia de dispositivos | Repositorios y configuración EF Core; lectura de signos vitales desde dispositivos | 5 | Mitchell Adriano | Done |
+| US-45 | Endpoint captura de signos vía IoT | T-25 | API de dispositivos | DevicesController y VitalSignsReadingsController alineados al record del cliente web | 4 | Enrique Ochoa | Done |
+| US-40 | Autenticación del personal | T-26 | BC IAM en el cliente | User, iamStore, IamApi, login, cuentas del personal y perfil | 6 | Hernan Huayta | Done |
+| US-53 | Acceso al portal según plan | T-27 | Acceso por institución | Suscripción por institución, guard de acceso, rol administrador y pantalla de suspensión | 5 | Hernan Huayta | Done |
+| US-51 | Contratación de plan institucional | T-28 | Registro self-service | Wizard de tres pasos, catálogo de planes y BaseEndpoint por inquilino | 6 | Enrique Ochoa | Done |
+| US-44 | Endpoint de registro de paciente | T-29 | Patient Registration sobre la API | Assemblers, gateways de paciente y episodio, sincronización de estados | 6 | Enrique Ochoa | Done |
+| US-44 | Endpoint de registro de paciente | T-30 | Swap del backend (ADR-010) | API REST como única fuente de verdad y entornos dev/prod separados | 6 | Hernan Huayta | Done |
+| US-44 | Endpoint de registro de paciente | T-31 | Correcciones de integración | Vitales persistidos en el episodio, clasificación vacía y alertas una sola vez | 4 | Enrique Ochoa | Done |
+| — | Tarea técnica: despliegue de la solución | T-32 | Contenedor y servicio en Render | Dockerfile multi-etapa .NET 10, servicio en Render y MySQL gestionado en Aiven | 6 | Hernan Huayta | Done |
+| — | Tarea técnica: despliegue de la solución | T-33 | Web application en Firebase | Hosting consumiendo el API desplegada y verificación E2E del stack público | 5 | Hernan Huayta | Done |
+| — | Tarea técnica: integración y versionado del backend | T-34 | Integración de bounded contexts | Integración de los siete contextos en develop y resolución de conflictos de Program.cs y AppDbContext | 5 | Hernan Huayta | Done |
+| — | Tarea técnica: integración y versionado del backend | T-35 | Release engineering | Gitflow por merge con tags anotados 0.1.0 a 1.0.0 y CHANGELOG del release | 4 | Hernan Huayta | Done |
+| — | Tarea técnica: documentación de servicios | T-36 | Documentación del cliente web | CHANGELOG del frontend y Architecture Decision Records 001 a 010 | 5 | Enrique Ochoa | Done |
+| — | Tarea técnica: documentación de servicios | T-37 | Documentación de la API | OpenAPI/Scalar por bounded context y tabla de servicios del sprint | 5 | Nicolás Castro | Done |
+| US-04 | Planes de suscripción | T-38 | Landing hacia el producto | CTAs por rol y planes de prueba enlazados al registro de la app desplegada | 4 | Nicolás Castro y Enrique Ochoa | Done |
+| — | Tarea técnica: evidencias del Sprint Review | T-39 | Evidencias del Sprint Review | Capturas de ejecución, despliegue y servicios del stack completo | 4 | Hernan Huayta | Done |
 
 #### 5.2.3.4. Development Evidence for Sprint Review
 
