@@ -484,10 +484,10 @@ Cada historia se descompuso en tareas de ingeniería de 4 a 8 horas, vinculadas 
 | US-46 | Endpoint de cálculo de prioridad | T-08 | Agregado Classification | Comandos, eventos ClassificationConfirmed/Modified y repositorio | 5 | Hernan Huayta | Done |
 | US-47 | Endpoint de confirmación de triaje | T-09 | API de clasificaciones | ClassificationsController: sugerir, confirmar, modificar y consultas por episodio | 5 | Hernan Huayta | Done |
 | US-20 | Aprobación de prioridad sugerida | T-10 | Alineación con el cliente web | Estado Assigned y aprobación antes de confirmar la clasificación | 4 | Hernan Huayta | Done |
-| US-49 | Endpoint de transmisión de alertas | T-11 | Dominio Alerting | Agregado Alert con nivel, métrica y estado | 5 | Nicolás Castro | Done |
-| US-49 | Endpoint de transmisión de alertas | T-12 | Ciclo de vida de alertas | Comandos crear, reconocer, escalar y resolver; repositorio EF Core | 5 | Nicolás Castro | Done |
-| US-49 | Endpoint de transmisión de alertas | T-13 | API de alertas | AlertsController con recursos, assemblers y consulta de alertas activas | 5 | Nicolás Castro | Done |
-| US-27 | Reconocimiento de alerta | T-14 | Centro de alertas web | Reconocimiento directo y escalamiento con confirmación a Trauma Shock | 5 | Nicolás Castro | Done |
+| US-49 | Endpoint de transmisión de incidentes | T-11 | Dominio Alerting | Agregado Alert con nivel, métrica y estado | 5 | Nicolás Castro | Done |
+| US-49 | Endpoint de transmisión de incidentes | T-12 | Ciclo de vida de alertas | Comandos crear, reconocer, escalar y resolver; repositorio EF Core | 5 | Nicolás Castro | Done |
+| US-49 | Endpoint de transmisión de incidentes | T-13 | API de alertas | AlertsController con recursos, assemblers y consulta de alertas activas | 5 | Nicolás Castro | Done |
+| US-27 | Reconocimiento de incidente | T-14 | Centro de alertas web | Reconocimiento directo y escalamiento con confirmación a Trauma Shock | 5 | Nicolás Castro | Done |
 | US-30 | Recomendación de especialidad | T-15 | Reglas de especialidad | SpecialtyRules (US30 a US33) y catálogo codificado de dieciséis síntomas | 5 | Hernan Huayta | Done |
 | US-30 | Recomendación de especialidad | T-16 | Catálogo de especialidades | Semilla de especialidades y endpoint de síntomas | 4 | Hernan Huayta | Done |
 | US-31 | Asignación a consultorio | T-17 | Dominio Specialty Assignment | Agregados Referral, Specialty y Voucher; comandos y eventos de dominio | 6 | Hernan Huayta | Done |
