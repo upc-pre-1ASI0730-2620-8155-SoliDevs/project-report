@@ -1,23 +1,45 @@
-@startuml
-title Database Diagram - Bounded Context: Vital Signs Capture
+@startuml erd_vitals
+title Database Diagram - Bounded Context: Devices (Vital Signs Capture)
 hide circle
 skinparam linetype ortho
+left to right direction
 
-entity "episodes" as episodes {
-  * id : VARCHAR(20) <<PK>>
-  --
-  * vitals_json : NVARCHAR(MAX)
-  * confirmed : BIT
-  vitals_confirmed_at : DATETIME2
-}
 entity "devices" as devices {
-  * id : INT <<PK>>
+  *id : INT <<PK>>
   --
-  * type : VARCHAR(8)
-  * model : VARCHAR(60)
-  * online : BIT
-  last_use : VARCHAR(5)
-  linked_episode : VARCHAR(20) <<FK>>
+   serial_number : VARCHAR(100)
+  *type : LONGTEXT
+  *model : VARCHAR(100)
+  *is_active : TINYINT(1)
+  *registered_at : DATETIME(6)
+  *online : TINYINT(1)
+   last_use : DATETIME(6)
+   linked_episode_id : VARCHAR(50)
+   linked_at : DATETIME(6)
+  *institution : LONGTEXT <<FK>>
 }
-episodes |o--o{ devices
+entity "vital_signs_readings" as vital_signs_readings {
+  *id : INT <<PK>>
+  --
+  *episode_id : INT <<FK>>
+  *device_id : INT <<FK>>
+  *device_type : INT
+  *captured_at : DATETIME(6)
+  *heart_rate : INT
+  *oxygen_saturation : INT
+  *systolic_blood_pressure : INT
+  *diastolic_blood_pressure : INT
+  *temperature : DECIMAL(18,2)
+   blood_glucose : DECIMAL(18,2)
+}
+entity "institutions" as institutions #E6E6E6 {
+  * id : INT <<PK>>
+}
+entity "triage_episodes" as triage_episodes #E6E6E6 {
+  * id : INT <<PK>>
+}
+
+devices }o--|| institutions : institution
+vital_signs_readings }o--|| devices : device_id
+vital_signs_readings }o--|| triage_episodes : episode_id
 @enduml

@@ -1,0 +1,32 @@
+@startuml erd_incidents
+title Database Diagram - Bounded Context: Incidents
+hide circle
+skinparam linetype ortho
+left to right direction
+
+entity "incidents" as incidents {
+  *id : INT <<PK>>
+  --
+  *clinic_id : INT
+  *metric : LONGTEXT
+  *reading_id : INT
+  *episode_id : INT <<FK>>
+  *level : INT
+  *status : INT
+  *raised_at : DATETIME(6)
+   escalated_to : LONGTEXT
+   priority : LONGTEXT
+  *institution : LONGTEXT
+   patient_name : LONGTEXT
+   dni : LONGTEXT
+   acknowledged_at : DATETIME(6)
+   escalated_at : DATETIME(6)
+   created_at : DATETIME
+   updated_at : DATETIME
+}
+entity "triage_episodes" as triage_episodes #E6E6E6 {
+  * id : INT <<PK>>
+}
+
+incidents }o--|| triage_episodes : episode_id
+@enduml

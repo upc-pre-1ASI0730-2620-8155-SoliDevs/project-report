@@ -1,39 +1,28 @@
-@startuml
+@startuml erd_iam
 title Database Diagram - Bounded Context: Identity and Access Management
 hide circle
 skinparam linetype ortho
+left to right direction
 
 entity "users" as users {
-  * id : INT <<PK>>
+  *id : INT <<PK>>
   --
-  * username : VARCHAR(50) <<UK>>
-  * email : VARCHAR(100) <<UK>>
-  * password_hash : VARCHAR(255)
-  * role_id : INT <<FK>>
-  * status_id : INT <<FK>>
-  * failed_attempts : INT
-  locked_until : DATETIME2
-  * created_at : DATETIME2
+  *username : VARCHAR(255)
+  *password_hash : LONGTEXT
+  *password : LONGTEXT
+  *names : LONGTEXT
+  *surnames : LONGTEXT
+  *email : LONGTEXT
+  *role : LONGTEXT
+  *unit : LONGTEXT
+  *shift : LONGTEXT
+  *institution : LONGTEXT <<FK>>
+   created_at : DATETIME
+   updated_at : DATETIME
 }
-entity "user_roles" as roles {
+entity "institutions" as institutions #E6E6E6 {
   * id : INT <<PK>>
-  --
-  * name : VARCHAR(30)
 }
-entity "user_statuses" as statuses {
-  * id : INT <<PK>>
-  --
-  * name : VARCHAR(30)
-}
-entity "recovery_tokens" as tokens {
-  * id : INT <<PK>>
-  --
-  * user_id : INT <<FK>>
-  * token : VARCHAR(128) <<UK>>
-  * expires_at : DATETIME2
-  * is_used : BIT
-}
-users }o--|| roles
-users }o--|| statuses
-users ||--o{ tokens
+
+users }o--|| institutions : institution
 @enduml
