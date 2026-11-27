@@ -516,38 +516,224 @@ Cada historia se descompuso en tareas de ingeniería de 4 a 8 horas, vinculadas 
 
 #### 5.2.3.4. Development Evidence for Sprint Review
 
-En esta sección se presentan los commits que evidencian el trabajo realizado durante el Sprint 3, sobre los repositorios del Web Services (triaid-platform) y de la Web Application (triaid-webapp). Cada merge a develop del backend quedó versionado con un tag semántico (v0.1.0 a v0.11.0) y documentado en el changelog del repositorio.
+En esta sección se presentan los commits que evidencian el trabajo realizado durante el Sprint 3, sobre los repositorios del Web Services (triaid-platform, versiones 0.1.0 a 1.0.0) y de la Web Application (triaid-webapp, versiones 2.1.0 a 3.0.0). Cada commit está vinculado al identificador de la tarea de ingeniería del Sprint Backlog 3 (sección 5.2.3.3) que implementó, de modo que la trazabilidad User Story → tarea → commit es directa. Los identificadores corresponden a los commits publicados en las ramas `develop` de ambos repositorios.
 
-| Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
-|------------|--------|-----------|----------------|---------------------|
-| triaid-platform | feature/iam | 2a47943 | feat(iam): domain model with User and Session aggregates | 03/11/2026 |
-| triaid-platform | feature/iam | 620914d | feat(iam): JWT TokenService and token settings | 04/11/2026 |
-| triaid-platform | feature/iam | cbf73ea | feat(iam): REST facade with RBAC | 05/11/2026 |
-| triaid-platform | feature/iam | fc750fb | feat(iam): wire JWT authentication and database context in the host | 05/11/2026 |
-| triaid-platform | feature/triage-classification | 595c0c6 | Merge branch 'feature/triage-classification' into develop (NT-158 engine, aggregate, REST facade) | 10/11/2026 |
-| triaid-platform | feature/specialty-assignment | 306bf0e | Merge branch 'feature/specialty-assignment' into develop (SpecialtyRules US30-33, referrals, vouchers) | 10/11/2026 |
-| triaid-platform | feature/alerting | 6a0de88 | feat(alert): add CreateAlertCommand for clinical alert creation | 11/11/2026 |
-| triaid-platform | feature/alerting | 348781f | feat(alert): add ListAsync and GetByIdAsync methods to IAlertRepository for alert retrieval | 11/11/2026 |
-| triaid-platform | feature/alerting | eaeeaf2 | feat(alert): implement CreateAlertCommand and UpdateAlertCommand for alert state management | 11/11/2026 |
-| triaid-platform | feature/api-route-prefix | 7e80eeb | feat(api): apply global api/v1 route prefix with camelCase enums | 11/11/2026 |
-| triaid-platform | feature/iam-sessions | 0da20b8 | feat(iam): add session management endpoints for the web client | 11/11/2026 |
-| triaid-platform | feature/iam-sessions | c408f76 | feat(iam): expose plain password and anonymous staff registration | 11/11/2026 |
-| triaid-platform | feature/clinical-contract | b2f0303 | feat(specialty-assignment): add voucher persistence and symptom catalog | 11/11/2026 |
-| triaid-platform | feature/alerting-corrections-plus | 978d5ba | feat(alert): serve alerts under the alerts route with full crud | 11/11/2026 |
-| triaid-platform | feature/devices-management | c9228ac | feat(devices): accept the frontend device record on create | 11/11/2026 |
-| triaid-platform | feature/devices-management | 6526586 | feat(devices): add endpoint to update the full device record | 11/11/2026 |
-| triaid-platform | develop | f4e40be | fix(triage-classification): preserve the client approval state between approve and confirm | 11/11/2026 |
-| triaid-platform | develop | 97ea111 | chore(deployment): add docker image configuration for cloud hosting | 12/11/2026 |
-| triaid-platform | develop | 9965468 | chore(persistence): restore the mysql provider with the aiven managed cloud database | 12/11/2026 |
-| triaid-webapp | feature/patient-registration-backend | ec10b00 | feat(patient-registration): register patients and open triage episodes through the api | 11/11/2026 |
-| triaid-webapp | feature/patient-registration-backend | bc65bab | feat(patient-registration): sync episode state with start-triage and referred endpoints | 11/11/2026 |
-| triaid-webapp | feature/patient-registration-backend | 8a80e61 | feat(patient-registration): show api validation errors when registration fails | 11/11/2026 |
-| triaid-webapp | develop | 215b978 | fix(patient-registration): load persisted vitals from the episode record | 11/11/2026 |
-| triaid-webapp | develop | 4b1b1ef | ux(alerting): acknowledge alerts directly without confirmation | 11/11/2026 |
-| triaid-webapp | develop | fded57f | chore(deployment): point the production environment to the deployed triaid platform api | 12/11/2026 |
-| landing-page | feature/trial-plans | c1326d0 | feat(hero): role-based entry CTAs for staff and patient portal | 29/10/2026 |
-| landing-page | develop | 6d3bd7c | chore: point register CTAs to deployed web app | 04/11/2026 |
-| landing-page | develop | 24575b8 | Merge branch 'feature/landing-corrections' into develop | 11/11/2026 |
+| Task Id | Repository | Branch | Commit Id | Commit Message | Committed on (Date) | Author |
+|---------|-----------|--------|-----------|----------------|--------------------|--------|
+| T-01 | triaid-platform | feature/iam | `540c1ac` | feat(iam): domain model with User aggregate, value object and domain events | 03/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-01 | triaid-platform | feature/iam | `a8a0971` | feat(iam): domain model with User and Session aggregates | 03/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-01 | triaid-platform | feature/iam | `bba7d7d` | feat(iam): repository contract and password hashing port | 03/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-02 | triaid-platform | feature/iam | `832fe5e` | feat(iam): BCrypt hashing and EF Core repositories | 03/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-02 | triaid-platform | feature/iam | `712cc68` | feat(iam): BCrypt hashing service | 03/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-02 | triaid-platform | feature/iam | `ce14d89` | feat(iam): JWT TokenService and token settings | 04/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-02 | triaid-platform | feature/iam | `320edfe` | feat(iam): auth and staff command services | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-02 | triaid-platform | feature/iam | `5715e62` | feat(iam): UserCommandService with auth and onboarding flows | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-03 | triaid-platform | feature/iam | `2f4c616` | feat(iam): EF Core user repository with tenant-scoped queries | 04/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-03 | triaid-platform | feature/iam | `e7ac2bb` | feat(iam): request authorization middleware with Authorize attributes | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-03 | triaid-platform | feature/iam | `65e0387` | feat(iam): UserQueryService and IamContextFacade ACL | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-03 | triaid-platform | feature/iam | `3fcddbe` | feat(iam): REST resources, assemblers and controllers | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-03 | triaid-platform | feature/iam | `14e6432` | feat(iam): REST facade with RBAC | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-03 | triaid-platform | feature/iam | `803de8f` | feat(iam): wire JWT authentication and database context in the host | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-03 | triaid-platform | feature/iam | `3d4b3c8` | feat(iam): expose plain password and anonymous staff registration | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-03 | triaid-platform | feature/iam | `caf15a4` | refactor(iam): open staff endpoints to the web client contract | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-03 | triaid-platform | feature/iam-sessions | `423e046` | feat(iam): add session management endpoints for the web client | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-04 | triaid-platform | feature/iam | `d5c1c84` | feat(subscription): domain aggregates and payment gateway port | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-05 | triaid-platform | feature/integration | `f731cb0` | feat(shared): Result pattern, Error types and strongly-typed id converter | 04/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-05 | triaid-platform | feature/integration | `1284f42` | feat(shared): wire triage classification and specialty assignment services and EF configuration | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-05 | triaid-platform | feature/integration | `909e995` | feat(subscription): authenticate subscription endpoints through the IAM middleware | 09/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-06 | triaid-platform | feature/clinical-contract | `6db3792` | feat(subscription): REST facade compatible with the web client | 06/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-06 | triaid-platform | feature/clinical-contract | `30b74a9` | feat(subscription): open subscription endpoints to the web client contract | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-06 | triaid-platform | feature/clinical-contract | `1bf2056` | fix(subscription): accept web client checkout bodies with null identifiers | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-07 | triaid-platform | feature/triage-classification | `9c0ece0` | feat(triage-classification): add triage level, classification state and vital signs value objects | 02/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-07 | triaid-platform | feature/triage-classification | `c5403fb` | feat(triage-classification): implement NT-158 engine with normative rule table (US19) | 02/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-08 | triaid-platform | feature/triage-classification | `e4b8f95` | feat(triage-classification): add Classification aggregate with commands, queries and events | 03/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-08 | triaid-platform | feature/triage-classification | `6d1b57d` | feat(triage-classification): add repository contract and application services | 03/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-09 | triaid-platform | feature/triage-classification | `65f57b5` | feat(triage-classification): add EF Core mapping and repository | 04/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-09 | triaid-platform | feature/triage-classification | `167adbd` | feat(triage-classification): expose REST facade under /triage-classifications | 04/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-10 | triaid-platform | feature/clinical-contract | `022f7dd` | feat(triage-classification): align episode identifiers with the web client | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-10 | triaid-platform | feature/clinical-contract | `3cd0863` | fix(triage-classification): serve web client classification records | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-10 | triaid-platform | feature/clinical-contract | `6f0541d` | fix(triage-classification): make episode query optional for full listings | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-10 | triaid-platform | feature/clinical-contract | `38ab3a6` | fix(triage-classification): expose confirmed state under the client state key | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-10 | triaid-platform | feature/clinical-contract | `4c2c18e` | fix(triage-classification): preserve the client approval state between approve and confirm | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-11 | triaid-platform | feature/alerting | `61dba6c` | feat(alert): apply alerting configuration in AppDbContext | 06/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `8e1fec0` | refactor(alert): enhance documentation and add properties for clinical context in Alert aggregate | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `0bdb8ab` | feat(alert): add CreateAlertCommand for clinical alert creation | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `d14cd08` | feat(alert): add UpdateAlertCommand for modifying alert severity and escalation destination | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `058ddab` | feat(alert): add GetAlertByIdQuery for retrieving alert details by ID | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `0d4233d` | feat(alert): add ListAllAlertsQuery for retrieving all alerts | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `3c03e24` | feat(alert): add ListAsync and GetByIdAsync methods to IAlertRepository for alert retrieval | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `8d4e9af` | feat(alert): add ListAsync and GetByIdAsync methods for alert retrieval | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `281c3aa` | feat(alert): implement CreateAlertCommand and UpdateAlertCommand for alert state management | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `7ab749e` | feat(alert): add Handle methods for ListAllAlertsQuery and GetAlertByIdQuery in AlertQueryService | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `95533e9` | feat(alert): add Handle methods for ListAllAlertsQuery and GetAlertByIdQuery in AlertQueryService | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `6017816` | feat(alert): update AlertResource to enhance alert detail representation and include additional patient information | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `ca5b2e1` | feat(alert): enhance AlertResource mapping to include patient details and severity representation | 11/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-11 | triaid-platform | feature/alerting | `c42037c` | feat(alert): serve alerts under the alerts route with full crud | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-11 | triaid-platform | feature/alerting | `516eb80` | feat(alert): add web client alert resources and input assemblers | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-12 | triaid-platform | feature/alerting-corrections-plus | `0229db8` | fix(alerting): convert owned value objects to value conversions to fix EF key collision | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-12 | triaid-platform | feature/alerting-corrections-plus | `58df179` | fix(alerting): convert AlertMetric owned type to JSON column to fix key collision | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-12 | triaid-platform | feature/alerting-corrections-plus | `cfcd86b` | fix(alerting): register AlertRepository and query/command services in DI | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-13 | triaid-platform | feature/alerting-corrections-plus | `f5f6169` | fix(alert): remove redundant semicolon in Alert constructor | 06/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-13 | triaid-platform | feature/alerting-corrections-plus | `5d21f13` | fix(alert): evaluate active alert queries in memory to avoid translation errors | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-14 | triaid-webapp | release/v3.0.0 | `af726e0` | ux(alerting): acknowledge alerts directly without confirmation | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-15 | triaid-platform | feature/specialty-assignment | `de3dd75` | feat(specialty-assignment): add Specialty catalog, Referral aggregate and clinical rules (US30-US33) | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-16 | triaid-platform | feature/clinical-contract | `995bc16` | feat(specialty-assignment): add voucher persistence and symptom catalog | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-17 | triaid-platform | feature/specialty-assignment | `de3dd75` | feat(specialty-assignment): add Specialty catalog, Referral aggregate and clinical rules (US30-US33) | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-18 | triaid-platform | feature/specialty-assignment | `5811884` | feat(specialty-assignment): add application service and EF persistence | 06/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-19 | triaid-platform | feature/clinical-contract | `8c0bc96` | feat(specialty-assignment): expose REST facade and fix alerting owned-type configuration | 06/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-19 | triaid-platform | feature/clinical-contract | `cb48f8f` | feat(specialty-assignment): expose referral records for the web client | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-20 | triaid-platform | feature/patient-registration | `1e21619` | chore(config): remove password placeholder from connection string | 02/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `103260b` | docs(patient): add summary documentation to services and repositories | 02/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `3624f99` | feat(patient): add PatientRegistrationError for result failures | 25/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `7280467` | feat(patient): add patient registration service contract | 25/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `e8cc5e1` | feat(patient): implement PatientRegistrationService use cases | 25/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `8b47408` | feat(patient): add patient REST resources | 26/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `bb04b28` | feat(patient): add patient resource and command assemblers | 26/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `52d3c7f` | feat(patient): add PatientsController with registration endpoints | 26/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `e6bc304` | feat(patient): register patient registration services and MySQL context | 26/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `a3c80ad` | docs(patient): add http requests for patient registration endpoints | 26/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `88864ac` | feat(episode): add EEpisodeState enumeration | 28/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `ec90dcc` | feat(episode): add OpenTriageEpisodeCommand | 28/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `99248b6` | feat(episode): add TriageEpisode aggregate with state transitions | 28/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-20 | triaid-platform | feature/patient-registration | `54cbd26` | feat(episode): add triage episode repository contract | 29/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-21 | triaid-platform | feature/clinical-contract | `0e050fc` | feat(patient-registration): serve episodes under the episodes route | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-21 | triaid-platform | feature/clinical-contract | `c1e5989` | feat(patient-registration): persist confirmed vitals on the episode record | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-21 | triaid-platform | feature/clinical-contract | `6730d99` | feat(episode): add triage episode service contract | 30/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-21 | triaid-platform | feature/clinical-contract | `5ebe30a` | feat(episode): implement TriageEpisodeService with open and state change use cases | 30/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-22 | triaid-platform | feature/patient-registration | `3f5b41a` | feat(episode): add triage episode resource assembler | 01/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-22 | triaid-platform | feature/patient-registration | `9e17224` | feat(episode): add TriageEpisodesController with lifecycle endpoints | 01/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-22 | triaid-platform | feature/patient-registration | `c70ffc2` | feat(episode): register triage episode services | 01/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-22 | triaid-platform | feature/patient-registration | `aa9eb53` | docs(episode): add http requests for triage episode endpoints | 01/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-22 | triaid-platform | feature/patient-registration | `9bdbee4` | feat(episode): implement TriageEpisodeRepository with patient lookups | 29/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-22 | triaid-platform | feature/patient-registration | `fb3495d` | feat(episode): map TriageEpisode to triage_episodes table with patient foreign key | 29/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-22 | triaid-platform | feature/patient-registration | `0165d28` | feat(episode): add triage episode REST resources | 30/10/2026 | Ochoa Prado, Enrique Augusto |
+| T-23 | triaid-platform | feature/devices-management | `004e851` | feat(devices): add Device aggregate domain model | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-23 | triaid-platform | feature/devices-management | `f51675a` | feat(devices): add VitalSignsReading domain model and aggregate | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-24 | triaid-platform | feature/devices-management | `b9fea60` | chore(api): update project configuration and dependencies for devices bounded context | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `426182f` | feat(devices): add AppDbContext update configuration for devices entities | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `d0a3027` | feat(devices): add EDeviceType value object enum for medical devices | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `0e7c891` | feat(devices): add IDeviceRepository domain repository interface | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `c65e631` | feat(devices): add IVitalSignsReadingRepository domain repository interface | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `4519aa8` | feat(devices): add ModelBuilderExtensions utility for entity configurations | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `e1abd0c` | feat(devices): add DeviceConfiguration Entity Framework fluent configuration | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `00cdf60` | feat(devices): add VitalSignsReadingConfiguration Entity Framework fluent configuration | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `9f7bd57` | feat(devices): add DeviceRepository data access implementation | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `cb61887` | feat(devices): add VitalSignsReadingRepository data access implementation | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `472c800` | feat(devices): add DevicesController for device management | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `041202b` | feat(devices): add VitalSignsReadingsController for vital signs | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `460b706` | feat(devices): add CreateDeviceResource for device creation requests | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `92f27d2` | feat(devices): add CreateVitalSignsReadingResource vital signs creation requests | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `e9fa8f2` | feat(devices): add DeviceResource for device response representation | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `b565edc` | feat(devices): add VitalSignsReadingResource for vital signs response representation | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `99dd6d7` | feat(devices): add DeviceAssembler mapping helper for device data transformation | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `1cb2739` | feat(devices): add VitalSignsReadingAssembler mapping helper for vital signs transformation | 08/11/2026 | Alva Ayala, Mitchell Adriano |
+| T-25 | triaid-platform | feature/devices-management | `a2fda95` | fix(devices): restore devices and vital signs repositories in DI | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-25 | triaid-platform | feature/devices-management | `8915463` | feat(devices): add heart rate monitor device type | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `7b12878` | refactor(devices): make the device serial number optional | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `b0b0e14` | fix(devices): stamp the registration date when a device is created | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `ce2d0bb` | feat(devices): add online state to the device aggregate | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `fad32b2` | feat(devices): map the online state of devices | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `dd7758a` | feat(devices): track the last use of each device | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `8d0a6b0` | feat(devices): map the last use of devices | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `9d72941` | feat(devices): link devices to a triage episode | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `9826e46` | feat(devices): map the episode link of devices | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `84d0a2e` | feat(devices): tag devices with their institution | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `09d6fff` | feat(devices): map the institution of devices | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `3339448` | feat(devices): add create device command | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `f78952e` | feat(devices): register devices from the create device command | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `57f9a42` | feat(devices): add update device command | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `9cea694` | feat(devices): replace the device record from the update device command | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `5d897e0` | refactor(devices): move device resource mapping to a resource from entity assembler | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `539b149` | feat(devices): map device types to the frontend type keys | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `aa98133` | feat(devices): convert the last use between the frontend time and the stored date | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `4bdc1f2` | feat(devices): align the device resource with the frontend device record | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `f8c2e3f` | feat(devices): accept the frontend device record on create | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `680567c` | feat(devices): add update device resource | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `99d35ff` | feat(devices): add update device command from resource assembler | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `676ddfe` | feat(devices): add endpoint to update the full device record | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `deda7f5` | feat(devices): add endpoint to remove a device from the inventory | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-25 | triaid-platform | feature/devices-management | `a1b7633` | docs(devices): document parameters and responses of the device endpoints | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-26 | triaid-webapp | feature/iam-bc | `29594c0` | feat(iam): institution registration with duplicate username validation | 02/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-26 | triaid-webapp | feature/iam-bc | `108c2ed` | feat(iam): integrate registration flow into app shell, routing and i18n | 03/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-26 | triaid-webapp | feature/iam-bc | `3e48022` | feat(iam): redesign register view with the standard auth shell layout | 03/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-26 | triaid-webapp | feature/iam-bc | `359c013` | fix(iam): position password eye toggles inside register inputs | 03/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-26 | triaid-webapp | feature/iam-bc | `17d7d06` | fix(iam): position password eye toggles inside wizard inputs | 04/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-26 | triaid-webapp | feature/iam-bc | `ae8e1c5` | feat(iam): early institution availability check on register step 1 | 04/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-26 | triaid-webapp | feature/iam-bc | `a64c589` | fix(iam): reserve validation space in register fields | 06/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-26 | triaid-webapp | feature/iam-bc | `cf731e4` | fix(iam): show contact-admin notice instead of payment link for non-admin staff | 28/10/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-27 | triaid-webapp | feature/iam-bc | `c3bc762` | feat(subscription): add trial status with 14-day window to the subscription entity | 02/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-27 | triaid-webapp | feature/iam-bc | `3ae6657` | feat(subscription): add startTrial onboarding and institution-scoped subscription lookup | 02/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-27 | triaid-webapp | feature/iam-bc | `7c894db` | feat(subscription): enforce plan staff-account limits with seat usage indicators | 04/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-27 | triaid-webapp | feature/iam-bc | `72aca37` | fix(subscription): resolve selected plan slug in trial onboarding | 04/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `fe4b503` | feat(iam): public institution register view with plan preselection | 02/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `9b5d1f5` | feat(subscription): card-required trial with 3-step register wizard and auto-charge | 04/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `ef1db58` | feat(subscription): plan cards with full benefits in register wizard, align seed catalog with landing | 05/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `4cda783` | style(iam): align register plan cards with the landing pricing section | 09/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `f82e6c6` | style(iam): refine wizard layout, price sizing and validation spacing | 09/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `1d21a48` | feat(i18n): localize plan catalog with raw-data fallback | 09/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `21b6104` | fix(i18n): restore summary keys used by payment step and missing welcome toast | 09/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `2218d05` | fix(iam): numeric-only card input with blur formatting and toast field names | 09/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `453eac3` | feat(shared): tenant-scoped base endpoint isolates clinical data per institution | 10/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `ab948e5` | fix(iam): merge profile edits over stored record to preserve institution, role and shift | 10/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `87255d3` | fix(i18n): add missing plan.institutional.price label | 10/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `35e235f` | feat(iam): reorder register wizard to plan first, then account, then card | 10/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-28 | triaid-webapp | feature/iam-bc | `0deee52` | feat(i18n): add patient registration save error message | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `8fbd095` | feat(patient-registration): temporary portal credentials on patient creation and collision-safe episode ids | 10/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `193778c` | feat(patient-registration): add patient resources mirroring the api records | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `06b02e9` | feat(patient-registration): add triage episode resources and episode states | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `92a6ab4` | feat(patient-registration): add patient assembler for the store record | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `51b12ba` | feat(patient-registration): add triage episode assembler with utc arrival time | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `9929991` | feat(patient-registration): add temporary profile and contact endpoints to the api gateway | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `f77b12a` | feat(patient-registration): add open, start-triage and referred episode endpoints | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `cb5ae21` | fix(patient-registration): stop tenant filtering of patients and episodes from the api | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `68bdb02` | feat(patient-registration): load patients and triage episodes from the api | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `a6eba8f` | feat(patient-registration): register patients and open triage episodes through the api | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `d7d12b2` | feat(patient-registration): sync episode state with start-triage and referred endpoints | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `0326c22` | refactor(patient-registration): remove json-server update methods from the api gateway | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `af44a79` | fix(patient-registration): wait for the registration before opening the patient file | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `1a6fd08` | feat(patient-registration): show api validation errors when registration fails | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `e43df0b` | fix(patient-registration): load persisted vitals from the episode record | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-29 | triaid-webapp | feature/patient-registration-backend | `135717a` | fix(patient-registration): keep the vitals payload in the episode resource | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-30 | triaid-webapp | release/v3.0.0 | `4fef8e8` | style: english-only comments, remove inline body comments across all modules | 10/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-30 | triaid-webapp | release/v3.0.0 | `87fb89e` | chore(env): point development api url to the platform backend | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-30 | triaid-webapp | release/v3.0.0 | `4003f1c` | fix(rest): apply rtdb response normalization only against rtdb | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-31 | triaid-webapp | release/v3.0.0 | `1603f1b` | fix(triage-classification): treat missing classification as empty instead of failing | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-31 | triaid-webapp | release/v3.0.0 | `af726e0` | ux(alerting): acknowledge alerts directly without confirmation | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-32 | triaid-platform | release/v1.0.0 | `04f787e` | chore(deployment): add docker image configuration for cloud hosting | 12/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-32 | triaid-platform | release/v1.0.0 | `a338f16` | fix(api): expose the openapi and scalar documentation in every environment | 12/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-32 | triaid-platform | release/v1.0.0 | `992bd92` | chore(persistence): switch the ef core provider from mysql to postgresql for the cloud deployment | 12/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-32 | triaid-platform | release/v1.0.0 | `4722db0` | chore(persistence): restore the mysql provider with the aiven managed cloud database | 12/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-webapp | release/v3.0.0 | `b33acc5` | chore(deployment): point the production environment to the deployed triaid platform api | 12/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-34 | triaid-platform | feature/integration | `f38980b` | build: update project version to 0.1.0 | 04/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-34 | triaid-platform | feature/integration | `721de51` | docs: add CHANGELOG.md for control version first release | 04/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-34 | triaid-platform | feature/integration | `4235512` | chore(project): update version to 0.2.0 in project file | 06/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-34 | triaid-platform | feature/integration | `7172df0` | docs: update changelog for version 0.2.0 release | 06/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-34 | triaid-platform | feature/integration | `852a3fe` | feat(shared): consolidated migration and merged-tree fixes | 10/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-34 | triaid-platform | feature/integration | `c11206c` | merge: resolve Program.cs and AppDbContext conflicts for triage classification | 10/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-35 | triaid-platform | release/v1.0.0 | `43fc1d3` | fix(api): ensure database schema is created before seeding on startup | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-35 | triaid-platform | release/v1.0.0 | `e0ec61d` | feat(api): apply global api/v1 route prefix with camelCase enums | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-35 | triaid-platform | release/v1.0.0 | `29c1ece` | fix(rest): accept null identifiers on web client save flows | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-35 | triaid-platform | release/v1.0.0 | `12e9097` | fix(api): apply the named CORS policy to the request pipeline | 11/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-35 | triaid-platform | release/v1.0.0 | `5aba1e4` | chore(release): prepare version 1.0.0 | 12/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-35 | triaid-platform | release/v1.0.0 | `d2cb189` | docs(changelog): document the merge-based release history | 12/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-36 | triaid-webapp | develop | `5dc3a53` | docs(readme): replace template readme with overview, goals and tech stack | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-36 | triaid-webapp | develop | `8e67761` | docs(readme): add ddd project structure and bounded context summaries | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-36 | triaid-webapp | develop | `0e34124` | docs(readme): add layer responsibilities, setup steps and environment variables | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-36 | triaid-webapp | develop | `4606405` | docs(readme): add routing, deployment, documentation and practices sections | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `40172de` | docs(changelog): add changelog with release 1.0.0 | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `eb80435` | docs(changelog): document unreleased iam and subscription changes | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `fc8dbe6` | docs(adrs): add adr-001 on ddd layered architecture with bounded contexts | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `9a7b380` | docs(adrs): add adr-002 on vue 3 and vite as core framework | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `ec24bf6` | docs(adrs): add adr-003 on reactive stores for state management | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `d6111b5` | docs(adrs): add adr-004 on primevue, design tokens and gsap for the ui layer | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `a926d29` | docs(adrs): add adr-005 on centralized http client with tenant scoping | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `c81fe4b` | docs(adrs): add adr-006 on assembler and resource pattern | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `00d3f7d` | docs(adrs): add adr-007 on route protection by session, role and subscription | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `3d3740b` | docs(adrs): add adr-008 on internationalization with vue i18n | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `a997229` | docs(adrs): add adr-009 on domain services, shared kernel and domain events | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-37 | triaid-webapp | feature/documentation | `c57c658` | docs(adrs): add adr-010 on fake backend and firebase environments | 11/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-39 | triaid-webapp | release/v3.0.0 | `37b3fd2` | docs(changelog): document the release history from the first landing era to the full-stack integration | 12/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-39 | triaid-webapp | release/v3.0.0 | `b408a07` | chore(release): prepare version 3.0.0 | 12/11/2026 | Huayta Fuentes, Hernan Gabriel |
 
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
