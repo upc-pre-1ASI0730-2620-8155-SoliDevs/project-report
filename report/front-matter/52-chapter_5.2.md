@@ -900,7 +900,7 @@ La siguiente tabla resume los commits (sin contar merges) registrados en la rama
 | Repositorio | Integrante (usuario de GitHub) | Commits |
 | :--- | :--- | :---: |
 | triaid-platform (Web Services) | Huayta Fuentes, Hernan Gabriel (Homesman) | 62 |
-| triaid-platform (Web Services) | Ochoa Prado, Enrique Augusto (EnriqueO-18) | 59 |
+| triaid-platform (Web Services) | Ochoa Prado, Enrique Augusto (EnriqueO-18) | 61 |
 | triaid-platform (Web Services) | Castro Solorza, Nicolás Eduardo (NicoCSE) | 35 |
 | triaid-platform (Web Services) | Alva Ayala, Mitchell Adriano (adn0307) | 20 |
 | SoliDevs-WebApplication_Tri-aid (Web Application) | Huayta Fuentes, Hernan Gabriel (Homesman) | 60 |
@@ -908,7 +908,7 @@ La siguiente tabla resume los commits (sin contar merges) registrados en la rama
 | landing-page (Landing Page) | Huayta Fuentes, Hernan Gabriel (Homesman) | 12 |
 | landing-page (Landing Page) | Castro Solorza, Nicolás Eduardo (NicoCSE) | 1 |
 
-En el mismo periodo, el repositorio de Web Services registró 15 merges, el de la Web Application 5 y el de la Landing Page 5, integrando el trabajo desde ramas feature y release según GitFlow.
+En el mismo periodo, el repositorio de Web Services registró 16 merges, el de la Web Application 5 y el de la Landing Page 5, integrando el trabajo desde ramas feature y release según GitFlow.
 
 La siguiente captura corresponde a los insights de GitHub del repositorio de la Web Application, con las contribuciones de los cuatro integrantes a la rama main a lo largo del proyecto:
 
