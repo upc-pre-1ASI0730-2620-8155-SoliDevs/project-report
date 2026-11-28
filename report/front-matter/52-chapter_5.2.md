@@ -1356,17 +1356,10 @@ Durante este Sprint se mantuvo el stack productivo del Sprint 3 y se añadieron 
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
-Para el desarrollo de este cuarto sprint los integrantes activos contribuyeron de forma sostenida en ambos repositorios. La evidencia siguiente corresponde a la ventana del 21/11 al 28/11/2026:
-
-| Integrante | triaid-webapp (commits) | triaid-platform (commits) | Principales aportes |
-|---|---|---|---|
-| Huayta Fuentes, Hernan Gabriel | 50 | 40 | Comprobante sellado, escáner y correo; portal en el backend; aislamiento por institución; puertos entre contextos; documentación, README y releases |
-| Castro Solorza, Nicolás Eduardo | 18 | 71 | Refactor Alerting → Incidents, centro de incidentes, incidencias en idioma neutro, i18n anidado, Accept-Language y pulido móvil |
-| Ochoa Prado, Enrique Augusto | 27 | 0 | Portal del Paciente en el cliente (inicio de sesión, estado, turno, comprobante), historial de visitas, cuentas del personal |
-| Alva Ayala, Mitchell Adriano | 0 | 0 | Colaboración en revisión y pruebas del flujo de incidentes |
+Para el desarrollo de este cuarto sprint los integrantes contribuyeron de manera activa en los repositorios de Web Services y Web Application. La evidencia siguiente corresponde a la ventana del 21/11 al 28/11/2026 y muestra los commits, pull requests y revisiones cruzadas del equipo en GitHub:
 
 <div align="center">
   <img src="../assets/insights/fig-github-insights-av2.png">
 </div>
 
-El patrón de colaboración mantuvo un líder por aspecto según la matriz LACX, con revisiones cruzadas por pull requests en los repositorios y verificaciones de punta a punta sobre el stack desplegado antes de cada merge a `develop`.
+Nicolás Castro lideró la refactorización del bounded context Alerting hacia Incidents y la internacionalización; Enrique Ochoa lideró el Portal del Paciente en la aplicación web, el historial de visitas y las cuentas del personal; Hernan Huayta lideró el portal y los comprobantes en la API, el aislamiento por institución, los puertos entre contextos, la documentación y los releases. El patrón de colaboración mantuvo un líder por aspecto según la matriz LACX, con revisiones cruzadas por pull requests y verificaciones de punta a punta sobre el stack desplegado antes de cada merge a `develop`.
