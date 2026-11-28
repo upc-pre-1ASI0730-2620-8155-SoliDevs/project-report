@@ -1346,7 +1346,7 @@ Durante este Sprint se mantuvo el stack productivo del Sprint 3 y se añadieron 
 
 **Figura 13. Interfaz Scalar pública sobre https tras la corrección de cabeceras de proxy**
 <div align="center">
-  <img src="../assets/fig-scalar-public.png">
+  <img src="../assets/sprint4/scalar-public-https.png">
 </div>
 
 **Figura 14. Aplicación web en AWS Amplify conectada a la rama `main` (release 4.0.0)**
