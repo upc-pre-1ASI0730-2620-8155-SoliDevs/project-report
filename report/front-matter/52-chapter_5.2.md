@@ -1,6 +1,6 @@
 ## 5.2. Landing Page, Services & Applications Implementation.
 
-La implementación de la Landing Page, los servicios y las aplicaciones web constituye la fase en la que los conceptos definidos en los capítulos anteriores se transforman en un producto funcional. En esta etapa, el equipo traduce los requisitos y especificaciones obtenidos del Process Elicitation en código, cumpliendo las necesidades de los segmentos objetivo: el personal de triaje y los pacientes de emergencias.
+La implementación de la Landing Page, los servicios y las aplicaciones web constituye la fase en la que los conceptos definidos en los capítulos anteriores se transforman en un producto funcional. En esta etapa, el equipo traduce los requisitos y especificaciones obtenidos del Process Elicitation en código, cumpliendo las necesidades de los segmentos objetivos: el personal de triaje y los pacientes de emergencias.
 
 ### 5.2.1. Sprint 1
 
@@ -8,7 +8,11 @@ El primer sprint del proyecto posee gran importancia en el proceso de desarrollo
 
 #### 5.2.1.1. Sprint Planning 1.
 
-Para este sprint, la reunión de Sprint Planning permitió al equipo seleccionar las historias de usuario prioritarias del backlog, estimar el esfuerzo y asignar las tareas. El objetivo fue mantener la alineación del equipo y garantizar que la Landing Page comunique correctamente la propuesta de valor de Tri-Aid al personal de triaje y a los pacientes.
+El equipo de Tri-Aid decidió priorizar, estimar y asignar las historias de usuario enfocadas en el desarrollo de la Landing Page, con el fin de asegurar una comunicación clara de la propuesta de valor de la plataforma hacia sus segmentos objetivos.
+
+“Nuestro enfoque está en comunicar de manera clara  y consisa la propuesta de valor de Tri-Aid a través de una Landing Page intuitiva y accesible.
+Creemos que esto entrega una comprensión clara de los beneficios y capacidades de la plataforma al personal de triaje y a los pacientes.
+Esto se confirmará cuando el personal de triaje y los pacientes puedan navegar por la Landing Page e identificar las funcionalidades principales de Tri-Aid sin requerir asistencia externa.”
 
 | Campo / Sección | Detalle |
 | :--- | :--- |
@@ -169,7 +173,7 @@ Durante el Sprint 1, la colaboración del equipo se distribuyó entre los cuatro
 La evidencia muestra el resumen de contribuciones del repositorio durante el mes de trabajo: 4 autores con commits en el proyecto, evidenciando la participación activa de todos los integrantes del equipo en el desarrollo de los productos de la solución y de la documentación.
 
 ### 5.2.2. Sprint 2
-El segundo sprint de nuestro proyecto estuvo enfocado en la construcción de la aplicación web de Tri-Aid mediante una arquitectura por Bounded Contexts (Domain-Driven Design): Patient Registration, Vital Signs Capture, Triage Classification, Specialty Assignment y Alerting. Durante este periodo, el equipo implementó el flujo completo de atención de extremo a extremo —registro del paciente, captura y confirmación de signos vitales, clasificación de prioridad según la escala NT-042, derivación a especialidades con comprobante, y generación y atención de alertas— integrando cada contexto mediante un bus de eventos y una infraestructura de persistencia compartida sobre una API REST simulada.
+El equipo de producto de Tri-Aid durente este segundo sprint decidió construir la aplicación web principal organizando sus procesos clínicos en módulos independientes (Registro de Pacientes, Captura de Signos Vitales, Clasificación de Triaje, Asignación de Especialidades y Alertas), conectados internamente para que la información fluya de forma automática entre pantallas sin depender todavía de un servidor hospitalario real.
 
 #### 5.2.2.1. Sprint Planning 2.
 
@@ -185,7 +189,7 @@ En esta sección se especifican los aspectos principales del Sprint Planning Mee
 | Attendees (to planning meeting) | Alva Ayala, Mitchell Adriano / Castro Solorza, Nicolás Eduardo / Huayta Fuentes, Hernan Gabriel / Ochoa Prado, Enrique Augusto |
 | Sprint 2 Review Summary | Durante el Sprint 2 se lograron implementar los cinco bounded contexts del producto de punta a punta: registro de pacientes con identidad temporal y regularización, captura y confirmación de signos vitales con dispositivos vinculados, clasificación NT-042 con sugerencia automática del motor de reglas, derivación a especialidades con cola y comprobante, y alertas generadas por valores fuera de rango con reconocimiento y escalamiento. El Product Owner validó el flujo completo funcionando sobre el backend simulado y resaltó como siguiente prioridad el despliegue productivo (Firebase Hosting + API en Render) y la persistencia de la sesión del personal. |
 | Sprint 2 Retrospective Summary | El equipo identificó como acierto la decisión de definir la infraestructura compartida (BaseApi/BaseEndpoint y bus de eventos) al inicio del sprint, lo que permitió que los cinco contextos se desarrollaran en paralelo sin bloqueos. Como oportunidad de mejora, se estableció que los contratos de los endpoints (recursos y assemblers) deben acordarse antes de comenzar el desarrollo de cada contexto, para evitar retrabajos de integración; asimismo, se acordó documentar cada contexto con su diagrama de clases y ERD en el mismo sprint en que se implementa. |
-| Sprint 2 Goal | Nuestro enfoque está en que el personal de triaje pueda atender a un paciente de principio a fin en la aplicación web: registrarlo, tomar sus signos vitales, clasificar su prioridad con la escala NT-042, derivarlo a la especialidad correcta y recibir alertas ante valores críticos.<br>Creemos que esto entrega al personal de triaje menos tiempo de registro y menos errores de transcripción, y a los pacientes una atención ordenada según su gravedad.<br>Esto se confirmará cuando una persona del personal de triaje complete la atención de un paciente, desde su llegada hasta su derivación con comprobante, dentro de la aplicación y sin registros en papel. |
+| Sprint 2 Goal | Nuestro enfoque está en que el personal de triaje pueda atender a un paciente de principio a fin en la aplicación web: registrarlo, tomar sus signos vitales, clasificar su prioridad con la escala NT-042(Norma Técnica de Salud del MINSA que clasifica la gravedad y prioridad de atención en emergencias.), derivarlo a la especialidad correcta y recibir alertas ante valores críticos.<br>Creemos que esto entrega al personal de triaje menos tiempo de registro y menos errores de transcripción, y a los pacientes una atención ordenada según su gravedad.<br>Esto se confirmará cuando una persona del personal de triaje complete la atención de un paciente, desde su llegada hasta su derivación con comprobante, dentro de la aplicación y sin registros en papel. |
 | Sprint 2 Velocity | Para este Sprint 2, evaluando el desempeño previo y la capacidad actual del equipo, se ha establecido un Velocity de 54 Story Points. |
 | Sum of Story Points | 54 |
 
@@ -712,3 +716,24 @@ La siguiente captura corresponde a los insights de GitHub del repositorio de la 
 <div align="center">
   <img src="../assets/insights/fig-github-insights-landing-sprint3.png">
 </div>
+
+### 5.2.4. Sprint 4
+
+#### 5.2.4.1. Sprint Planning 4.
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+#### 5.2.4.3. Sprint Backlog 4.
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+
+
