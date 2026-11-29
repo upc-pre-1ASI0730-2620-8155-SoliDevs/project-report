@@ -1,0 +1,120 @@
+@startuml class_vital_signs
+title Class Diagram - Bounded Context: Devices (Vital Signs Capture)
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty methods
+skinparam linetype ortho
+left to right direction
+skinparam nodesep 40
+skinparam ranksep 60
+set namespaceSeparator ::
+
+package "Interfaces Layer (REST)" {
+  class DevicesController <<Controller>> {
+    +CreateDevice(CreateDeviceResource resource) : Task<ActionResult<DeviceResource>>
+    +GetDeviceById(int id) : Task<ActionResult<DeviceResource>>
+    +GetAllDevices() : Task<ActionResult<IEnumerable<DeviceResource>>>
+    +UpdateDevice(int id, UpdateDeviceResource resource) : Task<ActionResult<DeviceResource>>
+    +DeleteDevice(int id) : Task<ActionResult<DeviceResource>>
+  }
+  class VitalSignsReadingsController <<Controller>> {
+    +CreateVitalSignsReading(CreateVitalSignsReadingResource resource) : Task<ActionResult<VitalSignsReadingResource>>
+    +GetVitalSignsReadingById(int id) : Task<ActionResult<VitalSignsReadingResource>>
+    +GetAllVitalSignsReadings() : Task<ActionResult<IEnumerable<VitalSignsReadingResource>>>
+  }
+}
+package "Domain Layer" {
+  class Device <<Aggregate Root>> {
+    +Id : int
+    +SerialNumber : string?
+    +Type : EDeviceType
+    +Model : string
+    +IsActive : bool
+    +RegisteredAt : DateTime
+    +Online : bool
+    +LastUse : DateTime?
+    +LinkedEpisodeId : string?
+    +LinkedAt : DateTime?
+    +Institution : string
+    +UpdateDetails(string? serialNumber, EDeviceType type, string model) : void
+    +Update(UpdateDeviceCommand command) : void
+    +Deactivate() : void
+    +Activate() : void
+    +SetOnline(bool online) : void
+    +RegisterUse(DateTime? lastUse) : void
+    +LinkToEpisode(string episodeId, = null) : void
+    +ReleaseFromEpisode() : void
+    +AssignInstitution(string? institution) : void
+  }
+  class VitalSignsReading <<Aggregate Root>> {
+    +Id : int
+    +EpisodeId : int
+    +DeviceId : int
+    +DeviceType : EDeviceType
+    +CapturedAt : DateTime
+    +HeartRate : int
+    +OxygenSaturation : int
+    +SystolicBloodPressure : int
+    +DiastolicBloodPressure : int
+    +Temperature : decimal
+    +BloodGlucose : decimal?
+  }
+  class CreateDeviceCommand <<Record>> {
+    +SerialNumber : string?
+    +Type : EDeviceType
+    +Model : string
+    +Online : bool
+    +LastUse : DateTime?
+    +Institution : string?
+  }
+  enum EDeviceType {
+    PulseOximeter
+    BloodPressureMonitor
+    Thermometer
+    Glucometer
+    HeartRateMonitor
+  }
+  interface IDeviceRepository {
+  }
+  interface IVitalSignsReadingRepository {
+  }
+  class UpdateDeviceCommand <<Record>> {
+    +DeviceId : int
+    +SerialNumber : string?
+    +Type : EDeviceType
+    +Model : string
+    +Online : bool
+    +LinkedEpisodeId : string?
+    +LinkedAt : DateTime?
+    +LastUse : DateTime?
+    +Institution : string?
+  }
+}
+package "Infrastructure Layer" {
+  class DeviceConfiguration {
+    +Configure(EntityTypeBuilder<Device> builder) : void
+  }
+  class DeviceRepository <<Repository>> {
+    +FindByIdAsync(int id) : Task<Device?>
+    +FindBySerialNumberAsync(string serialNumber) : Task<Device?>
+    +ListAsync() : Task<IEnumerable<Device>>
+    +AddAsync(Device device) : Task
+    +Update(Device device) : void
+    +Remove(Device device) : void
+  }
+  class VitalSignsReadingConfiguration {
+    +Configure(EntityTypeBuilder<VitalSignsReading> builder) : void
+  }
+  class VitalSignsReadingRepository <<Repository>> {
+    +FindByIdAsync(int id) : Task<VitalSignsReading?>
+    +ListByEpisodeIdAsync(int episodeId) : Task<IEnumerable<VitalSignsReading>>
+    +ListAsync() : Task<IEnumerable<VitalSignsReading>>
+    +AddAsync(VitalSignsReading reading) : Task
+  }
+}
+IDeviceRepository <|.. DeviceRepository
+IVitalSignsReadingRepository <|.. VitalSignsReadingRepository
+Device "1" *-- "0..*" VitalSignsReading : emite >
+Device "1" }o-- "1" EDeviceType : es de tipo >
+@enduml

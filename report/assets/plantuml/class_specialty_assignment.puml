@@ -1,0 +1,205 @@
+@startuml class_specialty_assignment
+title Class Diagram - Bounded Context: Specialty Assignment
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty methods
+skinparam linetype ortho
+left to right direction
+skinparam nodesep 40
+skinparam ranksep 60
+set namespaceSeparator ::
+
+package "Interfaces Layer (REST)" {
+  class SpecialtyAssignmentController <<Controller>> {
+    +GetSpecialties(= false) : Task<ActionResult<IEnumerable<SpecialtyResource>>>
+    +Suggest(SuggestSpecialtyResource resource) : Task<ActionResult<SpecialtySuggestionResult>>
+    +Refer(string episodeId, ReferEpisodeResource resource) : Task<ActionResult<ReferralResource>>
+    +Reassign(int referralId, ReassignReferralResource resource) : Task<ActionResult<ReferralResource>>
+    +GetReferral(string episodeId) : Task<ActionResult<ReferralResource>>
+    +GetReferrals() : Task<ActionResult<IEnumerable<ReferralResource>>>
+    +CreateReferral(SaveReferralResource resource) : Task<ActionResult<ReferralResource>>
+    +UpdateReferral(int id, ReferralResource resource) : Task<ActionResult<ReferralResource>>
+    -ToReferralResultAsync(Result<Referral, SpecialtyError> result) : Task<ActionResult<ReferralResource>>
+    -SpecialtyNamesAsync() : Task<Dictionary<int, string>>
+    -FindByNameAsync(string name) : Task<Specialty?>
+    -ToErrorResponse(SpecialtyError error) : ActionResult<ReferralResource>
+  }
+  class SymptomsController <<Controller>> {
+    +GetAll() : IActionResult
+  }
+  class VouchersController <<Controller>> {
+    +Issue(int referralId) : Task<IActionResult>
+    +Verify(string code) : Task<IActionResult>
+    -ParseEpisodeId(string code) : int?
+    +GetAll() : Task<IActionResult>
+    +Create(SaveVoucherResource resource) : Task<IActionResult>
+    +Update(int id, Voucher voucher) : Task<IActionResult>
+    +Email(int referralId, EmailVoucherResource resource) : Task<IActionResult>
+    -VoucherEmailHtml(string patientName, string specialty, string room, int position, string episodeId, string qrPngBase64) : string
+  }
+}
+package "Application Layer" {
+  class ReferralCloser {
+    +CloseAsync(int episodeId) : Task<bool>
+  }
+  class ReferralLookup {
+    +FindByEpisodeAsync(string episodeId) : Task<ReferralSummary?>
+    +ListWaitingAsync(int specialtyId, string institution) : Task<IReadOnlyList<WaitingReferral>>
+  }
+  class SpecialtyAssignmentService <<Application Service>> {
+    +SuggestAsync(SuggestSpecialtyQuery query) : Task<Result<SpecialtySuggestionResult, SpecialtyError>>
+    +ReferAsync(ReferEpisodeCommand command, string symptom) : Task<Result<Referral, SpecialtyError>>
+    +ReassignAsync(ReassignReferralCommand command) : Task<Result<Referral, SpecialtyError>>
+    +GetByEpisodeAsync(string episodeId) : Task<Result<Referral, SpecialtyError>>
+    +ListSpecialtiesAsync(= false) : Task<IEnumerable<Specialty>>
+    -Failure(ESpecialtyError type, string message) : Result<Referral, SpecialtyError>
+  }
+  class AdmissionSummary <<Record>> {
+    +EpisodeId : int
+    +PatientId : int
+    +PatientName : string
+    +Dni : string?
+    +ArrivalTime : DateTime
+    +State : string
+  }
+  interface IAdmissionLookup {
+  }
+  interface ITriageLookup {
+  }
+  class TriageSummary <<Record>> {
+    +FinalLevel : int?
+  }
+}
+package "Domain Layer" {
+  class Referral <<Aggregate Root>> {
+    +Id : int
+    +EpisodeId : string
+    +SpecialtyId : int
+    +Room : string
+    +QueuePosition : int
+    +State : string
+    +ChangeReason : string?
+    +ReferredAt : DateTime
+    +Symptom : string?
+    +Institution : string
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
+    +DomainEvents : List<object>
+    -AddDomainEvent(object domainEvent) : void
+    +Reassign(int newSpecialtyId, string room, int queuePosition, string reason) : void
+    +MarkAttended() : void
+    +IsWaiting() : bool
+    +AttachContext(string? symptom, string institution, string? state, DateTime? referredAt) : Referral
+    +ApplyRecordUpdate(int specialtyId, string room, int queuePosition, string? state, string? changeReason) : Referral
+  }
+  class Specialty <<Aggregate Root>> {
+    +Id : int
+    +Key : string
+    +Name : string
+    +Room : string
+    +Active : bool
+    +MinAge : int?
+    +MaxAge : int?
+    +RequiredSex : string?
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
+    +Admits(int? age, string? sex) : bool
+  }
+  class SpecialtyRules <<Entity>> {
+    +Suggest(string symptom, int? triageLevel) : SpecialtySuggestion
+  }
+  class Voucher <<Aggregate Root>> {
+    +Id : int
+    +ReferralId : int
+    +QrCode : string
+    +Channel : string
+    +SentAt : DateTime?
+    +Institution : string
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
+  }
+  enum ESpecialtyError {
+    NotFound
+    Conflict
+    Validation
+  }
+  class GetAllSpecialtiesQuery <<Record>> {
+  }
+  class GetReferralByEpisodeQuery <<Record>> {
+    +EpisodeId : string
+  }
+  interface IReferralRepository {
+  }
+  interface ISpecialtyAssignmentService {
+  }
+  interface ISpecialtyRepository {
+  }
+  interface IVoucherRepository {
+  }
+  class ReassignReferralCommand <<Record>> {
+    +ReferralId : int
+    +NewSpecialtyId : int
+    +Reason : string
+  }
+  class ReferEpisodeCommand <<Record>> {
+    +EpisodeId : string
+    +SpecialtyId : int
+  }
+  class ReferralCreatedEvent <<Record>> {
+    +ReferralId : int
+    +EpisodeId : string
+    +SpecialtyId : int
+    +Room : string
+    +QueuePosition : int
+  }
+  class ReferralReassignedEvent <<Record>> {
+    +ReferralId : int
+    +EpisodeId : string
+    +NewSpecialtyId : int
+    +Room : string
+    +Reason : string
+  }
+  class SpecialtyError <<Record>> {
+    +Type : ESpecialtyError
+    +Message : string
+  }
+  class SpecialtySuggestion <<Record>> {
+    +HasSuggestion : bool
+  }
+  class SpecialtySuggestionResult <<Record>> {
+    +SpecialtyKey : string
+    +Rule : string
+    +DemographicRestriction : bool
+  }
+  class SuggestSpecialtyQuery <<Record>> {
+    +EpisodeId : string
+    +Symptom : string
+    +TriageLevel : int?
+    +PatientAge : int?
+    +PatientSex : string?
+  }
+}
+package "Infrastructure Layer" {
+  class ReferralRepository <<Repository>> {
+    +FindByEpisodeIdAsync(string episodeId) : Task<Referral?>
+    +CountWaitingBySpecialtyAsync(int specialtyId, = null) : Task<int>
+  }
+  class SpecialtyCatalogSeed {
+    +SeedSpecialtyCatalog(global::AppDbContext context) : void
+  }
+  class SpecialtyRepository <<Repository>> {
+    +FindByKeyAsync(string key) : Task<Specialty?>
+  }
+  class VoucherRepository <<Repository>> {
+  }
+}
+ISpecialtyAssignmentService <|.. SpecialtyAssignmentService
+IReferralCloser <|.. ReferralCloser
+IReferralLookup <|.. ReferralLookup
+IVoucherRepository <|.. VoucherRepository
+ISpecialtyRepository <|.. SpecialtyRepository
+IReferralRepository <|.. ReferralRepository
+Referral "0..*" }o-- "1" Specialty : deriva a >
+Referral "1" *-- "0..1" Voucher : emite >
+@enduml

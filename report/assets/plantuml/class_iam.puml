@@ -1,98 +1,261 @@
-@startuml IAM
-title Class Diagram - Bounded Context: Identity and Access Management
+@startuml class_iam
+title Class Diagram - Bounded Context: IAM
 skinparam monochrome true
 skinparam shadowing false
 skinparam classAttributeIconSize 0
 hide empty methods
+skinparam linetype ortho
+left to right direction
+skinparam nodesep 40
+skinparam ranksep 60
+set namespaceSeparator ::
 
-package "API Layer" {
+package "Interfaces Layer (REST)" {
+  class AuthenticationController <<Controller>> {
+    +SignIn(SignInResource signInResource) : Task<IActionResult>
+    +Register(InstitutionRegisterResource resource) : Task<IActionResult>
+    +SignOut() : IActionResult
+    +Me() : IActionResult
+  }
+  class PatientAuthenticationController <<Controller>> {
+    +SignIn(PatientSignInResource resource) : Task<IActionResult>
+    +Me() : IActionResult
+  }
+  class SessionsController <<Controller>> {
+    +GetAll() : IActionResult
+    +Open(OpenSessionResource resource) : IActionResult
+    +Close(int id) : IActionResult
+  }
   class UsersController <<Controller>> {
-    +LoginAsync(command: LoginRequest) : Task<ActionResult<TokenResponse>>
-    +RefreshTokenAsync(token: string) : Task<ActionResult<TokenResponse>>
-    +RequestPasswordRecoveryAsync(email: string) : Task<ActionResult<RecoveryLinkResponse>>
-    +ResetPasswordAsync(command: ResetPasswordCommand) : Task<ActionResult<ResetPasswordResponse>>
-    +LogoutAsync(userId: int) : Task<IActionResult>
+    -CurrentUser() : User?
+    +GetAll() : Task<IActionResult>
+    +GetById(int id) : Task<IActionResult>
+    +Create(StaffResource resource) : Task<IActionResult>
+    +Update(int id, UpdateUserResource resource) : Task<IActionResult>
+  }
+  interface IIamContextFacade {
   }
 }
-
 package "Application Layer" {
-  interface IAuthService <<interface>> {
-    +LoginAsync(command: LoginRequest) : Task<Result<TokenResponse>>
-    +RegisterFailedAttemptAsync(userId: int) : Task<Result<bool>>
-    +RequestRecoveryAsync(email: string) : Task<Result<RecoveryLinkResponse>>
-    +ResetPasswordAsync(command: ResetPasswordCommand) : Task<Result<bool>>
+  class IamContextFacade {
+    +FetchUserIdByUsername(string username) : Task<int>
+    +FetchUsernameByUserId(int userId) : Task<string>
+    +FetchInstitutionByUserId(int userId) : Task<string>
   }
-  class AuthService {
-    -_maxFailedAttempts : const int = 3
-    -_lockoutMinutes : const int = 15
-    +LoginAsync(command: LoginRequest) : Task<Result<TokenResponse>>
-    +RegisterFailedAttemptAsync(userId: int) : Task<Result<bool>>
+  class PatientSignInService <<Application Service>> {
   }
-  interface IJwtTokenGenerator <<interface>> {
-    +GenerateToken(user: User) : TokenResponse
+  class UserCommandService <<Application Service>> {
+    +Handle(SignUpCommand command) : Task<Result<User>>
+    +Handle(int callerId, CreateStaffCommand command) : Task<Result<User>>
+    +Handle(CreateStaffCommand command, string institution) : Task<Result<User>>
+    +Handle(int callerId, UpdateUserCommand command) : Task<Result<User>>
+    +Handle(UpdateUserCommand command) : Task<Result<User>>
   }
-  class JwtTokenGenerator {
-    -_signingKey : SecurityKey
-    -_expiryMinutes : int
+  class UserQueryService <<Application Service>> {
+    +Handle(GetUserByIdQuery query) : Task<User?>
+    +Handle(GetAllUsersQuery query) : Task<IEnumerable<User>>
+    +Handle(GetUserByUsernameQuery query) : Task<User?>
+    +Handle(GetUsersByInstitutionQuery query) : Task<IEnumerable<User>>
+  }
+  interface IHashingService {
+  }
+  interface IPatientDirectory {
+  }
+  interface IPatientSignInService {
+  }
+  interface ITokenService {
+  }
+  interface IUserCommandService {
+  }
+  interface IUserQueryService {
+  }
+  class PatientCredentials <<Record>> {
+    +PatientId : int
+    +FullName : string
+    +Identifier : string
+    +PasswordHash : string?
   }
 }
-
 package "Domain Layer" {
+  class IamErrors <<Entity>> {
+  }
+  class Session <<Aggregate Root>> {
+    +Id : string
+    +UserId : int
+    +Username : string
+    +OpenedAt : DateTime
+  }
   class User <<Aggregate Root>> {
-    -Id : int
-    -Username : string
-    -Email : string
-    -PasswordHash : string
-    -Role : UserRole <<enum>>
-    -Status : UserStatus <<enum>>
-    -FailedAttempts : int
-    -LockedUntil : DateTime?
-    +IsLocked() : bool
-    +RegisterFailedAttempt() : void
-    +ResetFailedAttempts() : void
-    +Suspend(reason: string) : void
+    +Id : UserId
+    +Username : string
+    +PasswordHash : string
+    +Password : string
+    +Names : string
+    +Surnames : string
+    +Email : string
+    +Role : string
+    +Unit : string
+    +Shift : string
+    +Institution : string
+    +IsAdmin : bool
+    +UpdateUsername(string username) : User
+    +UpdatePasswordHash(string passwordHash) : User
+    +SetPlainPassword(string password) : User
+    +UpdateProfile(string names, string surnames, string email) : User
+    +UpdateAssignment(string role, string unit, string shift) : User
+    +JoinInstitution(string institution, string role) : User
   }
-  enum UserRole {
-    TriageStaff
-    Patient
+  class User <<Aggregate Root>> {
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
   }
-  enum UserStatus {
-    Active
-    Locked
-    Suspended
+  class CreateStaffCommand <<Record>> {
+    +Username : string
+    +Password : string
+    +Names : string
+    +Surnames : string
+    +Email : string?
+    +Role : string?
+    +Unit : string?
+    +Shift : string?
+  }
+  class GetUserByIdQuery <<Record>> {
+    +Id : int
+  }
+  class GetUserByUsernameQuery <<Record>> {
+    +Username : string
+  }
+  class GetUsersByInstitutionQuery <<Record>> {
+    +Institution : string
+  }
+  interface IPasswordHasher {
+  }
+  interface ISessionRepository {
+  }
+  interface IUserRepository {
+  }
+  enum IamError {
+    None
+    UserNotFound
+    UsernameAlreadyTaken
+    InstitutionAlreadyRegistered
+    InvalidCredentials
+    NotEnoughPermissions
+    SeatLimitReached
+    OperationCancelled
+    DatabaseError
+    InternalServerError
+    ExternalServiceError
+  }
+  class PatientSession <<Record>> {
+  }
+  class PatientSignInCommand <<Record>> {
+    +Identifier : string
+    +Password : string
+  }
+  class RegisterInstitutionCommand <<Record>> {
+    +Institution : string
+    +Names : string
+    +Surnames : string
+    +Email : string?
+    +Username : string
+    +Password : string
+    +PlanId : string?
+    +CardNumber : string?
+  }
+  class SignInCommand <<Record>> {
+    +Username : string
+    +Password : string
+  }
+  class SignUpCommand <<Record>> {
+    +Username : string
+    +Password : string
+  }
+  class UpdateUserCommand <<Record>> {
+    +Id : int
+    +Names : string?
+    +Surnames : string?
+    +Email : string?
+    +Role : string?
+    +Shift : string?
+    +Unit : string?
+    +Password : string?
+  }
+  class UserId {
+    +int(UserId id) : implicit operator
+    +UserId(int value) : implicit operator
+    +ToString() : string
+  }
+  class UserRegisteredEvent <<Record>> {
+    +UserId : UserId
+    +Username : string
   }
 }
-
 package "Infrastructure Layer" {
-  interface IUserRepository <<interface>> {
-    +GetByUsernameOrEmailAsync(id: string) : Task<User?>
-    +GetByIdAsync(id: int) : Task<User?>
-    +UpdateAsync(user: User) : Task<void>
+  class AllowAnonymousAttribute {
   }
-  class UserRepository {
-    -_context : AppDbContext
+  class AuthorizeAttribute {
+    +OnAuthorization(AuthorizationFilterContext context) : void
   }
-  class RecoveryToken {
-    -Id : int
-    -UserId : int
-    -Token : string
-    -ExpiresAt : DateTime
-    -IsUsed : bool
+  class AuthorizePatientAttribute {
+    +OnAuthorization(AuthorizationFilterContext context) : void
   }
-  class AppDbContext <<DbContext>> {
+  class BCryptHashingService {
+    +HashPassword(string password) : string
+    +VerifyPassword(string password, string passwordHash) : bool
+  }
+  class HashingService {
+    +HashPassword(string password) : string
+    +VerifyPassword(string password, string passwordHash) : bool
+  }
+  class RequestAuthorizationMiddleware {
+    +InvokeAsync(HttpContext context, IUserQueryService userQueryService, ITokenService tokenService) : Task
+  }
+  class SessionRepository <<Repository>> {
+    +FindByIdAsync(string token) : Task<Session?>
+    +AddAsync(Session session) : Task
+    +Remove(Session session) : void
+    +CompleteAsync() : Task
+  }
+  class TokenService {
+    +GenerateToken(User user) : string
+    +GeneratePatientToken(PatientSession session) : string
+    +ValidatePatientToken(string token) : PatientSession?
+    +ValidateToken(string token) : int?
+  }
+  class TokenSettings {
+    +Secret : string
+  }
+  class UserRepository <<Repository>> {
+    +FindByUsernameAsync(string username) : Task<User?>
+    +FindByUsernameAsNoTrackingAsync(string username) : Task<User?>
+    +FindByIdAsNoTrackingAsync(UserId id) : Task<User?>
+    +ExistsByUsernameAsync(string username) : Task<bool>
+    +ListByInstitutionAsync(string institution) : Task<IEnumerable<User>>
+    +ExistsAdminByInstitutionAsync(string institution) : Task<bool>
+    +CountByInstitutionAsync(string institution) : Task<int>
+    +AddAsync(User entity) : Task
+    +FindByIdAsync(int id) : Task<User?>
+    +Update(User entity) : void
+    +Remove(User entity) : void
+    +ListAsync() : Task<IEnumerable<User>>
   }
 }
-
-UsersController --> IAuthService
-AuthService ..|> IAuthService
-AuthService --> IJwtTokenGenerator
-JwtTokenGenerator ..|> IJwtTokenGenerator
-AuthService --> User
-User --> UserRole
-User --> UserStatus
-AuthService --> IUserRepository
-UserRepository ..|> IUserRepository
-UserRepository --> AppDbContext
-AppDbContext o-- User
-AppDbContext o-- RecoveryToken
+IIamContextFacade <|.. IamContextFacade
+IUserCommandService <|.. UserCommandService
+IPatientSignInService <|.. PatientSignInService
+IUserQueryService <|.. UserQueryService
+AggregateRoot <|.. User
+IPasswordHasher <|.. BCryptHashingService
+IHashingService <|.. HashingService
+ISessionRepository <|.. SessionRepository
+IUserRepository <|.. UserRepository
+Attribute <|.. AllowAnonymousAttribute
+Attribute <|.. AuthorizeAttribute
+IAuthorizationFilter <|.. AuthorizeAttribute
+Attribute <|.. AuthorizePatientAttribute
+IAuthorizationFilter <|.. AuthorizePatientAttribute
+ITokenService <|.. TokenService
+User "1" *-- "0..*" Session : abre >
+User "1" *-- "0..*" PatientSession : representa <
 @enduml

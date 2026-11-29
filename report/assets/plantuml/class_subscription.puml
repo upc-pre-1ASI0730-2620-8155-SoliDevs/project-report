@@ -1,107 +1,154 @@
-@startuml Subscription
-title Class Diagram - Bounded Context: Subscription and Payment Management
+@startuml class_subscription
+title Class Diagram - Bounded Context: Subscription
 skinparam monochrome true
 skinparam shadowing false
 skinparam classAttributeIconSize 0
 hide empty methods
+skinparam linetype ortho
+left to right direction
+skinparam nodesep 40
+skinparam ranksep 60
+set namespaceSeparator ::
 
-package "API Layer" {
+package "Interfaces Layer (REST)" {
+  class InstitutionsController <<Controller>> {
+    +GetAll() : Task<ActionResult<IEnumerable<InstitutionResource>>>
+    +GetById(int id) : Task<ActionResult<InstitutionResource>>
+    +Create(CreateInstitutionResource resource) : Task<ActionResult<InstitutionResource>>
+  }
+  class PlansController <<Controller>> {
+    +GetAll() : Task<IActionResult>
+  }
   class SubscriptionsController <<Controller>> {
-    +GetPlansAsync() : Task<ActionResult<IEnumerable<PlanDto>>>
-    +ContractPlanAsync(command: ContractPlanCommand) : Task<ActionResult<SubscriptionDto>>
-    +ProcessPaymentAsync(subscriptionId: int, command: ProcessPaymentCommand) : Task<ActionResult<PaymentDto>>
-    +RenewAsync(subscriptionId: int) : Task<ActionResult<SubscriptionDto>>
-    +CancelAsync(subscriptionId: int) : Task<IActionResult>
-    +ChangeTierAsync(subscriptionId: int, command: ChangeTierCommand) : Task<ActionResult<SubscriptionDto>>
+    -CurrentInstitution() : string?
+    +GetAll() : Task<IActionResult>
+    +Create(SaveSubscriptionResource body) : Task<IActionResult>
+    +Update(string id, SubscriptionEntity body) : Task<IActionResult>
+    +Renew(string id, RenewResource body) : Task<IActionResult>
+    +AutoCharge(string id) : Task<IActionResult>
   }
 }
-
 package "Application Layer" {
-  interface ISubscriptionService <<interface>> {
-    +ContractPlanAsync(command: ContractPlanCommand) : Task<Result<SubscriptionDto>>
-    +ProcessPaymentAsync(command: ProcessPaymentCommand) : Task<Result<PaymentDto>>
-    +RenewAsync(subscriptionId: int) : Task<Result<SubscriptionDto>>
-    +CancelAsync(subscriptionId: int) : Task<Result<bool>>
-    +ChangeTierAsync(subscriptionId: int, command: ChangeTierCommand) : Task<Result<SubscriptionDto>>
+  class SubscriptionCommandService <<Application Service>> {
+    +StartTrialAsync(string institution, string planId, string cardNumber) : Task<TrialResult>
+    +CreateAsync(SubscriptionEntity subscription) : Task<SubscriptionEntity>
+    +RenewAsync(string subscriptionId, string method) : Task<ChargeResult>
+    +AutoChargeAsync(string subscriptionId) : Task<ChargeResult>
+    -PriceFor(SubscriptionEntity subscription, Plan? plan) : decimal
+    -NextRenewal(string current, string billingCycle) : string
+    -MaskCard(string raw) : string
   }
-  class SubscriptionService {
-    -_gracePeriodDays : const int = 5
-    +ProcessPaymentAsync(command: ProcessPaymentCommand) : Task<Result<PaymentDto>>
-  }
-  interface IPaymentGateway <<interface>> {
-    +ChargeAsync(institutionId: int, amount: decimal) : Task<GatewayResult>
-  }
-  class PaymentGatewayAdapter {
-    -_httpClient : HttpClient
+  class SubscriptionQueryService <<Application Service>> {
+    +ListByInstitutionAsync(string institution) : Task<IEnumerable<SubscriptionEntity>>
+    +FindByIdAsync(string id) : Task<SubscriptionEntity?>
+    +FindCurrentPlanAsync(string institution) : Task<Plan?>
+    +ListPlansAsync() : Task<IEnumerable<Plan>>
   }
 }
-
 package "Domain Layer" {
+  class Institution <<Entity>> {
+    +Id : int
+    +Name : string
+    +Ruc : string
+    +Address : string
+    +Phone : string
+    +Email : string
+    +Active : bool
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
+  }
+  class Payment <<Aggregate Root>> {
+    +Id : int
+    +SubscriptionId : string
+    +Amount : decimal
+    +Currency : string
+    +Status : string
+    +Method : string
+    +PaidAt : DateTime
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
+  }
+  class Plan <<Aggregate Root>> {
+    +Id : string
+    +Name : string
+    +For : string
+    +MonthlyPrice : decimal
+    +AnnualPrice : decimal
+    +MaxUsers : int
+    +Features : List<string>
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
+  }
   class Subscription <<Aggregate Root>> {
-    -Id : int
-    -InstitutionId : int
-    -PlanId : int
-    -State : SubscriptionState <<enum>>
-    -StartDate : DateOnly
-    -RenewalDate : DateOnly
-    -CancelledAt : DateTime?
-    +Activate(payment: Payment) : void
-    +MarkPastDue() : void
-    +Renew() : void
-    +Cancel() : void
-    +ChangeTier(plan: Plan) : void
+    +Id : string
+    +Institution : string
+    +PlanId : string
+    +BillingCycle : string
+    +Status : string
+    +StartedAt : DateTime?
+    +TrialEndsAt : DateTime?
+    +RenewalDate : string
+    +GraceDays : int
+    +PaymentMethod : string
+    +Payments : List<Payment>
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
   }
-  class Plan {
-    -Id : int
-    -Code : string
-    -Name : string
-    -MonthlyPrice : decimal
-    -AnnualPrice : decimal
-    -IncludesPatientPortal : bool
-    -IncludesHisIntegration : bool
+  class ChargeResult <<Record>> {
+    +Approved : bool
+    +SubscriptionEntity : SubscriptionEntity
   }
-  class Payment {
-    -Id : int
-    -SubscriptionId : int
-    -Amount : decimal
-    -State : PaymentStatus <<enum>>
-    -GatewayReference : string?
-    -PaidAt : DateTime?
-    +MarkConfirmed(reference: string) : void
-    +MarkFailed() : void
+  class GatewayResult <<Record>> {
+    +Approved : bool
+    +Status : string
+    +Method : string
   }
-  enum SubscriptionState {
-    Active
-    PastDue
-    Cancelled
+  interface IInstitutionRepository {
   }
-  enum PaymentStatus {
-    Pending
-    Confirmed
-    Failed
+  interface IPaymentGateway {
+  }
+  interface ISubscriptionCommandService {
+  }
+  interface ISubscriptionQueryService {
+  }
+  interface ISubscriptionRepository {
+  }
+  class TrialResult <<Record>> {
+    +Id : string
+    +Institution : string
+    +PlanId : string
+    +Status : string
+    +TrialEndsAt : DateTime?
   }
 }
-
 package "Infrastructure Layer" {
-  interface ISubscriptionRepository <<interface>> {
-    +GetByIdAsync(id: int) : Task<Subscription?>
-    +GetByInstitutionAsync(institutionId: int) : Task<Subscription?>
-    +AddAsync(subscription: Subscription) : Task<void>
-    +UpdateAsync(subscription: Subscription) : Task<void>
+  class InstitutionRepository <<Repository>> {
+    +FindByNameAsync(string name) : Task<Institution?>
+    +ExistsByRucAsync(string ruc) : Task<bool>
+    +CompleteAsync() : Task
   }
-  class SubscriptionRepository {
-    -_context : AppDbContext
+  class PlanRepository <<Repository>> {
+    +ListAsync() : Task<List<Plan>>
+    +FindByIdAsync(string id) : Task<Plan?>
+    +AddAsync(Plan plan) : Task
+    +CompleteAsync() : Task
+  }
+  class SimulatedPaymentGateway {
+    +Charge(decimal amount, string method) : GatewayResult
+  }
+  class SubscriptionRepository <<Repository>> {
+    +FindByIdAsync(string id) : Task<SubscriptionEntity?>
+    +ListByInstitutionAsync(string institution) : Task<IEnumerable<SubscriptionEntity>>
+    +ListAsync() : Task<IEnumerable<SubscriptionEntity>>
+    +AddAsync(SubscriptionEntity subscription) : Task
+    +CompleteAsync() : Task
   }
 }
-
-SubscriptionsController --> ISubscriptionService
-SubscriptionService ..|> ISubscriptionService
-SubscriptionService --> Subscription
-SubscriptionService --> Plan
-SubscriptionService --> Payment
-SubscriptionService --> IPaymentGateway
-PaymentGatewayAdapter ..|> IPaymentGateway
-Subscription --> SubscriptionState
-Payment --> PaymentStatus
-SubscriptionService --> ISubscriptionRepository
+ISubscriptionCommandService <|.. SubscriptionCommandService
+ISubscriptionQueryService <|.. SubscriptionQueryService
+IPaymentGateway <|.. SimulatedPaymentGateway
+IInstitutionRepository <|.. InstitutionRepository
+ISubscriptionRepository <|.. SubscriptionRepository
+Subscription "0..*" }o-- "1" Plan : contratado bajo >
+Subscription "0..*" }o-- "1" Institution : pertenece a >
 @enduml
