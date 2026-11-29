@@ -978,7 +978,7 @@ Los aspectos seleccionados corresponden a las áreas trabajadas en este sprint: 
 
 #### 5.2.4.3. Sprint Backlog 4
 
-Tras la retroalimentación recibida en la revisión del Sprint 3, este backlog se construyó desde el inicio con cada historia descompuesta en tareas de ingeniería de 4 a 8 horas, y cada tarea vinculada a los commits que la implementaron (sección 5.2.4.4).
+Cada historia del Sprint 4 se descompuso en tareas de ingeniería de 4 a 8 horas, y cada tarea está vinculada a los commits que la implementaron (sección 5.2.4.4).
 
 Las siguientes capturas muestran el tablero del equipo (Jira) con el sprint backlog 4 mapeado por User Story y tareas de ingeniería, cada una estimada entre 4 y 8 horas:
 
@@ -995,7 +995,7 @@ A continuación, se detallan las User Stories priorizadas, las tareas de ingenie
 | US35 | Acceso seguro al portal | T-03 | Código de acceso al portal | EnablePortal con hash BCrypt, rotación del código y devolución única en el registro | 5 | Ochoa Prado, Enrique Augusto | Done |
 | US36 | Visualización en solo lectura | T-04 | Modelo de lectura del portal | PortalOverviewService con los puertos IClassificationLookup e IReferralLookup y endpoints /portal/overview y /portal/queue | 6 | Ochoa Prado, Enrique Augusto | Done |
 | US36 | Visualización en solo lectura | T-05 | Vistas Mi estado y Mi turno | Estado del episodio, nivel, signos y derivación; turno en vivo con actualización cada 45 s y diseño móvil | 6 | Ochoa Prado, Enrique Augusto | Done |
-| US36 | Visualización en solo lectura | T-34 | Línea de cuidado hasta la derivación | La línea temporal del portal termina en la espera de consulta: la derivación es la etapa actual y el historial de visitas la reporta como resultado | 4 | Huayta Fuentes, Hernan Gabriel | Done |
+| US36 | Visualización en solo lectura | T-34 | Línea de cuidado hasta la derivación | La línea temporal del portal termina en la espera de consulta: la derivación es la etapa actual y el historial de visitas la reporta como resultado; el diálogo de registro muestra solo el código de acceso y el comprobante conserva el único QR del flujo | 4 | Huayta Fuentes, Hernan Gabriel | Done |
 | US38 | Explicación de prioridad asignada | T-06 | Explicación de la prioridad asignada | Significado del nivel NT-158 en lenguaje simple, en español e inglés, dentro del portal | 4 | Ochoa Prado, Enrique Augusto | Done |
 | US37 | Posición en cola de espera | T-07 | Indicaciones de espera | Recomendaciones por estado del episodio en la pantalla de turno | 4 | Ochoa Prado, Enrique Augusto | Done |
 | US33 | Comprobante de derivación | T-08 | Comprobante sellado | VoucherCodeCipher (AES-256-GCM, clave PBKDF2) y endpoint POST /vouchers/referral/{id}/issue | 6 | Huayta Fuentes, Hernan Gabriel | Done |
@@ -1242,8 +1242,8 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-32 | triaid-platform | develop | `57ecddd` | docs(changelog): add version 1.13.1 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-33 | triaid-platform | main | `bcc2b46` | chore(release): prepare version 2.0.0 | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-33 | triaid-webapp | main | `70d72a5` | docs(changelog): add version 4.0.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-34 | triaid-webapp | develop | `630a484` | refactor(portal): end the care timeline at the specialty handoff | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-34 | triaid-webapp | develop | `595f72a` | docs(changelog): add version 3.16.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-34 | triaid-webapp | develop | `3f41e94` | refactor(portal): end the care timeline at the specialty handoff | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-34 | triaid-webapp | develop | `6afb48c` | docs(changelog): add version 3.16.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
