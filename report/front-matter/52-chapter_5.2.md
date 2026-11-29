@@ -484,10 +484,10 @@ Cada historia se descompuso en tareas de ingeniería de 4 a 8 horas, vinculadas 
 | US-46 | Endpoint de cálculo de prioridad | T-08 | Agregado Classification | Comandos, eventos ClassificationConfirmed/Modified y repositorio | 5 | Hernan Huayta | Done |
 | US-47 | Endpoint de confirmación de triaje | T-09 | API de clasificaciones | ClassificationsController: sugerir, confirmar, modificar y consultas por episodio | 5 | Hernan Huayta | Done |
 | US-20 | Aprobación de prioridad sugerida | T-10 | Alineación con el cliente web | Estado Assigned y aprobación antes de confirmar la clasificación | 4 | Hernan Huayta | Done |
-| US-49 | Endpoint de transmisión de alertas | T-11 | Dominio Alerting | Agregado Alert con nivel, métrica y estado | 5 | Nicolás Castro | Done |
-| US-49 | Endpoint de transmisión de alertas | T-12 | Ciclo de vida de alertas | Comandos crear, reconocer, escalar y resolver; repositorio EF Core | 5 | Nicolás Castro | Done |
-| US-49 | Endpoint de transmisión de alertas | T-13 | API de alertas | AlertsController con recursos, assemblers y consulta de alertas activas | 5 | Nicolás Castro | Done |
-| US-27 | Reconocimiento de alerta | T-14 | Centro de alertas web | Reconocimiento directo y escalamiento con confirmación a Trauma Shock | 5 | Nicolás Castro | Done |
+| US-49 | Endpoint de transmisión de incidentes | T-11 | Dominio Alerting | Agregado Alert con nivel, métrica y estado | 5 | Nicolás Castro | Done |
+| US-49 | Endpoint de transmisión de incidentes | T-12 | Ciclo de vida de alertas | Comandos crear, reconocer, escalar y resolver; repositorio EF Core | 5 | Nicolás Castro | Done |
+| US-49 | Endpoint de transmisión de incidentes | T-13 | API de alertas | AlertsController con recursos, assemblers y consulta de alertas activas | 5 | Nicolás Castro | Done |
+| US-27 | Reconocimiento de incidente | T-14 | Centro de alertas web | Reconocimiento directo y escalamiento con confirmación a Trauma Shock | 5 | Nicolás Castro | Done |
 | US-30 | Recomendación de especialidad | T-15 | Reglas de especialidad | SpecialtyRules (US30 a US33) y catálogo codificado de dieciséis síntomas | 5 | Hernan Huayta | Done |
 | US-30 | Recomendación de especialidad | T-16 | Catálogo de especialidades | Semilla de especialidades y endpoint de síntomas | 4 | Hernan Huayta | Done |
 | US-31 | Asignación a consultorio | T-17 | Dominio Specialty Assignment | Agregados Referral, Specialty y Voucher; comandos y eventos de dominio | 6 | Hernan Huayta | Done |
@@ -939,30 +939,30 @@ En esta sección se especifican los aspectos principales del Sprint Planning Mee
 | Sprint 4 Review Summary | Durante el Sprint 4 se entregó el Portal del Paciente full-stack (inicio de sesión con código de acceso, estado, turno en vivo y comprobante), el comprobante de derivación con token sellado AES-GCM, escáner de QR en admisión y envío por correo electrónico, la refactorización de Alerting al bounded context Incidents con reconocimiento, escalamiento a Trauma Shock y auditoría, el aislamiento de datos por institución con identidad única por institución, la internacionalización de la API (Accept-Language) y de la interfaz (catálogos anidados), la documentación OpenAPI de las 74 operaciones, el README y la licencia, y los releases 4.0.0 (web) y 2.0.0 (API) publicados en main. |
 | Sprint 4 Retrospective Summary | El equipo identificó como acierto definir los puertos entre bounded contexts (IClassificationLookup, IAdmissionLookup, ITriageLookup, IReferralCloser) antes de integrar el portal, lo que evitó que un contexto tocara el modelo de otro. Como oportunidades de mejora se acordó: (1) verificar el remitente de Resend con un dominio propio antes de la entrega final, dado que el remitente de prueba solo entrega a la cuenta del proveedor; (2) mantener el tablero de Jira actualizado con la misma descomposición que el reporte; (3) reservar tiempo para revisar la documentación de endpoints en cada versión. |
 | Sprint 4 Goal | Nuestro enfoque es que el paciente y el personal operen sobre una plataforma multi-institución lista para presentación: el paciente consulta su estado, turno y comprobante desde el portal; el personal escanea y envía comprobantes sellados, gestiona incidentes clínicos con escalamiento y auditoría, y cada institución trabaja solo con sus datos en su idioma.<br>Creemos que esto completa el flujo clínico del producto y deja la plataforma en un estado de release estable (4.0.0 / 2.0.0). |
-| Sprint 4 Velocity | Para este Sprint 4, considerando la velocidad de los sprints previos y el alcance de integración del portal, el aislamiento multi-institución y la refactorización de incidentes, se ha establecido un Velocity de 64 Story Points. |
-| Sum of Story Points | 64 |
+| Sprint 4 Velocity | Para este Sprint 4, considerando la velocidad de los sprints previos y el alcance de integración del portal, el aislamiento multi-institución y la refactorización de incidentes, se ha establecido un Velocity de 59 Story Points. |
+| Sum of Story Points | 59 |
 
 Historias del Sprint 4 y su estimación:
 
 | US Id | Título | Story Points | Tasks |
 |---|---|---|---|
-| US35 | Acceso seguro al portal | 5 | T-01, T-02, T-03 |
-| US36 | Visualización en solo lectura | 5 | T-04, T-05, T-34 |
-| US37 | Posición en cola de espera | 3 | T-07 |
-| US38 | Explicación de prioridad asignada | 3 | T-06 |
-| US33 | Comprobante de derivación | 8 | T-08, T-09, T-10, T-11, T-12 |
-| US27 | Reconocimiento de alerta | 5 | T-13, T-14, T-15 |
-| US28 | Escalamiento de paciente crítico | 5 | T-16, T-17 |
-| US29 | Auditoría de alertas emitidas | 3 | T-18, T-19 |
-| US10 | Consulta de historial de visitas | 3 | T-20 |
-| US40 | Autenticación del personal | 5 | T-21, T-22 |
-| US51 | Contratación de plan institucional | 3 | T-23 |
-| US53 | Acceso al portal según plan | 3 | T-24 |
-| US54 | Registro de la institución contratante | 3 | T-23 |
-| US55 | Vinculación de usuarios a la institución | 5 | T-25, T-26 |
+| US-35 | Acceso seguro al portal | 5 | T-01, T-02, T-03 |
+| US-36 | Visualización en solo lectura | 5 | T-04, T-05, T-34 |
+| US-37 | Posición en cola de espera | 3 | T-07 |
+| US-38 | Explicación de prioridad asignada | 3 | T-06 |
+| US-33 | Comprobante de derivación | 8 | T-08, T-09, T-10, T-11, T-12 |
+| US-27 | Reconocimiento de incidente | 5 | T-13, T-14, T-15 |
+| US-28 | Escalamiento de paciente crítico | 5 | T-16, T-17 |
+| US-29 | Auditoría de incidentes emitidos | 3 | T-18, T-19 |
+| US-10 | Consulta de historial de visitas | 3 | T-20 |
+| US-40 | Autenticación del personal | 5 | T-21, T-22 |
+| US-51 | Contratación de plan institucional | 3 | T-23 |
+| US-53 | Acceso al portal según plan | 3 | T-24 |
+| US-54 | Registro de la institución contratante | 3 | T-23 |
+| US-55 | Vinculación de usuarios a la institución | 5 | T-25, T-26 |
 | — | Tarea técnica: internacionalización y pulido de la interfaz | — | T-27, T-28, T-29 |
-| US45 | Desplegar la aplicación | 5 | T-30, T-31, T-32, T-33 |
-| **Total** | | **64** | **34 tasks · 178 h** |
+| — | Tarea técnica: despliegue, documentación y release | — | T-30, T-31, T-32, T-33 |
+| **Total** | | **59** | **34 tasks · 178 h** |
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
 
@@ -991,40 +991,40 @@ A continuación, se detallan las User Stories priorizadas, las tareas de ingenie
 
 | US Id | Title | Task Id | Task Title | Description | Estimation (Hours) | Assigned To | Status |
 |-------|-------|--------|------------|-------------|---------------------|-------------|--------|
-| US35 | Acceso seguro al portal | T-01 | Acceso seguro al portal | BC Patient Portal en el cliente: layout por pestañas, inicio de sesión, rutas, estilos y i18n | 6 | Ochoa Prado, Enrique Augusto | Done |
-| US35 | Acceso seguro al portal | T-02 | Autenticación del paciente en IAM | PatientSignInService, PatientSession, PatientAuthenticationController y puerto IPatientDirectory implementado por Patient Registration | 6 | Ochoa Prado, Enrique Augusto | Done |
-| US35 | Acceso seguro al portal | T-03 | Código de acceso al portal | EnablePortal con hash BCrypt, rotación del código y devolución única en el registro | 5 | Ochoa Prado, Enrique Augusto | Done |
-| US36 | Visualización en solo lectura | T-04 | Modelo de lectura del portal | PortalOverviewService con los puertos IClassificationLookup e IReferralLookup y endpoints /portal/overview y /portal/queue | 6 | Ochoa Prado, Enrique Augusto | Done |
-| US36 | Visualización en solo lectura | T-05 | Vistas Mi estado y Mi turno | Estado del episodio, nivel, signos y derivación; turno en vivo con actualización cada 45 s y diseño móvil | 6 | Ochoa Prado, Enrique Augusto | Done |
-| US36 | Visualización en solo lectura | T-34 | Línea de cuidado hasta la derivación | La línea temporal del portal termina en la espera de consulta: la derivación es la etapa actual y el historial de visitas la reporta como resultado; el diálogo de registro muestra solo el código de acceso y el comprobante conserva el único QR del flujo | 4 | Huayta Fuentes, Hernan Gabriel | Done |
-| US38 | Explicación de prioridad asignada | T-06 | Explicación de la prioridad asignada | Significado del nivel NT-158 en lenguaje simple, en español e inglés, dentro del portal | 4 | Ochoa Prado, Enrique Augusto | Done |
-| US37 | Posición en cola de espera | T-07 | Indicaciones de espera | Recomendaciones por estado del episodio en la pantalla de turno | 4 | Ochoa Prado, Enrique Augusto | Done |
-| US33 | Comprobante de derivación | T-08 | Comprobante sellado | VoucherCodeCipher (AES-256-GCM, clave PBKDF2) y endpoint POST /vouchers/referral/{id}/issue | 6 | Huayta Fuentes, Hernan Gabriel | Done |
-| US33 | Comprobante de derivación | T-09 | QR en el comprobante | Representación del token sellado como QR en el comprobante del personal, del portal y descargable | 5 | Huayta Fuentes, Hernan Gabriel | Done |
-| US33 | Comprobante de derivación | T-10 | Escáner de QR en admisión | Lectura con cámara (html5-qrcode) y desde imagen (jsQR); verificación por GET /vouchers/verify/{code} | 6 | Huayta Fuentes, Hernan Gabriel | Done |
-| US33 | Comprobante de derivación | T-11 | Comprobante por e-mail | HTML con QR embebido enviado con Resend; guarda el correo del paciente si se solicita | 6 | Huayta Fuentes, Hernan Gabriel | Done |
-| US33 | Comprobante de derivación | T-12 | Comprobante auditable | Voucher como IAuditableEntity con CreatedAt y UpdatedAt | 4 | Huayta Fuentes, Hernan Gabriel | Done |
-| US27 | Reconocimiento de alerta | T-13 | Refactor Alerting a Incidents (dominio) | Agregado Incident, comandos y consultas de ciclo de vida; controlador bajo /api/v1/incidents | 8 | Castro Solorza, Nicolás Eduardo | Done |
-| US27 | Reconocimiento de alerta | T-14 | Migración del esquema de incidentes | IncidentsSchema renombra la tabla alert, añade columnas de auditoría y respalda los datos al arrancar | 5 | Huayta Fuentes, Hernan Gabriel | Done |
-| US27 | Reconocimiento de alerta | T-15 | Centro de incidentes | Lista por institución, reconocer, filtros por estado, campana y textos en ES/EN | 5 | Castro Solorza, Nicolás Eduardo | Done |
-| US28 | Escalamiento de paciente crítico | T-16 | Escalamiento a Trauma Shock | Escalar una vez por episodio, reasignar la derivación a Trauma Shock y feedback de confirmación | 5 | Huayta Fuentes, Hernan Gabriel | Done |
-| US28 | Escalamiento de paciente crítico | T-17 | Especialidad Trauma Shock | Semilla de la especialidad crítica y reglas de derivación | 4 | Huayta Fuentes, Hernan Gabriel | Done |
-| US29 | Auditoría de alertas emitidas | T-18 | Auditoría de incidentes | IncidentAudit y reportes del turno con incidentes por estado y nivel | 5 | Castro Solorza, Nicolás Eduardo | Done |
-| US29 | Auditoría de alertas emitidas | T-19 | Incidencias en idioma neutro | Métricas almacenadas como claves y traducidas al mostrarse; migración de registros existentes | 5 | Castro Solorza, Nicolás Eduardo | Done |
-| US10 | Consulta de historial de visitas | T-20 | Historial de visitas | Cada visita con nivel de triaje, especialidad, resultado y visita actual resaltada | 6 | Ochoa Prado, Enrique Augusto | Done |
-| US40 | Autenticación del personal | T-21 | Sesión del personal con JWT | Inicio de sesión con token en cada petición y sesión por pestaña | 5 | Huayta Fuentes, Hernan Gabriel | Done |
-| US40 | Autenticación del personal | T-22 | Cuentas del personal | Tarjetas de personal con roles y turnos traducidos, buscador y filtros por rol | 5 | Ochoa Prado, Enrique Augusto | Done |
-| US54 | Registro de la institución contratante | T-23 | Registro con prueba y dos planes | Fecha de renovación de la prueba, estado de gracia y planes Esencial y Profesional en la web, la landing y el backend | 5 | Huayta Fuentes, Hernan Gabriel | Done |
-| US53 | Acceso al portal según plan | T-24 | Acceso condicionado al plan | Guard de acceso que combina sesión y suscripción; pantalla de cuenta suspendida | 5 | Huayta Fuentes, Hernan Gabriel | Done |
-| US55 | Vinculación de usuarios a la institución | T-25 | Aislamiento por institución | Institution en pacientes y episodios; listas, colas, clasificaciones, derivaciones e incidencias filtradas por la institución de la sesión | 6 | Huayta Fuentes, Hernan Gabriel | Done |
-| US55 | Vinculación de usuarios a la institución | T-26 | Identidad única por institución | DNI y correo únicos dentro de cada institución; índices compuestos creados al arrancar | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-35 | Acceso seguro al portal | T-01 | Acceso seguro al portal | BC Patient Portal en el cliente: layout por pestañas, inicio de sesión, rutas, estilos y i18n | 6 | Ochoa Prado, Enrique Augusto | Done |
+| US-35 | Acceso seguro al portal | T-02 | Autenticación del paciente en IAM | PatientSignInService, PatientSession, PatientAuthenticationController y puerto IPatientDirectory implementado por Patient Registration | 6 | Ochoa Prado, Enrique Augusto | Done |
+| US-35 | Acceso seguro al portal | T-03 | Código de acceso al portal | EnablePortal con hash BCrypt, rotación del código y devolución única en el registro | 5 | Ochoa Prado, Enrique Augusto | Done |
+| US-36 | Visualización en solo lectura | T-04 | Modelo de lectura del portal | PortalOverviewService con los puertos IClassificationLookup e IReferralLookup y endpoints /portal/overview y /portal/queue | 6 | Ochoa Prado, Enrique Augusto | Done |
+| US-36 | Visualización en solo lectura | T-05 | Vistas Mi estado y Mi turno | Estado del episodio, nivel, signos y derivación; turno en vivo con actualización cada 45 s y diseño móvil | 6 | Ochoa Prado, Enrique Augusto | Done |
+| US-36 | Visualización en solo lectura | T-34 | Línea de cuidado hasta la derivación | La línea temporal del portal termina en la espera de consulta: la derivación es la etapa actual y el historial de visitas la reporta como resultado; el diálogo de registro muestra solo el código de acceso y el comprobante conserva el único QR del flujo | 4 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-38 | Explicación de prioridad asignada | T-06 | Explicación de la prioridad asignada | Significado del nivel NT-158 en lenguaje simple, en español e inglés, dentro del portal | 4 | Ochoa Prado, Enrique Augusto | Done |
+| US-37 | Posición en cola de espera | T-07 | Indicaciones de espera | Recomendaciones por estado del episodio en la pantalla de turno | 4 | Ochoa Prado, Enrique Augusto | Done |
+| US-33 | Comprobante de derivación | T-08 | Comprobante sellado | VoucherCodeCipher (AES-256-GCM, clave PBKDF2) y endpoint POST /vouchers/referral/{id}/issue | 6 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-33 | Comprobante de derivación | T-09 | QR en el comprobante | Representación del token sellado como QR en el comprobante del personal, del portal y descargable | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-33 | Comprobante de derivación | T-10 | Escáner de QR en admisión | Lectura con cámara (html5-qrcode) y desde imagen (jsQR); verificación por GET /vouchers/verify/{code} | 6 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-33 | Comprobante de derivación | T-11 | Comprobante por e-mail | HTML con QR embebido enviado con Resend; guarda el correo del paciente si se solicita | 6 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-33 | Comprobante de derivación | T-12 | Comprobante auditable | Voucher como IAuditableEntity con CreatedAt y UpdatedAt | 4 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-27 | Reconocimiento de incidente | T-13 | Refactor Alerting a Incidents (dominio) | Agregado Incident, comandos y consultas de ciclo de vida; controlador bajo /api/v1/incidents | 8 | Castro Solorza, Nicolás Eduardo | Done |
+| US-27 | Reconocimiento de incidente | T-14 | Migración del esquema de incidentes | IncidentsSchema renombra la tabla alert, añade columnas de auditoría y respalda los datos al arrancar | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-27 | Reconocimiento de incidente | T-15 | Centro de incidentes | Lista por institución, reconocer, filtros por estado, campana y textos en ES/EN | 5 | Castro Solorza, Nicolás Eduardo | Done |
+| US-28 | Escalamiento de paciente crítico | T-16 | Escalamiento a Trauma Shock | Escalar una vez por episodio, reasignar la derivación a Trauma Shock y feedback de confirmación | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-28 | Escalamiento de paciente crítico | T-17 | Especialidad Trauma Shock | Semilla de la especialidad crítica y reglas de derivación | 4 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-29 | Auditoría de incidentes emitidos | T-18 | Auditoría de incidentes | IncidentAudit y reportes del turno con incidentes por estado y nivel | 5 | Castro Solorza, Nicolás Eduardo | Done |
+| US-29 | Auditoría de incidentes emitidos | T-19 | Incidencias en idioma neutro | Métricas almacenadas como claves y traducidas al mostrarse; migración de registros existentes | 5 | Castro Solorza, Nicolás Eduardo | Done |
+| US-10 | Consulta de historial de visitas | T-20 | Historial de visitas | Cada visita con nivel de triaje, especialidad, resultado y visita actual resaltada | 6 | Ochoa Prado, Enrique Augusto | Done |
+| US-40 | Autenticación del personal | T-21 | Sesión del personal con JWT | Inicio de sesión con token en cada petición y sesión por pestaña | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-40 | Autenticación del personal | T-22 | Cuentas del personal | Tarjetas de personal con roles y turnos traducidos, buscador y filtros por rol | 5 | Ochoa Prado, Enrique Augusto | Done |
+| US-54 | Registro de la institución contratante | T-23 | Registro con prueba y dos planes | Fecha de renovación de la prueba, estado de gracia y planes Esencial y Profesional en la web, la landing y el backend | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-53 | Acceso al portal según plan | T-24 | Acceso condicionado al plan | Guard de acceso que combina sesión y suscripción; pantalla de cuenta suspendida | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-55 | Vinculación de usuarios a la institución | T-25 | Aislamiento por institución | Institution en pacientes y episodios; listas, colas, clasificaciones, derivaciones e incidencias filtradas por la institución de la sesión | 6 | Huayta Fuentes, Hernan Gabriel | Done |
+| US-55 | Vinculación de usuarios a la institución | T-26 | Identidad única por institución | DNI y correo únicos dentro de cada institución; índices compuestos creados al arrancar | 5 | Huayta Fuentes, Hernan Gabriel | Done |
 | — | Tarea técnica: internacionalización y pulido de la interfaz | T-27 | Mensajes de la API en dos idiomas | ApiMessages (.resx ES/EN), IStringLocalizer y cabecera Accept-Language desde el cliente | 6 | Castro Solorza, Nicolás Eduardo | Done |
 | — | Tarea técnica: internacionalización y pulido de la interfaz | T-28 | Catálogos i18n anidados | Claves por módulo resueltas nativamente por vue-i18n; claves renombradas | 5 | Castro Solorza, Nicolás Eduardo | Done |
 | — | Tarea técnica: internacionalización y pulido de la interfaz | T-29 | Pulido de la interfaz en móvil | Pacientes, panel, comprobante, acciones de derivación y sidebar con menú desplazable | 5 | Castro Solorza, Nicolás Eduardo | Done |
-| US45 | Desplegar la aplicación | T-30 | Puertos entre bounded contexts | IClassificationLookup, IReferralLookup, IAdmissionLookup, ITriageLookup e IReferralCloser; el portal dentro de Patient Registration e IAM | 6 | Huayta Fuentes, Hernan Gabriel | Done |
-| US45 | Desplegar la aplicación | T-31 | Documentación de la API y del repositorio | 74 operaciones con EndpointSummary, EndpointDescription y respuestas; README y LICENSE | 5 | Huayta Fuentes, Hernan Gabriel | Done |
-| US45 | Desplegar la aplicación | T-32 | Scalar tras el proxy de Render | ForwardedHeaders para que el documento OpenAPI anuncie la dirección https pública | 4 | Huayta Fuentes, Hernan Gabriel | Done |
-| US45 | Desplegar la aplicación | T-33 | Release 4.0.0 y 2.0.0 | Merge a main con tag y changelog en ambos repos; publicación de la web en AWS Amplify | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| — | Tarea técnica: despliegue, documentación y release | T-30 | Puertos entre bounded contexts | IClassificationLookup, IReferralLookup, IAdmissionLookup, ITriageLookup e IReferralCloser; el portal dentro de Patient Registration e IAM | 6 | Huayta Fuentes, Hernan Gabriel | Done |
+| — | Tarea técnica: despliegue, documentación y release | T-31 | Documentación de la API y del repositorio | 74 operaciones con EndpointSummary, EndpointDescription y respuestas; README y LICENSE | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| — | Tarea técnica: despliegue, documentación y release | T-32 | Scalar tras el proxy de Render | ForwardedHeaders para que el documento OpenAPI anuncie la dirección https pública | 4 | Huayta Fuentes, Hernan Gabriel | Done |
+| — | Tarea técnica: despliegue, documentación y release | T-33 | Release 4.0.0 y 2.0.0 | Merge a main con tag y changelog en ambos repos; publicación de la web en AWS Amplify | 5 | Huayta Fuentes, Hernan Gabriel | Done |
 
 
 #### 5.2.4.4. Development Evidence for Sprint Review
