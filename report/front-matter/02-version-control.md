@@ -2,6 +2,7 @@
 
 | Versión | Fecha    | Autor                           | Descripción de modificación |
 |:--------|:---------|:--------------------------------|:----------------------------|
+| 3.7.0   | 29/11/26 | Huayta Fuentes, Hernan Gabriel | Sección 4.7: diagramas de clases y diccionarios regenerados desde el código con alcance de miembros y asociaciones; historias US54 y US55 incorporadas al Product Backlog y Sprint 4 alineado a sus identificadores (velocity 59 SP). |
 | 3.6.0   | 28/11/26 | Huayta Fuentes, Hernan Gabriel | Sección 5.2.4: Sprint 4 completa (planning, LACX, backlog de 34 tareas, evidencia de 212 commits, evidencia de ejecución, documentación de servicios, despliegue en Render, Firebase y AWS Amplify, insights) e índice actualizado. |
 | 3.5.0   | 28/11/26 | Alva Ayala, Mitchell Adriano | Sección 5.3.3: evaluación de la experiencia de usuario según heurísticas (usabilidad, arquitectura de información e inclusive design); formato de los anexos, saltos de página e hipervínculos de los videos. |
 | 3.4.0   | 27/11/26 | Ochoa Prado, Enrique Augusto | Sección 4.8: diagramas de base de datos regenerados desde el esquema desplegado (Incidents reemplaza a Alerting) y explicaciones de esquema con las tablas y columnas reales; títulos de las historias de incidentes alineados con el Product Backlog. |
