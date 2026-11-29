@@ -1,0 +1,141 @@
+@startuml class_triage_classification
+title Class Diagram - Bounded Context: Triage Classification
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty methods
+skinparam linetype ortho
+left to right direction
+skinparam nodesep 40
+skinparam ranksep 60
+set namespaceSeparator ::
+
+package "Interfaces Layer (REST)" {
+  class ClassificationsController <<Controller>> {
+    +Suggest(string episodeId, SuggestClassificationResource resource) : Task<ActionResult<ClassificationResource>>
+    +Confirm(int classificationId) : Task<ActionResult<ClassificationResource>>
+    +Modify(int classificationId, ModifyClassificationResource resource) : Task<ActionResult<ClassificationResource>>
+    +GetByEpisode(string episodeId) : Task<ActionResult<ClassificationResource>>
+    +CreateRecord(SaveClassificationResource resource) : Task<ActionResult<ClassificationResource>>
+    +UpdateRecord(int id, SaveClassificationResource resource) : Task<ActionResult<ClassificationResource>>
+  }
+}
+package "Application Layer" {
+  class ClassificationCommandService <<Application Service>> {
+    +SuggestAsync(string episodeId, VitalSignsSummary summary) : Task<Result<Classification, ClassificationError>>
+    +ConfirmAsync(int classificationId) : Task<Result<Classification, ClassificationError>>
+    +ModifyAsync(int classificationId, ETriageLevel newLevel, string justification) : Task<Result<Classification, ClassificationError>>
+    +GetByEpisodeAsync(string episodeId) : Task<Result<Classification, ClassificationError>>
+    +ListByClinicAsync(int clinicId) : Task<IEnumerable<Classification>>
+  }
+  class ClassificationLookup {
+    +FindByEpisodeAsync(string episodeId) : Task<ClassificationSummary?>
+  }
+  class ClassificationQueryService <<Application Service>> {
+    +GetByEpisodeAsync(string episodeId) : Task<Classification?>
+    +ListByClinicAsync(int clinicId) : Task<IEnumerable<Classification>>
+  }
+  class TriageLookup {
+    +FindByEpisodeAsync(string episodeId) : Task<TriageSummary?>
+  }
+}
+package "Domain Layer" {
+  class Classification <<Aggregate Root>> {
+    +Id : int
+    +EpisodeId : string
+    +SuggestedLevel : ETriageLevel
+    +FinalLevel : ETriageLevel
+    +State : EClassificationState
+    +SuggestedAt : DateTime
+    +ConfirmedAt : DateTime?
+    +Justification : string?
+    +MissingMetrics : string?
+    +OverriddenBy : string?
+    +Institution : string
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
+    +DomainEvents : List<object>
+    +IsDecided() : bool
+    +Confirm() : void
+    +ApplyRecord(ETriageLevel suggestedLevel, ETriageLevel finalLevel, EClassificationState state, DateTime? confirmedAt, string? justification, string? overriddenBy, string institution) : Classification
+    +Modify(ETriageLevel newLevel, string justification) : void
+  }
+  class NT158Engine <<Entity>> {
+    +Summarize(IReadOnlyDictionary<string, string> readings) : VitalSignsSummary
+    +Evaluate(VitalSignsSummary summary) : ClassificationResult
+  }
+  class ClassificationConfirmedEvent <<Record>> {
+    +ClassificationId : int
+    +EpisodeId : string
+    +FinalLevel : ETriageLevel
+  }
+  class ClassificationError <<Record>> {
+    +Type : EClassificationError
+    +Message : string
+  }
+  class ClassificationModifiedEvent <<Record>> {
+    +ClassificationId : int
+    +EpisodeId : string
+    +NewLevel : ETriageLevel
+    +Justification : string
+  }
+  class ClassificationResult <<Record>> {
+    +HasSuggestion : bool
+  }
+  class ConfirmClassificationCommand <<Record>> {
+    +ClassificationId : int
+  }
+  enum EClassificationError {
+    NotFound
+    Conflict
+    Validation
+  }
+  enum EClassificationState {
+    Suggested
+    Confirmed
+    Modified
+    Assigned
+  }
+  enum ETriageLevel {
+    Resuscitation
+    Emergency
+    Urgent
+    LessUrgent
+    NoUrgency
+  }
+  class GetAllClassificationsQuery <<Record>> {
+    +ClinicId : int
+  }
+  class GetClassificationByEpisodeQuery <<Record>> {
+    +EpisodeId : string
+  }
+  interface IClassificationRepository {
+  }
+  interface IClassificationService {
+  }
+  class ModifyClassificationCommand <<Record>> {
+    +ClassificationId : int
+    +NewLevel : ETriageLevel
+    +Justification : string
+  }
+  class SuggestClassificationCommand <<Record>> {
+    +EpisodeId : string
+    +SuggestedLevel : ETriageLevel
+    +MissingMetrics : string[]
+  }
+  class VitalSignsSummary <<Record>> {
+    +Pas : decimal?
+    +Pad : decimal?
+  }
+}
+package "Infrastructure Layer" {
+  class ClassificationRepository <<Repository>> {
+    +FindByEpisodeIdAsync(string episodeId) : Task<Classification?>
+    +FindByClinicIdAsync(int clinicId) : Task<IEnumerable<Classification>>
+  }
+}
+IClassificationService <|.. ClassificationCommandService
+IClassificationLookup <|.. ClassificationLookup
+ITriageLookup <|.. TriageLookup
+IClassificationRepository <|.. ClassificationRepository
+@enduml

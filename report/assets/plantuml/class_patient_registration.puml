@@ -1,0 +1,273 @@
+@startuml class_patient_registration
+title Class Diagram - Bounded Context: Patient Registration
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty methods
+skinparam linetype ortho
+left to right direction
+skinparam nodesep 40
+skinparam ranksep 60
+set namespaceSeparator ::
+
+package "Interfaces Layer (REST)" {
+  class PatientPortalController <<Controller>> {
+    +Overview() : Task<ActionResult<PatientOverviewResource>>
+    +Queue() : Task<ActionResult<QueuePositionResource>>
+  }
+  class PatientsController <<Controller>> {
+    +GetAllAsync() : Task<ActionResult<IEnumerable<PatientResource>>>
+    +GetById(int patientId) : Task<ActionResult<PatientResource>>
+    +GetByDniAsync(string dni) : Task<ActionResult<PatientResource>>
+    +CreateAsync(CreatePatientResource resource) : Task<ActionResult>
+    +CreateTemporaryProfileAsync(CreateTemporaryProfileResource resource) : Task<ActionResult<PatientResource>>
+    +RegularizeIdentityAsync(int patientId, RegularizeIdentityResource resource) : Task<ActionResult<PatientResource>>
+    +UpdateContactDataAsync(int patientId, UpdateContactResource resource) : Task<ActionResult<PatientResource>>
+    +EnablePortal(int patientId, EnablePortalResource resource) : Task<ActionResult<PortalEnabledResource>>
+  }
+  class TriageEpisodesController <<Controller>> {
+    +GetAllAsync() : Task<ActionResult<IEnumerable<TriageEpisodeResource>>>
+    +GetById(int episodeId) : Task<ActionResult<TriageEpisodeResource>>
+    +GetByPatientIdAsync(int patientId) : Task<ActionResult<IEnumerable<TriageEpisodeResource>>>
+    +OpenAsync(OpenTriageEpisodeResource resource) : Task<ActionResult<TriageEpisodeResource>>
+    +Update(int episodeId, Text.Json.JsonElement body) : Task<IActionResult>
+    +StartTriageAsync(int episodeId) : Task<ActionResult<TriageEpisodeResource>>
+    +MarkAttendedAsync(int episodeId) : Task<ActionResult<TriageEpisodeResource>>
+    +MarkReferredAsync(int episodeId) : Task<ActionResult<TriageEpisodeResource>>
+  }
+  class VitalEntry <<Record>> {
+    +Value : string
+    +Source : string?
+    +Time : string?
+  }
+}
+package "Application Layer" {
+  class AdmissionLookup {
+    +FindByEpisodeAsync(int episodeId) : Task<AdmissionSummary?>
+    +AttachEmailAsync(int patientId, string email) : Task
+  }
+  class PatientDirectory {
+    +FindAllAsync(string identifier) : Task<IReadOnlyList<PatientCredentials>>
+  }
+  class PatientRegistrationService <<Application Service>> {
+    +FindByDniAsync(string dni, string institution) : Task<Patient?>
+    +CreateTemporaryProfileAsync(CreateTemporaryProfileCommand command) : Task<Result<Patient, PatientRegistrationError>>
+    +RegularizeIdentityAsync(int patientId, RegularizeIdentityCommand command) : Task<Result<Patient, PatientRegistrationError>>
+    +UpdateContactDataAsync(int patientId, UpdateContactCommand command) : Task<Result<Patient, PatientRegistrationError>>
+  }
+  class PortalOverviewService <<Application Service>> {
+    +BuildAsync(int patientId) : Task<PortalOverview?>
+  }
+  class TriageEpisodeService <<Application Service>> {
+    +OpenAsync(OpenTriageEpisodeCommand command) : Task<Result<TriageEpisode, PatientRegistrationError>>
+    +StartTriageAsync(int episodeId) : Task<Result<TriageEpisode, PatientRegistrationError>>
+    +MarkAttendedAsync(int episodeId) : Task<Result<TriageEpisode, PatientRegistrationError>>
+    +MarkReferredAsync(int episodeId) : Task<Result<TriageEpisode, PatientRegistrationError>>
+  }
+  class ClassificationSnapshot <<Record>> {
+    +EpisodeId : string
+    +Level : int
+    +State : string
+    +ConfirmedAt : DateTime?
+  }
+  class ClassificationSummary <<Record>> {
+    +FinalLevel : int?
+    +SuggestedLevel : int
+    +State : string
+    +ConfirmedAt : DateTime?
+  }
+  interface IClassificationLookup {
+  }
+  interface IPortalOverviewService {
+  }
+  interface IReferralCloser {
+  }
+  interface IReferralLookup {
+  }
+  class PortalEpisode <<Record>> {
+    +Id : int
+    +ArrivalTime : DateTime
+    +State : string
+  }
+  class PortalOverview <<Record>> {
+    +Patient : PortalPatient
+    +Episode : PortalEpisode?
+    +Classification : ClassificationSnapshot?
+    +Referral : ReferralSnapshot?
+    +Queue : QueuePosition?
+    +Vitals : VitalsSnapshot?
+  }
+  class PortalPatient <<Record>> {
+    +Id : int
+    +Dni : string?
+    +FullName : string
+    +BirthDate : DateOnly
+    +Email : string?
+  }
+  class QueuePosition <<Record>> {
+    +Ahead : int
+    +Total : int
+    +EstimatedWaitMinutes : int
+  }
+  class ReferralSnapshot <<Record>> {
+    +Id : int
+    +SpecialtyId : int
+    +Specialty : string
+    +Room : string
+    +ReferredAt : DateTime
+    +State : string
+    +Institution : string
+    +VoucherToken : string?
+  }
+  class ReferralSummary <<Record>> {
+    +Id : int
+    +SpecialtyId : int
+    +Specialty : string
+    +Room : string
+    +ReferredAt : DateTime
+    +State : string
+    +Institution : string
+    +VoucherToken : string?
+  }
+  class VitalReading <<Record>> {
+    +Value : string
+    +Source : string?
+    +Time : string?
+  }
+  class VitalsSnapshot <<Record>> {
+    +BloodPressure : VitalReading?
+    +OxygenSaturation : VitalReading?
+    +HeartRate : VitalReading?
+    +Temperature : VitalReading?
+  }
+  class WaitingReferral <<Record>> {
+    +EpisodeId : string
+    +ReferredAt : DateTime
+  }
+}
+package "Domain Layer" {
+  class Patient <<Aggregate Root>> {
+    +Id : int
+    +Dni : string?
+    +FirstName : string
+    +LastName : string
+    +BirthDate : DateOnly
+    +Sex : Sex
+    +Phone : string?
+    +Address : string?
+    +IsTemporary : bool
+    +TemporaryCode : string?
+    +Email : string?
+    +Institution : string
+    +PortalPasswordHash : string?
+    +PortalEnabled : bool
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
+    +AssignInstitution(string? institution) : void
+    +RegularizeIdentity(string dni) : void
+    +EnablePortal(string? email) : void
+    +SetPortalPasswordHash(string passwordHash) : void
+    +UpdateEmail(string? email) : void
+    +UpdateContactData(string? phone, string? address) : void
+  }
+  class TriageEpisode <<Aggregate Root>> {
+    +Id : int
+    +PatientId : int
+    +ArrivalTime : DateTime
+    +State : EEpisodeState
+    +Vitals : string?
+    +Institution : string
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
+    +AssignInstitution(string? institution) : void
+    +IsOpen() : bool
+    +StartTriage() : void
+    +UpdateVitals(string vitalsJson) : TriageEpisode
+    +MarkAttended() : void
+    +MarkReferred() : void
+  }
+  class CreatePatientCommand <<Record>> {
+    +Dni : string
+    +FirstName : string
+    +LastName : string
+    +BirthDate : DateOnly
+    +Sex : Sex
+    +Phone : string?
+    +Address : string?
+  }
+  class CreateTemporaryProfileCommand <<Record>> {
+    +FirstName : string
+    +LastName : string
+    +BirthDate : DateOnly
+    +Sex : Sex
+  }
+  enum EEpisodeState {
+    Waiting
+    InTriage
+    Attended
+    Referred
+  }
+  enum EPatientRegistrationErrorType {
+    NotFound
+    Conflict
+    Validation
+  }
+  class EnablePatientPortalCommand <<Record>> {
+    +Email : string?
+  }
+  interface IPatientRegistrationService {
+  }
+  interface IPatientRepository {
+  }
+  interface IPortalCodeHasher {
+  }
+  interface ITriageEpisodeRepository {
+  }
+  interface ITriageEpisodeService {
+  }
+  class OpenTriageEpisodeCommand <<Record>> {
+    +PatientId : int
+  }
+  class PatientRegisteredEvent <<Record>> {
+    +PatientId : int
+    +OccurredAt : DateTime
+  }
+  class PatientRegistrationError <<Record>> {
+    +Type : EPatientRegistrationErrorType
+    +Message : string
+  }
+  class RegularizeIdentityCommand <<Record>> {
+    +Dni : string
+  }
+  enum Sex {
+    Male
+    Female
+  }
+  class UpdateContactCommand <<Record>> {
+    +Phone : string?
+    +Address : string?
+  }
+}
+package "Infrastructure Layer" {
+  class BCryptPortalCodeHasher {
+    +Hash(string code) : string
+  }
+  class PatientRepository <<Repository>> {
+    +GetByDniAsync(string dni, string institution) : Task<Patient?>
+    +GetByTemporaryCodeAsync(string code) : Task<Patient?>
+    +ListByIdentifierAsync(string identifier) : Task<IReadOnlyList<Patient>>
+  }
+  class TriageEpisodeRepository <<Repository>> {
+    +FindByPatientIdAsync(int patientId) : Task<IEnumerable<TriageEpisode>>
+    +ExistsOpenByPatientIdAsync(int patientId) : Task<bool>
+  }
+}
+IPatientRegistrationService <|.. PatientRegistrationService
+IPortalOverviewService <|.. PortalOverviewService
+ITriageEpisodeService <|.. TriageEpisodeService
+IPatientDirectory <|.. PatientDirectory
+IAdmissionLookup <|.. AdmissionLookup
+ITriageEpisodeRepository <|.. TriageEpisodeRepository
+IPatientRepository <|.. PatientRepository
+IPortalCodeHasher <|.. BCryptPortalCodeHasher
+@enduml

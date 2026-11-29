@@ -1,0 +1,151 @@
+@startuml class_incidents
+title Class Diagram - Bounded Context: Incidents
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty methods
+skinparam linetype ortho
+left to right direction
+skinparam nodesep 40
+skinparam ranksep 60
+set namespaceSeparator ::
+
+package "Interfaces Layer (REST)" {
+  class IncidentsController <<Controller>> {
+    +ListAllIncidents() : Task<IActionResult>
+    +GetIncidentById(int id) : Task<IActionResult>
+    +CreateIncident(CreateIncidentResource resource) : Task<IActionResult>
+    +UpdateIncident(int id, UpdateIncidentResource resource) : Task<IActionResult>
+  }
+}
+package "Application Layer" {
+  class IncidentCommandService <<Application Service>> {
+    +Handle(CreateIncidentCommand command) : Task<Result<Incident>>
+    +Handle(UpdateIncidentCommand command) : Task<Result<Incident>>
+    +Handle(AcknowledgeIncidentCommand command) : Task<Result<Incident>>
+    +Handle(EscalateIncidentCommand command) : Task<Result<Incident>>
+  }
+  class IncidentQueryService <<Application Service>> {
+    +Handle(GetActiveIncidentsQuery query) : Task<IEnumerable<Incident>>
+    +Handle(ListAllIncidentsQuery query) : Task<IEnumerable<Incident>>
+    +Handle(GetIncidentByIdQuery query) : Task<Incident?>
+  }
+  interface IIncidentCommandService {
+  }
+  interface IIncidentQueryService {
+  }
+}
+package "Domain Layer" {
+  class Incident <<Aggregate Root>> {
+    +Id : IncidentId
+    +ClinicId : ClinicId
+    +Metric : IncidentMetric
+    +ReadingId : int
+    +EpisodeId : int
+    +Level : EIncidentLevel
+    +Status : IncidentStatus
+    +RaisedAt : DateTime
+    +EscalatedTo : string?
+    +Priority : string?
+    +Institution : string
+    +PatientName : string?
+    +Dni : string?
+    +AcknowledgedAt : DateTime?
+    +EscalatedAt : DateTime?
+    +Acknowledge() : void
+    +Escalate("Trauma Shock") : void
+    +Resolve() : void
+  }
+  class Incident <<Aggregate Root>> {
+    +CreatedAt : DateTime?
+    +UpdatedAt : DateTime?
+  }
+  class AcknowledgeIncidentCommand <<Record>> {
+    +ClinicId : ClinicId
+    +IncidentId : int
+  }
+  class ClinicId <<Record>> {
+    +Value : int
+  }
+  class CreateIncidentCommand <<Record>> {
+    +ClinicId : int
+    +EpisodeId : int
+    +Institution : string
+    +PatientName : string?
+    +Dni : string?
+    +Priority : string?
+    +Level : EIncidentLevel
+    +Metric : IncidentMetric
+  }
+  enum EIncidentLevel {
+    Warning
+    Critical
+  }
+  enum EIncidentStatus {
+    Active
+    Acknowledged
+    Escalated
+    Resolved
+  }
+  class EscalateIncidentCommand <<Record>> {
+    +ClinicId : ClinicId
+    +IncidentId : int
+    +Destination : string
+  }
+  class GetActiveIncidentsQuery <<Record>> {
+    +ClinicId : ClinicId
+  }
+  class GetIncidentByIdQuery <<Record>> {
+    +IncidentId : int
+  }
+  interface IIncidentRepository {
+  }
+  class IncidentCreatedEvent <<Record>> {
+    +IncidentId : IncidentId
+    +EpisodeId : int
+    +Level : EIncidentLevel
+  }
+  class IncidentId {
+    +int(IncidentId id) : implicit operator
+    +IncidentId(int value) : implicit operator
+    +ToString() : string
+  }
+  class IncidentMetric <<Record>> {
+    +SignName : string
+    +MeasuredValue : string
+    +SafeRange : string
+  }
+  class IncidentStatus <<Record>> {
+    +StatusValue : EIncidentStatus
+    +isFinalState() : bool
+  }
+  enum IncidentsError {
+    IncidentNotFound
+    InvalidIncidentData
+    InvalidStateTransition
+    UnauthorizedClinicAccess
+    OperationCancelled
+    DatabaseError
+    InternalServerError
+  }
+  class ListAllIncidentsQuery <<Record>> {
+  }
+  class UpdateIncidentCommand <<Record>> {
+    +IncidentId : int
+    +Severity : string
+    +EscalatedTo : string?
+  }
+}
+package "Infrastructure Layer" {
+  class IncidentRepository <<Repository>> {
+    +FindActiveIncidentsAsync(ClinicId clinicId) : Task<IEnumerable<Incident>>
+    +FindByReadingIdAsync(ClinicId clinicId, int readingId) : Task<Incident?>
+    +ListAsync() : Task<IEnumerable<Incident>>
+    +GetByIdAsync(int id) : Task<Incident?>
+  }
+}
+IIncidentCommandService <|.. IncidentCommandService
+IIncidentQueryService <|.. IncidentQueryService
+AggregateRoot <|.. Incident
+IIncidentRepository <|.. IncidentRepository
+@enduml
