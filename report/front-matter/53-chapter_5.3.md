@@ -56,6 +56,14 @@ En cada sesión de validación el entrevistado recorre el Landing Page y la apli
 - ¿Qué haría si la lectura de un dispositivo no llega o le parece incorrecta?
 - ¿Qué información del reporte le serviría a la jefatura de su servicio?
 
+**Entrevista 2 — Castro Rojas, Raúl (52 años, La Victoria)**
+
+Raúl Castro Rojas, 52 años, residente en La Victoria, especialista de triaje que registra pacientes a diario y que refirió problemas frecuentes con los sistemas de su centro. Le resultó "accesible" la aplicación: nunca se perdió ("todo estaba en su lugar") y completó el flujo completo guiado solo por indicaciones verbales —iniciar sesión, registrar un paciente, crear un dispositivo y vincular los cuatro tipos al episodio, simular la lectura, aprobar la sugerencia, confirmar la clasificación y escalar el incidente a Trauma Shock—. Al terminar afirmó que "siento que me va a facilitar mi trabajo, siempre tenía el mismo problema". Sobre la notificación de incidencias señaló que en su servicio **hay mucho ruido de ambiente** y propuso reemplazar o reforzar el sonido con un **parpadeo del punto rojo** o una barra luminosa. Los textos y etiquetas le facilitaron entender el significado de cada término y recomendaría la aplicación a su jefatura "porque el paciente se beneficiaría y también nos ahorraría mucho tiempo en nuestro trabajo".
+
+<div align="center"><img src="../assets/interviews/Validacion_RaulCastro.png" width="700"></div>
+
+*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 55:50 · Duración 16:00
+
 #### Segmento 2: Pacientes que acuden a emergencia
 
 **Tareas en el Landing Page:**
