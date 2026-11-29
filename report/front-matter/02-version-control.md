@@ -2,6 +2,7 @@
 
 | Versión | Fecha    | Autor                           | Descripción de modificación |
 |:--------|:---------|:--------------------------------|:----------------------------|
+| 3.6.0   | 28/11/26 | Huayta Fuentes, Hernan Gabriel | Sección 5.2.4: Sprint 4 completa (planning, LACX, backlog de 34 tareas, evidencia de 212 commits, evidencia de ejecución, documentación de servicios, despliegue en Render, Firebase y AWS Amplify, insights) e índice actualizado. |
 | 3.5.0   | 28/11/26 | Alva Ayala, Mitchell Adriano | Sección 5.3.3: evaluación de la experiencia de usuario según heurísticas (usabilidad, arquitectura de información e inclusive design); formato de los anexos, saltos de página e hipervínculos de los videos. |
 | 3.4.0   | 27/11/26 | Ochoa Prado, Enrique Augusto | Sección 4.8: diagramas de base de datos regenerados desde el esquema desplegado (Incidents reemplaza a Alerting) y explicaciones de esquema con las tablas y columnas reales; títulos de las historias de incidentes alineados con el Product Backlog. |
 | 3.3.0   | 27/11/26 | Castro Solorza, Nicolás Eduardo | Terminología unificada de incidentes en los capítulos 3 y 4; conclusiones y recomendaciones reestructuradas con la sección del video del equipo; capturas del Design-Level Event Storming; correcciones de índice, portada y referencias. |
