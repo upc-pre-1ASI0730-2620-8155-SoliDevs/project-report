@@ -92,7 +92,7 @@ En cada sesión de validación el entrevistado recorre el Landing Page y la apli
 
 #### Segmento 2: Pacientes que acuden a emergencia
 
-Las sesiones se realizaron por videollamada (Google Meet) el 28 de noviembre de 2026, con el entrevistador compartiendo la pantalla y operando la aplicación como personal de admisión, mientras el entrevistado seguía el flujo como paciente desde el portal del paciente: ingreso con DNI y código de acceso, consulta de su estado, turno y comprobante. Las tareas de la Landing Page (P1–P4) se trabajaron con la página desplegada antes de entrar al portal. Todas las sesiones se consolidaron en un único video de validación (`upc-pre-202620-1asi0730-8155-SoliDevs-validation-sprint-4`), con un título al inicio de cada entrevista con los datos del entrevistado; los tiempos de inicio indicados corresponden a ese video.
+Las sesiones se realizaron por videollamada (Google Meet) entre el 28 y el 29 de noviembre de 2026, con el entrevistador compartiendo la pantalla y operando la aplicación como personal de admisión, mientras el entrevistado seguía el flujo como paciente desde el portal del paciente: ingreso con DNI y código de acceso, consulta de su estado, turno y comprobante. Las tareas de la Landing Page (P1–P4) se trabajaron con la página desplegada antes de entrar al portal. Todas las sesiones se consolidaron en un único video de validación (`upc-pre-202620-1asi0730-8155-SoliDevs-validation-sprint-4`), con un título al inicio de cada entrevista con los datos del entrevistado; los tiempos de inicio indicados corresponden a ese video.
 
 **Entrevista 1 — Solorza Herrera, Leticia Yesenia (48 años, Lima)**
 
@@ -109,6 +109,14 @@ Sebastián Martín Pinedo Sánchez, 19 años (nacido el 11 de noviembre de 2006)
 <div align="center"><img src="../assets/interviews/Validacion_SebastianPinedo.png" width="700"></div>
 
 *URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 15:01 · Duración 12:10
+
+**Entrevista 3 — Hernández López, Pedro Yampier (20 años, San Juan de Lurigancho)**
+
+Pedro Yampier Hernández López, 20 años (nacido el 24 de julio de 2006), residente en San Juan de Lurigancho; es el mismo repartidor en motocicleta entrevistado en el needfinding (2.2.2), que acudió a emergencias tras un accidente de tránsito. Entró al portal desde su computadora compartiendo pantalla, con el código de acceso que le generó el entrevistador como admisión. Entendió el flujo sin explicación ("al margen ya se entiende todo; alguien que no hubiese sido guiado lo hubiese entendido"): leyó la línea de tiempo de su atención, vio los signos vitales registrarse en vivo con su nivel de urgencia 3, el lugar en la cola y el comprobante con QR para la clínica. Le gustó que se muestre "lo importante" —tiempo restante, consultorio y prioridad— y no datos de más, y destacó la explicación de por qué otros pacientes pasan antes: "aliviaría las dudas de cualquiera". No hubo textos ni botones confusos y no cambió nada de la aplicación; solo preguntó si en el futuro el paciente podrá registrarse por su cuenta desde el hospital en lugar de esperar a que lo llamen. Se sintió cómodo usándola sin ayuda de familiares ("suelo aprender rápido").
+
+<div align="center"><img src="../assets/interviews/Validacion_PedroHernandez.png" width="700"></div>
+
+*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 27:11 · Duración 13:31
 
 ### 5.3.3. Evaluaciones según heurísticas
 
