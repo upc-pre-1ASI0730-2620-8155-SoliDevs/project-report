@@ -281,7 +281,7 @@ Este contexto gestiona la sugerencia de especialidad, la derivación con colas p
 Este contexto gestiona el ciclo de vida comercial de la plataforma: catálogo de planes, contratación, procesamiento de pagos mediante Stripe, renovaciones y cancelaciones de la suscripción institucional.
 
 <div align="center">
-  <img src="../assets/class_diagrams/Subscription.png" width ="100%">
+  <img src="../assets/class_diagrams/class_subscription.png" width ="100%">
 </div>
 
 **Diccionario de Clases de Dominio:**
