@@ -73,13 +73,15 @@ En cada sesión de validación el entrevistado recorre el Landing Page y la apli
 2. ¿Hubo textos, palabras o botones que no entendió?
 3. ¿El tamaño de letra y los colores le permitieron leer sin esfuerzo?
 4. ¿Qué información le gustaría recibir mientras espera en emergencia?
-5. ¿Usaría una herramienta así en su próxima visita? ¿Qué lo haría desconfiar?
+5. ¿Usaría una herramienta así en su próxima visita a emergencia?
+6. ¿Hay algo que lo haría desconfiar de ella?
 
 **Preguntas complementarias:**
 
-- ¿Desde qué dispositivo abriría esta página?
-- La página se abre en inglés, ¿le costó encontrar el cambio a español?
-- ¿Alguien de su familia le ayuda con páginas web? ¿Le pediría ayuda para usar esta?
+- ¿Desde qué aparato entraría a esta página por su cuenta: celular, computadora o tablet?
+- ¿Qué tan fácil le fue cambiar el idioma de la página?
+- ¿Suele pedir ayuda a alguien de su familia para usar páginas web?
+- ¿Le pediría ayuda para usar esta?
 - ¿Qué le daría confianza en una plataforma que maneja sus datos de salud?
 
 ### 5.3.2. Registro de entrevistas
