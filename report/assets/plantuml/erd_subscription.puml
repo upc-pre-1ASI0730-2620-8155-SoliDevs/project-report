@@ -1,58 +1,62 @@
-@startuml
+@startuml erd_subscription
 title Database Diagram - Bounded Context: Subscription and Payment Management
 hide circle
 skinparam linetype ortho
+left to right direction
 
-entity "institutions" as inst {
-  * id : INT <<PK>>
+entity "institutions" as institutions {
+  *id : INT <<PK>>
   --
-  * name : VARCHAR(120)
-  * ruc : VARCHAR(11) <<UK>>
-  * contact_email : VARCHAR(100)
+  *name : LONGTEXT
+  *ruc : LONGTEXT
+  *address : LONGTEXT
+  *phone : LONGTEXT
+  *email : LONGTEXT
+  *active : TINYINT(1)
+   created_at : DATETIME
+   updated_at : DATETIME
 }
 entity "plans" as plans {
-  * id : INT <<PK>>
+  *id : VARCHAR(255) <<PK>>
   --
-  * code : VARCHAR(20) <<UK>>
-  * name : VARCHAR(50)
-  * monthly_price : DECIMAL(10,2)
-  * annual_price : DECIMAL(10,2)
-  * includes_patient_portal : BIT
-  * includes_his_integration : BIT
+  *name : LONGTEXT
+  *for : LONGTEXT
+  *monthly_price : DECIMAL(18,2)
+  *annual_price : DECIMAL(18,2)
+  *max_users : INT
+  *Features : LONGTEXT
+   created_at : DATETIME
+   updated_at : DATETIME
 }
-entity "subscriptions" as subs {
-  * id : INT <<PK>>
+entity "subscriptions" as subscriptions {
+  *id : VARCHAR(255) <<PK>>
   --
-  * institution_id : INT <<FK>> <<UK>>
-  * plan_id : INT <<FK>>
-  * state_id : INT <<FK>>
-  * start_date : DATE
-  * renewal_date : DATE
-  cancelled_at : DATETIME2
+  *institution : LONGTEXT <<FK>>
+  *plan_id : LONGTEXT <<FK>>
+  *billing_cycle : LONGTEXT
+  *status : LONGTEXT
+   started_at : DATETIME(6)
+   trial_ends_at : DATETIME(6)
+  *renewal_date : LONGTEXT
+  *grace_days : INT
+  *payment_method : LONGTEXT
+   created_at : DATETIME
+   updated_at : DATETIME
 }
-entity "payments" as pay {
-  * id : INT <<PK>>
+entity "payments" as payments {
+  *id : INT <<PK>>
   --
-  * subscription_id : INT <<FK>>
-  * amount : DECIMAL(10,2)
-  * status_id : INT <<FK>>
-  gateway_reference : VARCHAR(64) <<UK>>
-  * due_date : DATE
-  paid_at : DATETIME2
+  *subscription_id : VARCHAR(255) <<FK>>
+  *amount : DECIMAL(18,2)
+  *currency : LONGTEXT
+  *status : LONGTEXT
+  *method : LONGTEXT
+  *paid_at : DATETIME(6)
+   created_at : DATETIME
+   updated_at : DATETIME
 }
-entity "subscription_states" as sstates {
-  * id : INT <<PK>>
-  --
-  * name : VARCHAR(20)
-}
-entity "payment_statuses" as pstates {
-  * id : INT <<PK>>
-  --
-  * name : VARCHAR(20)
-}
-inst ||--o| subs
-plans ||--o{ subs
-subs ||--o{ pay
-subs }o--|| sstates
-pay }o--|| pstates
+
+subscriptions }o--|| plans : plan_id
+subscriptions }o--|| institutions : institution
+payments }o--|| subscriptions : subscription_id
 @enduml

@@ -1,37 +1,42 @@
-@startuml
+@startuml erd_patient
 title Database Diagram - Bounded Context: Patient Registration
 hide circle
 skinparam linetype ortho
+left to right direction
 
 entity "patients" as patients {
+  *id : INT <<PK>>
+  --
+   dni : VARCHAR(12)
+  *first_name : VARCHAR(80)
+  *last_name : VARCHAR(80)
+  *birth_date : DATETIME(6)
+  *sex_id : INT
+   phone : VARCHAR(20)
+   address : VARCHAR(200)
+  *is_temporary : TINYINT(1)
+   temporary_code : VARCHAR(12)
+   created_at : DATETIME
+   updated_at : DATETIME
+   email : VARCHAR(160)
+   portal_password_hash : VARCHAR(100)
+  *institution : VARCHAR(150) <<FK>>
+}
+entity "triage_episodes" as triage_episodes {
+  *id : INT <<PK>>
+  --
+  *patient_id : INT <<FK>>
+  *arrival_time : DATETIME(6)
+  *state_id : INT
+   vitals : LONGTEXT
+   created_at : DATETIME
+   updated_at : DATETIME
+  *institution : VARCHAR(150)
+}
+entity "institutions" as institutions #E6E6E6 {
   * id : INT <<PK>>
-  --
-  * doc_type : VARCHAR(8)
-  * sin_dni : BIT
-  dni : VARCHAR(12)
-  * names : VARCHAR(80)
-  * surnames : VARCHAR(80)
-  * birth : DATE
-  * sex : VARCHAR(1)
-  phone : VARCHAR(20)
-  address : VARCHAR(200)
 }
-entity "sexes" as sexes {
-  * id : INT <<PK>>
-  --
-  * name : VARCHAR(15)
-}
-entity "episodes" as episodes {
-  * id : VARCHAR(20) <<PK>>
-  --
-  * key : VARCHAR(12)
-  * patient_id : INT <<FK>>
-  * arrival : DATETIME2
-  * confirmed : BIT
-  vitals_confirmed_at : DATETIME2
-  * referred : BIT
-  * vitals_json : NVARCHAR(MAX)
-}
-patients }o--o| sexes
-episodes }o--|| patients
+
+patients }o--|| institutions : institution
+triage_episodes }o--|| patients : patient_id
 @enduml
