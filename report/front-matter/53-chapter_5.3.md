@@ -90,6 +90,16 @@ En cada sesión de validación el entrevistado recorre el Landing Page y la apli
 
 #### Segmento 1: Personal de triaje de hospitales y clínicas
 
+La sesión se realizó por videollamada (Google Meet) el 29 de noviembre de 2026, con el entrevistado compartiendo la pantalla desde su computadora y operando la aplicación web como personal de triaje con la cuenta de prueba del equipo; el entrevistador solo lo guió en los pasos (A1–A5: iniciar sesión, registrar un paciente y abrir su episodio, registrar signos vitales, revisar la prioridad sugerida y derivar) y fue anotando sus reacciones en voz alta.
+
+**Entrevista 1 — Iglesias Salazar, Pepe Alberto (29 años, El Agustino)**
+
+Pepe Alberto Iglesias Salazar, 29 años, residente en El Agustino, técnico de enfermería del servicio de emergencia del Hospital Nacional Arzobispo Loayza (turno noche). Le pareció "bastante bien" la Landing Page: organizada, con las estadísticas y los planes a la vista. Dentro de la aplicación registró un paciente sin ayuda y valoró que la dirección y el correo sean opcionales y el código de acceso que mantiene informado al paciente. Describió con sus palabras el flujo real ("se registra el paciente, se obtiene su grado de prioridad y se deriva a una especialidad") y lo encontró "bastante similar" al de la clínica; la única tarea que le costó fue **vincular los dispositivos**, porque los del catálogo ya no estaban disponibles y tuvo que crear uno nuevo antes de asignarlo —sugirió que se añadiesen automáticamente al episodio—. Ingresó una temperatura manual (42 °C) como contingencia y consideró necesaria esa vía "porque a veces falla el dispositivo". Confió en la prioridad sugerida por la temperatura alta, aprobó la sugerencia y derivó a Traumatología cambiando la especialidad con un motivo; para él derivar fue "lo más fácil". Afirma que le **ahorra pasos** frente a su trabajo actual ("no tengo que estar poniendo todo"), que se lo recomendaría a su jefaría "como está" y que en su turno usa la computadora del hospital; lo único que cambiaría sería poder elegir entre **temas/colores** de la interfaz.
+
+<div align="center"><img src="../assets/interviews/Validacion_PepeIglesias.png" width="700"></div>
+
+*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 40:42 · Duración 15:08
+
 #### Segmento 2: Pacientes que acuden a emergencia
 
 Las sesiones se realizaron por videollamada (Google Meet) entre el 28 y el 29 de noviembre de 2026, con el entrevistador compartiendo la pantalla y operando la aplicación como personal de admisión, mientras el entrevistado seguía el flujo como paciente desde el portal del paciente: ingreso con DNI y código de acceso, consulta de su estado, turno y comprobante. Las tareas de la Landing Page (P1–P4) se trabajaron con la página desplegada antes de entrar al portal. Todas las sesiones se consolidaron en un único video de validación (`upc-pre-202620-1asi0730-8155-SoliDevs-validation-sprint-4`), con un título al inicio de cada entrevista con los datos del entrevistado; los tiempos de inicio indicados corresponden a ese video.
