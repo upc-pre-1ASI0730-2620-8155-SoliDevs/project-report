@@ -41,3 +41,15 @@ La siguiente imagen representa el número de commits por semana realizados en el
 
 <div align="center"><img src="../assets/insights/commits-av2.png" width ="100%"></div>
 
+
+## Trabajo Final (TB2)
+
+---
+
+Para la entrega final, se procede a mostrar el análisis de colaboración correspondiente a la ventana del cierre del proyecto (22 al 29 de noviembre), donde el equipo integró las correcciones del informe y el sprint 4. En esa semana, los cuatro integrantes registraron **89 commits** (sin contar merges) sobre la rama `main` y **4 pull requests fusionados** (#5, #6, #7 y #8), que incorporaron las correcciones del informe a cargo de Ochoa Prado, Castro Solorza y Alva Ayala; en total cambiaron 85 archivos con 2 886 adiciones y 580 eliminaciones.
+
+<div align="center"><img src="../assets/insights/community-tb2.png" width ="100%"></div>
+
+La siguiente imagen representa el número de commits por semana realizados en el repositorio a lo largo del ciclo completo, evidenciando los cuatro picos de trabajo del equipo: el AV1 y el TB1 en setiembre y octubre, el sprint 3 (AV2) a inicios de noviembre y el cierre del TB2 en la última semana de noviembre, con la integración de las correcciones de todos los integrantes en una sola rama de entrega.
+
+<div align="center"><img src="../assets/insights/commits-tb2.png" width ="100%"></div>
