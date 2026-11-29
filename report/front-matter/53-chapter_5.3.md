@@ -56,13 +56,13 @@ En cada sesión de validación el entrevistado recorre el Landing Page y la apli
 - ¿Qué haría si la lectura de un dispositivo no llega o le parece incorrecta?
 - ¿Qué información del reporte le serviría a la jefatura de su servicio?
 
-**Entrevista 2 — Castro Rojas, Raúl (52 años, La Victoria)**
+**Entrevista 1 — Castro Rojas, Raúl (52 años, La Victoria)**
 
 Raúl Castro Rojas, 52 años, residente en La Victoria, especialista de triaje que registra pacientes a diario y que refirió problemas frecuentes con los sistemas de su centro. Le resultó "accesible" la aplicación: nunca se perdió ("todo estaba en su lugar") y completó el flujo completo guiado solo por indicaciones verbales —iniciar sesión, registrar un paciente, crear un dispositivo y vincular los cuatro tipos al episodio, simular la lectura, aprobar la sugerencia, confirmar la clasificación y escalar el incidente a Trauma Shock—. Al terminar afirmó que "siento que me va a facilitar mi trabajo, siempre tenía el mismo problema". Sobre la notificación de incidencias señaló que en su servicio **hay mucho ruido de ambiente** y propuso reemplazar o reforzar el sonido con un **parpadeo del punto rojo** o una barra luminosa. Los textos y etiquetas le facilitaron entender el significado de cada término y recomendaría la aplicación a su jefatura "porque el paciente se beneficiaría y también nos ahorraría mucho tiempo en nuestro trabajo".
 
 <div align="center"><img src="../assets/interviews/Validacion_RaulCastro.png" width="700"></div>
 
-*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 55:50 · Duración 16:00
+*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 40:42 · Duración 16:00
 
 #### Segmento 2: Pacientes que acuden a emergencia
 
@@ -100,13 +100,13 @@ Raúl Castro Rojas, 52 años, residente en La Victoria, especialista de triaje q
 
 La sesión se realizó por videollamada (Google Meet) el 29 de noviembre de 2026, con el entrevistado compartiendo la pantalla desde su computadora y operando la aplicación web como personal de triaje con la cuenta de prueba del equipo; el entrevistador solo lo guió en los pasos (A1–A5: iniciar sesión, registrar un paciente y abrir su episodio, registrar signos vitales, revisar la prioridad sugerida y derivar) y fue anotando sus reacciones en voz alta.
 
-**Entrevista 1 — Iglesias Salazar, Pepe Alberto (29 años, El Agustino)**
+**Entrevista 2 — Iglesias Salazar, Pepe Alberto (29 años, El Agustino)**
 
 Pepe Alberto Iglesias Salazar, 29 años, residente en El Agustino, técnico de enfermería del servicio de emergencia del Hospital Nacional Arzobispo Loayza (turno noche). Le pareció "bastante bien" la Landing Page: organizada, con las estadísticas y los planes a la vista. Dentro de la aplicación registró un paciente sin ayuda y valoró que la dirección y el correo sean opcionales y el código de acceso que mantiene informado al paciente. Describió con sus palabras el flujo real ("se registra el paciente, se obtiene su grado de prioridad y se deriva a una especialidad") y lo encontró "bastante similar" al de la clínica; la única tarea que le costó fue **vincular los dispositivos**, porque los del catálogo ya no estaban disponibles y tuvo que crear uno nuevo antes de asignarlo —sugirió que se añadiesen automáticamente al episodio—. Ingresó una temperatura manual (42 °C) como contingencia y consideró necesaria esa vía "porque a veces falla el dispositivo". Confió en la prioridad sugerida por la temperatura alta, aprobó la sugerencia y derivó a Traumatología cambiando la especialidad con un motivo; para él derivar fue "lo más fácil". Afirma que le **ahorra pasos** frente a su trabajo actual ("no tengo que estar poniendo todo"), que se lo recomendaría a su jefaría "como está" y que en su turno usa la computadora del hospital; lo único que cambiaría sería poder elegir entre **temas/colores** de la interfaz.
 
 <div align="center"><img src="../assets/interviews/Validacion_PepeIglesias.png" width="700"></div>
 
-*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 40:42 · Duración 15:08
+*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 56:42 · Duración 15:08
 
 #### Segmento 2: Pacientes que acuden a emergencia
 
