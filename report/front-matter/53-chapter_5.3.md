@@ -98,3 +98,72 @@ En cada sesión de validación el entrevistado recorre el Landing Page y la apli
 Esta sección contiene el proceso de evaluación de las sesiones de validación basado en heurísticas, considerando heurísticas de usabilidad, arquitectura de información e inclusive design de la experiencia propuesta en la plataforma Tri-Aid.
 
 #### UX Heuristics & Principles Evaluation
+
+**Usability - Inclusive Design - Information Architecture**
+
+**CARRERA:** Ingeniería de Software
+**CURSO:** Aplicaciones Web
+**SECCIÓN:** 8155
+**PROFESORES:** Angel Augusto Velasquez Nuñez
+**AUDITOR:** Equipo SoliDevs
+
+**SITE / APP A EVALUAR:**
+TriAid - Plataforma Web
+
+**TAREAS A EVALUAR:**
+El alcance de esta Auditoria incluye la revisión de la usabilidad de las siguientes tareas:
+1. Soporte de idiomas español e inglés.
+2. Identificación Valores anómalos en pacientes.
+3. Búsqueda y registro de un nuevo dispositivo (sensor IoT).
+4. Revisión y gestión del historial de alertas.
+5. Ordenamiento de botones.
+
+**ESCALA DE SEVERIDAD:**
+Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
+
+| Nivel | Descripción |
+| :--- | :--- |
+| **1** | Problema superficial: puede ser fácilmente superado por el usuario o ocurre con muy poca frecuencia. No necesita ser arreglado a no ser que exista disponibilidad de tiempo. |
+| **2** | Problema menor: puede ocurrir un poco más frecuentemente o es un poco más difícil de superar para el usuario. Se le debería asignar una prioridad baja para el siguiente release. |
+| **3** | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlos. Es importante que sean corregidos y se les debe asignar una prioridad alta. |
+| **4** | Problema muy grave: un error de gran impacto que impide al usuario continuar con el uso de la herramienta. Es imperativo que sea corregido antes del lanzamiento. |
+
+**TABLA RESUMEN:**
+| # | Problema | Escala de severidad | Heurística/Principio violada(o) |
+| :--- | :--- | :--- | :--- |
+| 1 | Seccion Devices no presenta una traduccion al idioma ingles | 2 | Usability: Consistencia y estándares |
+| 2 | Los Botones dentro de la seccion Incidents presentan desorden en sus posiciones| 2 | Usability: Prevención de errores|
+| 3 | En la seccion registro de pacientes, no valida los datos del paciente registrado para su posterior consulta | 3 | Usability: Ayudar a los usuarios a reconocer, diagnosticar y recuperarse de los errores|
+| 4 | Seccion Incidents muestra ventana de comfirmacion al recibir lecturas anomalos en pacientes rarentizado el proceso| 2 | Usability: Flexibilidad y eficiencia de uso |
+| 5 | Vista de pacientes ya tratados no muestra los datos de la primera visita | 3 | Usability: Reconocer mejor que recordar |
+|
+
+**PROBLEMA #1: Una sección permanece siempre en español pese a cambiar el idioma a inglés.**
+-   **Severidad:** 2
+-   **Heurística violada:** Usabilidad - Consistencia y estándares
+-   **Problema:** Toda la interfaz traduce los elementos visuales al cambiar entre español e inglés, excepto una sección que se queda fija en español. Esto rompe la coherencia interna de la aplicación y genera dudas sobre el funcionamiento del selector de idioma.
+-   **Recomendación:** Auditar esa sección para eliminar textos fijos y vincular todas sus etiquetas y mensajes a las claves del sistema de internacionalización (`i18n`).
+
+**PROBLEMA #2: Posición inconsistente de los botones en ventanas de confirmación al mover datos.**
+-   **Severidad:** 2
+-   **Heurística violada:** Usabilidad - Consistencia y estándares
+-   **Problema:** En el flujo donde los datos se envían a apartados específicos según su valor numérico, los botones de confirmación cambian de posición entre ventanas. Esto rompe la predictibilidad y favorece clics accidentales por costumbre.
+-   **Recomendación:** Estandarizar el orden y ubicación de los botones de acción en todos los modales de confirmación mediante un componente reutilizable con reglas fijas para acciones primarias y secundarias.
+
+**PROBLEMA #3: Ausencia de restricciones y validaciones de formato en el registro de usuarios.**
+-   **Severidad:** 3
+-   **Heurística violada:** Usabilidad - Prevención de errores
+-   **Problema:** El formulario para agregar fichas de usuarios acepta cualquier tipo de entrada sin validar formatos ni estructuras obligatorias (por ejemplo, permitir cualquier palabra sin `@` en el campo de correo electrónico). Esto impide mantener un orden confiable de los datos y facilita el ingreso de información errónea.
+-   **Recomendación:** Implementar validaciones estrictas de formato y obligatoriedad tanto en el cliente como en el servidor 
+
+**PROBLEMA #4: Ventana de confirmación bloqueante en datos críticos y derivación médica de emergencia.**
+-   **Severidad:** 3
+-   **Heurística violada:** Usabilidad - Flexibilidad y eficiencia de uso
+-   **Problema:** Ante datos de alta prioridad o lecturas médicas críticas que exigen derivación inmediata a emergencia (donde existe riesgo vital), la aplicación sigue mostrando una ventana de confirmación previa. Ese paso adicional retrasa la respuesta urgente y compromete la rapidez del flujo crítico.
+-   **Recomendación:** Eliminar el modal bloqueante para lecturas o eventos críticos, disparando la alerta o derivación de emergencia de forma inmediata y ofreciendo, en todo caso, una opción posterior de corrección o reclasificación si corresponde.
+
+**PROBLEMA #5: Ficha de paciente ya atendido no carga su historial y fuerza un registro como primera vez.**
+-   **Severidad:** 3
+-   **Heurística violada:** Usabilidad - Reconocer mejor que recordar
+-   **Problema:** Al intentar revisar la ficha de un paciente que ya tuvo una primera visita y fue atendido, los datos previos no cargan y la interfaz se comporta como si fuera un registro inicial. Esto obliga a reconstruir o reingresar información ya existente y confunde sobre el estado real del paciente.
+-   **Recomendación:** Cargar automáticamente los datos y el historial clínico previo al abrir la ficha de un paciente existente
