@@ -92,6 +92,24 @@ En cada sesión de validación el entrevistado recorre el Landing Page y la apli
 
 #### Segmento 2: Pacientes que acuden a emergencia
 
+Las sesiones se realizaron por videollamada (Google Meet) el 28 de noviembre de 2026, con el entrevistador compartiendo la pantalla y operando la aplicación como personal de admisión, mientras el entrevistado seguía el flujo como paciente desde el portal del paciente: ingreso con DNI y código de acceso, consulta de su estado, turno y comprobante. Las tareas de la Landing Page (P1–P4) se trabajaron con la página desplegada antes de entrar al portal. Todas las sesiones se consolidaron en un único video de validación (`upc-pre-202620-1asi0730-8155-SoliDevs-validation-sprint-4`), con un título al inicio de cada entrevista con los datos del entrevistado; los tiempos de inicio indicados corresponden a ese video.
+
+**Entrevista 1 — Solorza Herrera, Leticia (48 años, Lima)**
+
+Paciente adulta con experiencia previa en portales de citas médicas, donde recuerda problemas de carga y formularios incompletos. Ingresó al portal con su DNI y el código de acceso sin dificultad, entendió desde el inicio que Tri-Aid sirve para registrar sus datos y recibir una atención más rápida y ordenada, y siguió en tiempo real la actualización de su estado (signos vitales, prioridad asignada, derivación y turno). No encontró textos ni botones confusos —"palabras que he escuchado de los doctores"— y calificó como correctos el tamaño de letra y los colores. Sobre la información, pidió que el comprobante también muestre el diagnóstico y las recomendaciones del médico al final de la atención. Usaría la herramienta en su próxima visita porque deja historial y evita que un familiar tenga que dar los datos verbalmente; su única desconfianza es quién puede ver sus datos, y sugiere un código de acceso personal para que solo la clínica y el paciente los conozcan. Cambió el idioma de inglés a español sin complicaciones, aunque sugirió resaltar el selector con un color más llamativo para quienes no manejan inglés.
+
+<div align="center"><img src="../assets/interviews/Validacion_LeticiaSolorza.png" width="700"></div>
+
+*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 00:00 · Duración 15:01
+
+**Entrevista 2 — Pinedo Sánchez, Sebastián Martín (19 años, Lima)**
+
+Paciente adulto joven sin experiencia previa con aplicaciones de triaje ni procesos médicos digitales; siempre hizo sus trámites de forma presencial. Se registró en el portal con su DNI y el código de acceso, comprendió el flujo (llegada a emergencias, toma de signos, asignación y consulta) y lo descrijo como "bastante intuitivo, se puede entender fácilmente". Destacó como vitales las explicaciones de la prioridad asignada y de qué hacer con el comprobante, sobre todo para una persona adulta no familiarizada con la tecnología. No le molestaron los colores ni el tamaño de letra ("lo simple es mejor"), aunque sugirió que algunos subtítulos sean un poco más oscuros para personas mayores. Consideró suficiente la información de Mi turno: pacientes delante, tiempo estimado, recomendaciones y consultorio al que ir. Usaría la aplicación a futuro porque evita colas y perder el comprobante físico; lo único que le generaría desconfianza es un error de digitación en la toma de datos, que considera poco probable.
+
+<div align="center"><img src="../assets/interviews/Validacion_SebastianPinedo.png" width="700"></div>
+
+*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 15:01 · Duración 12:10
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 ---
