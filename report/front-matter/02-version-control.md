@@ -2,6 +2,7 @@
 
 | Versión | Fecha    | Autor                           | Descripción de modificación |
 |:--------|:---------|:--------------------------------|:----------------------------|
+| 3.5.0   | 28/11/26 | Alva Ayala, Mitchell Adriano | Sección 5.3.3: evaluación de la experiencia de usuario según heurísticas (usabilidad, arquitectura de información e inclusive design); formato de los anexos, saltos de página e hipervínculos de los videos. |
 | 3.4.0   | 27/11/26 | Ochoa Prado, Enrique Augusto | Sección 4.8: diagramas de base de datos regenerados desde el esquema desplegado (Incidents reemplaza a Alerting) y explicaciones de esquema con las tablas y columnas reales; títulos de las historias de incidentes alineados con el Product Backlog. |
 | 3.3.0   | 27/11/26 | Castro Solorza, Nicolás Eduardo | Terminología unificada de incidentes en los capítulos 3 y 4; conclusiones y recomendaciones reestructuradas con la sección del video del equipo; capturas del Design-Level Event Storming; correcciones de índice, portada y referencias. |
 | 3.2.0   | 27/11/26 | Ochoa Prado, Enrique Augusto | Sección 5.2.3: Sprint Backlog 3 descompuesto en 39 tareas de ingeniería de 4 a 8 horas con los identificadores del Product Backlog; evidencia de desarrollo con los commit ids actuales y resumen de commits por integrante. |
