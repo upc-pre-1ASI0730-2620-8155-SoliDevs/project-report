@@ -115,4 +115,6 @@ package "Infrastructure Layer" {
 }
 IDeviceRepository <|.. DeviceRepository
 IVitalSignsReadingRepository <|.. VitalSignsReadingRepository
+Device "1" *-- "0..*" VitalSignsReading : emite >
+Device "1" }o-- "1" EDeviceType : es de tipo >
 @enduml

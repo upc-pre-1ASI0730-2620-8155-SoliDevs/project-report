@@ -14,6 +14,9 @@ package "Interfaces Layer (REST)" {
   class PatientPortalController <<Controller>> {
     +Overview() : Task<ActionResult<PatientOverviewResource>>
     +Queue() : Task<ActionResult<QueuePositionResource>>
+    -ToResource(PortalOverview overview) : PatientOverviewResource
+    -ToResource(QueuePosition queue) : QueuePositionResource
+    -Reading(VitalReading? reading) : VitalEntry?
   }
   class PatientsController <<Controller>> {
     +GetAllAsync() : Task<ActionResult<IEnumerable<PatientResource>>>
@@ -24,6 +27,8 @@ package "Interfaces Layer (REST)" {
     +RegularizeIdentityAsync(int patientId, RegularizeIdentityResource resource) : Task<ActionResult<PatientResource>>
     +UpdateContactDataAsync(int patientId, UpdateContactResource resource) : Task<ActionResult<PatientResource>>
     +EnablePortal(int patientId, EnablePortalResource resource) : Task<ActionResult<PortalEnabledResource>>
+    -ToOkResponse(Result<Patient, PatientRegistrationError> result) : ActionResult<PatientResource>
+    -ToErrorResponse(PatientRegistrationError error) : ActionResult
   }
   class TriageEpisodesController <<Controller>> {
     +GetAllAsync() : Task<ActionResult<IEnumerable<TriageEpisodeResource>>>
@@ -34,6 +39,8 @@ package "Interfaces Layer (REST)" {
     +StartTriageAsync(int episodeId) : Task<ActionResult<TriageEpisodeResource>>
     +MarkAttendedAsync(int episodeId) : Task<ActionResult<TriageEpisodeResource>>
     +MarkReferredAsync(int episodeId) : Task<ActionResult<TriageEpisodeResource>>
+    -ToOkResponse(Result<TriageEpisode, PatientRegistrationError> result) : ActionResult<TriageEpisodeResource>
+    -ToErrorResponse(PatientRegistrationError error) : ActionResult<TriageEpisodeResource>
   }
   class VitalEntry <<Record>> {
     +Value : string
@@ -54,15 +61,25 @@ package "Application Layer" {
     +CreateTemporaryProfileAsync(CreateTemporaryProfileCommand command) : Task<Result<Patient, PatientRegistrationError>>
     +RegularizeIdentityAsync(int patientId, RegularizeIdentityCommand command) : Task<Result<Patient, PatientRegistrationError>>
     +UpdateContactDataAsync(int patientId, UpdateContactCommand command) : Task<Result<Patient, PatientRegistrationError>>
+    -GeneratePortalCode() : string
+    -NotFound(int patientId) : Result<Patient, PatientRegistrationError>
+    -Conflict(string message) : Result<Patient, PatientRegistrationError>
+    -Invalid(string message) : Result<Patient, PatientRegistrationError>
   }
   class PortalOverviewService <<Application Service>> {
     +BuildAsync(int patientId) : Task<PortalOverview?>
+    -LatestEpisodeAsync(int patientId) : Task<Domain.Model.Aggregates.TriageEpisode?>
+    -FullName(Domain.Model.Aggregates.Patient patient) : string
+    -ComputeQueueAsync(ReferralSummary referral, ClassificationSummary? classification) : Task<QueuePosition>
+    -ParseVitals(string? json) : VitalsSnapshot?
   }
   class TriageEpisodeService <<Application Service>> {
     +OpenAsync(OpenTriageEpisodeCommand command) : Task<Result<TriageEpisode, PatientRegistrationError>>
     +StartTriageAsync(int episodeId) : Task<Result<TriageEpisode, PatientRegistrationError>>
     +MarkAttendedAsync(int episodeId) : Task<Result<TriageEpisode, PatientRegistrationError>>
     +MarkReferredAsync(int episodeId) : Task<Result<TriageEpisode, PatientRegistrationError>>
+    -ChangeStateAsync(int episodeId, Action<TriageEpisode> transition, = false) : Task<Result<TriageEpisode, PatientRegistrationError>>
+    -Failure(EPatientRegistrationErrorType type, string message) : Result<TriageEpisode, PatientRegistrationError>
   }
   class ClassificationSnapshot <<Record>> {
     +EpisodeId : string
@@ -168,7 +185,12 @@ package "Domain Layer" {
     +EnablePortal(string? email) : void
     +SetPortalPasswordHash(string passwordHash) : void
     +UpdateEmail(string? email) : void
+    -NormalizeEmail(string? email) : string?
     +UpdateContactData(string? phone, string? address) : void
+    -SetPersonalData(string firstName, string lastName, DateOnly birthDate, Sex sex) : void
+    -EnsureValidDni(string? dni) : void
+    -GenerateTemporaryCode() : string
+    -DniRegex() : partial Regex
   }
   class TriageEpisode <<Aggregate Root>> {
     +Id : int
@@ -270,4 +292,7 @@ IAdmissionLookup <|.. AdmissionLookup
 ITriageEpisodeRepository <|.. TriageEpisodeRepository
 IPatientRepository <|.. PatientRepository
 IPortalCodeHasher <|.. BCryptPortalCodeHasher
+Patient "1" *-- "0..*" TriageEpisode : tiene >
+TriageEpisode "0..1" }o-- "1" EEpisodeState : se encuentra en >
+Patient "1" }o-- "1" Sex : es de >
 @enduml

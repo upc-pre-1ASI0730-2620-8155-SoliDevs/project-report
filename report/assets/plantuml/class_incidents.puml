@@ -148,4 +148,8 @@ IIncidentCommandService <|.. IncidentCommandService
 IIncidentQueryService <|.. IncidentQueryService
 AggregateRoot <|.. Incident
 IIncidentRepository <|.. IncidentRepository
+Incident "1" *-- "1" IncidentMetric : mide >
+Incident "1" }o-- "1" EIncidentStatus : está en >
+Incident "1" }o-- "1" EIncidentLevel : tiene >
+Incident "1" }o-- "1" IncidentId : identificado por >
 @enduml

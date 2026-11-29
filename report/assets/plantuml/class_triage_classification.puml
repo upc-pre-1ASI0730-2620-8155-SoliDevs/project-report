@@ -18,6 +18,7 @@ package "Interfaces Layer (REST)" {
     +GetByEpisode(string episodeId) : Task<ActionResult<ClassificationResource>>
     +CreateRecord(SaveClassificationResource resource) : Task<ActionResult<ClassificationResource>>
     +UpdateRecord(int id, SaveClassificationResource resource) : Task<ActionResult<ClassificationResource>>
+    -ToErrorResponse(ClassificationError error) : ActionResult<ClassificationResource>
   }
 }
 package "Application Layer" {
@@ -27,6 +28,7 @@ package "Application Layer" {
     +ModifyAsync(int classificationId, ETriageLevel newLevel, string justification) : Task<Result<Classification, ClassificationError>>
     +GetByEpisodeAsync(string episodeId) : Task<Result<Classification, ClassificationError>>
     +ListByClinicAsync(int clinicId) : Task<IEnumerable<Classification>>
+    -Failure(EClassificationError type, string message) : Result<Classification, ClassificationError>
   }
   class ClassificationLookup {
     +FindByEpisodeAsync(string episodeId) : Task<ClassificationSummary?>
@@ -61,6 +63,8 @@ package "Domain Layer" {
     +Modify(ETriageLevel newLevel, string justification) : void
   }
   class NT158Engine <<Entity>> {
+    -SlashSeparator() : partial Regex
+    -ParseMetric(string? raw) : decimal?
     +Summarize(IReadOnlyDictionary<string, string> readings) : VitalSignsSummary
     +Evaluate(VitalSignsSummary summary) : ClassificationResult
   }
@@ -138,4 +142,7 @@ IClassificationService <|.. ClassificationCommandService
 IClassificationLookup <|.. ClassificationLookup
 ITriageLookup <|.. TriageLookup
 IClassificationRepository <|.. ClassificationRepository
+Classification "1" *-- "1" VitalSignsSummary : calculada de >
+Classification "1" }o-- "1" EClassificationState : está en >
+Classification "1" }o-- "2" ETriageLevel : sugiere/confirma >
 @enduml

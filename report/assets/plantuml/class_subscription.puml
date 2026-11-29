@@ -20,6 +20,7 @@ package "Interfaces Layer (REST)" {
     +GetAll() : Task<IActionResult>
   }
   class SubscriptionsController <<Controller>> {
+    -CurrentInstitution() : string?
     +GetAll() : Task<IActionResult>
     +Create(SaveSubscriptionResource body) : Task<IActionResult>
     +Update(string id, SubscriptionEntity body) : Task<IActionResult>
@@ -33,6 +34,9 @@ package "Application Layer" {
     +CreateAsync(SubscriptionEntity subscription) : Task<SubscriptionEntity>
     +RenewAsync(string subscriptionId, string method) : Task<ChargeResult>
     +AutoChargeAsync(string subscriptionId) : Task<ChargeResult>
+    -PriceFor(SubscriptionEntity subscription, Plan? plan) : decimal
+    -NextRenewal(string current, string billingCycle) : string
+    -MaskCard(string raw) : string
   }
   class SubscriptionQueryService <<Application Service>> {
     +ListByInstitutionAsync(string institution) : Task<IEnumerable<SubscriptionEntity>>
@@ -145,4 +149,6 @@ ISubscriptionQueryService <|.. SubscriptionQueryService
 IPaymentGateway <|.. SimulatedPaymentGateway
 IInstitutionRepository <|.. InstitutionRepository
 ISubscriptionRepository <|.. SubscriptionRepository
+Subscription "0..*" }o-- "1" Plan : contratado bajo >
+Subscription "0..*" }o-- "1" Institution : pertenece a >
 @enduml

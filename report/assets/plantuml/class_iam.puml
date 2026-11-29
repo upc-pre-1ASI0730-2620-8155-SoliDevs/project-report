@@ -27,6 +27,7 @@ package "Interfaces Layer (REST)" {
     +Close(int id) : IActionResult
   }
   class UsersController <<Controller>> {
+    -CurrentUser() : User?
     +GetAll() : Task<IActionResult>
     +GetById(int id) : Task<IActionResult>
     +Create(StaffResource resource) : Task<IActionResult>
@@ -255,4 +256,6 @@ IAuthorizationFilter <|.. AuthorizeAttribute
 Attribute <|.. AuthorizePatientAttribute
 IAuthorizationFilter <|.. AuthorizePatientAttribute
 ITokenService <|.. TokenService
+User "1" *-- "0..*" Session : abre >
+User "1" *-- "0..*" PatientSession : representa <
 @enduml
