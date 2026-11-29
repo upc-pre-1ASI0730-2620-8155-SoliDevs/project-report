@@ -939,8 +939,8 @@ En esta sección se especifican los aspectos principales del Sprint Planning Mee
 | Sprint 4 Review Summary | Durante el Sprint 4 se entregó el Portal del Paciente full-stack (inicio de sesión con código de acceso, estado, turno en vivo y comprobante), el comprobante de derivación con token sellado AES-GCM, escáner de QR en admisión y envío por correo electrónico, la refactorización de Alerting al bounded context Incidents con reconocimiento, escalamiento a Trauma Shock y auditoría, el aislamiento de datos por institución con identidad única por institución, la internacionalización de la API (Accept-Language) y de la interfaz (catálogos anidados), la documentación OpenAPI de las 74 operaciones, el README y la licencia, y los releases 4.0.0 (web) y 2.0.0 (API) publicados en main. |
 | Sprint 4 Retrospective Summary | El equipo identificó como acierto definir los puertos entre bounded contexts (IClassificationLookup, IAdmissionLookup, ITriageLookup, IReferralCloser) antes de integrar el portal, lo que evitó que un contexto tocara el modelo de otro. Como oportunidades de mejora se acordó: (1) verificar el remitente de Resend con un dominio propio antes de la entrega final, dado que el remitente de prueba solo entrega a la cuenta del proveedor; (2) mantener el tablero de Jira actualizado con la misma descomposición que el reporte; (3) reservar tiempo para revisar la documentación de endpoints en cada versión. |
 | Sprint 4 Goal | Nuestro enfoque es que el paciente y el personal operen sobre una plataforma multi-institución lista para presentación: el paciente consulta su estado, turno y comprobante desde el portal; el personal escanea y envía comprobantes sellados, gestiona incidentes clínicos con escalamiento y auditoría, y cada institución trabaja solo con sus datos en su idioma.<br>Creemos que esto completa el flujo clínico del producto y deja la plataforma en un estado de release estable (4.0.0 / 2.0.0). |
-| Sprint 4 Velocity | Para este Sprint 4, considerando la velocidad de los sprints previos y el alcance de integración del portal, el aislamiento multi-institución y la refactorización de incidentes, se ha establecido un Velocity de 69 Story Points. |
-| Sum of Story Points | 69 |
+| Sprint 4 Velocity | Para este Sprint 4, considerando la velocidad de los sprints previos y el alcance de integración del portal, el aislamiento multi-institución y la refactorización de incidentes, se ha establecido un Velocity de 64 Story Points. |
+| Sum of Story Points | 64 |
 
 Historias del Sprint 4 y su estimación:
 
@@ -958,10 +958,11 @@ Historias del Sprint 4 y su estimación:
 | US40 | Autenticación del personal | 5 | T-21, T-22 |
 | US51 | Contratación de plan institucional | 3 | T-23 |
 | US53 | Acceso al portal según plan | 3 | T-24 |
-| US54 | Aislamiento de datos por institución | 8 | T-25, T-26 |
-| US55 | Internacionalización de la API y la interfaz | 5 | T-27, T-28, T-29 |
+| US54 | Registro de la institución contratante | 3 | T-23 |
+| US55 | Vinculación de usuarios a la institución | 5 | T-25, T-26 |
+| — | Tarea técnica: internacionalización y pulido de la interfaz | — | T-27, T-28, T-29 |
 | US45 | Desplegar la aplicación | 5 | T-30, T-31, T-32, T-33 |
-| **Total** | | **69** | **34 tasks · 178 h** |
+| **Total** | | **64** | **34 tasks · 178 h** |
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
 
@@ -1013,13 +1014,13 @@ A continuación, se detallan las User Stories priorizadas, las tareas de ingenie
 | US10 | Consulta de historial de visitas | T-20 | Historial de visitas | Cada visita con nivel de triaje, especialidad, resultado y visita actual resaltada | 6 | Ochoa Prado, Enrique Augusto | Done |
 | US40 | Autenticación del personal | T-21 | Sesión del personal con JWT | Inicio de sesión con token en cada petición y sesión por pestaña | 5 | Huayta Fuentes, Hernan Gabriel | Done |
 | US40 | Autenticación del personal | T-22 | Cuentas del personal | Tarjetas de personal con roles y turnos traducidos, buscador y filtros por rol | 5 | Ochoa Prado, Enrique Augusto | Done |
-| US51 | Contratación de plan institucional | T-23 | Registro con prueba y dos planes | Fecha de renovación de la prueba, estado de gracia y planes Esencial y Profesional en la web, la landing y el backend | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| US54 | Registro de la institución contratante | T-23 | Registro con prueba y dos planes | Fecha de renovación de la prueba, estado de gracia y planes Esencial y Profesional en la web, la landing y el backend | 5 | Huayta Fuentes, Hernan Gabriel | Done |
 | US53 | Acceso al portal según plan | T-24 | Acceso condicionado al plan | Guard de acceso que combina sesión y suscripción; pantalla de cuenta suspendida | 5 | Huayta Fuentes, Hernan Gabriel | Done |
-| US54 | Aislamiento de datos por institución | T-25 | Aislamiento por institución | Institution en pacientes y episodios; listas, colas, clasificaciones, derivaciones e incidencias filtradas por la institución de la sesión | 6 | Huayta Fuentes, Hernan Gabriel | Done |
-| US54 | Aislamiento de datos por institución | T-26 | Identidad única por institución | DNI y correo únicos dentro de cada institución; índices compuestos creados al arrancar | 5 | Huayta Fuentes, Hernan Gabriel | Done |
-| US55 | Internacionalización de la API y la interfaz | T-27 | Mensajes de la API en dos idiomas | ApiMessages (.resx ES/EN), IStringLocalizer y cabecera Accept-Language desde el cliente | 6 | Castro Solorza, Nicolás Eduardo | Done |
-| US55 | Internacionalización de la API y la interfaz | T-28 | Catálogos i18n anidados | Claves por módulo resueltas nativamente por vue-i18n; claves renombradas | 5 | Castro Solorza, Nicolás Eduardo | Done |
-| US55 | Internacionalización de la API y la interfaz | T-29 | Pulido de la interfaz en móvil | Pacientes, panel, comprobante, acciones de derivación y sidebar con menú desplazable | 5 | Castro Solorza, Nicolás Eduardo | Done |
+| US55 | Vinculación de usuarios a la institución | T-25 | Aislamiento por institución | Institution en pacientes y episodios; listas, colas, clasificaciones, derivaciones e incidencias filtradas por la institución de la sesión | 6 | Huayta Fuentes, Hernan Gabriel | Done |
+| US55 | Vinculación de usuarios a la institución | T-26 | Identidad única por institución | DNI y correo únicos dentro de cada institución; índices compuestos creados al arrancar | 5 | Huayta Fuentes, Hernan Gabriel | Done |
+| — | Tarea técnica: internacionalización y pulido de la interfaz | T-27 | Mensajes de la API en dos idiomas | ApiMessages (.resx ES/EN), IStringLocalizer y cabecera Accept-Language desde el cliente | 6 | Castro Solorza, Nicolás Eduardo | Done |
+| — | Tarea técnica: internacionalización y pulido de la interfaz | T-28 | Catálogos i18n anidados | Claves por módulo resueltas nativamente por vue-i18n; claves renombradas | 5 | Castro Solorza, Nicolás Eduardo | Done |
+| — | Tarea técnica: internacionalización y pulido de la interfaz | T-29 | Pulido de la interfaz en móvil | Pacientes, panel, comprobante, acciones de derivación y sidebar con menú desplazable | 5 | Castro Solorza, Nicolás Eduardo | Done |
 | US45 | Desplegar la aplicación | T-30 | Puertos entre bounded contexts | IClassificationLookup, IReferralLookup, IAdmissionLookup, ITriageLookup e IReferralCloser; el portal dentro de Patient Registration e IAM | 6 | Huayta Fuentes, Hernan Gabriel | Done |
 | US45 | Desplegar la aplicación | T-31 | Documentación de la API y del repositorio | 74 operaciones con EndpointSummary, EndpointDescription y respuestas; README y LICENSE | 5 | Huayta Fuentes, Hernan Gabriel | Done |
 | US45 | Desplegar la aplicación | T-32 | Scalar tras el proxy de Render | ForwardedHeaders para que el documento OpenAPI anuncie la dirección https pública | 4 | Huayta Fuentes, Hernan Gabriel | Done |
