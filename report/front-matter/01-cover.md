@@ -53,5 +53,5 @@
   Período 202620
 </h4>
 <h4 align = "center">
-  Noviembre 2026
+  Diciembre 2026
 </h4>
