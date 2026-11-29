@@ -1051,34 +1051,34 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-01 | triaid-webapp | develop | `71d15f5` | fix(patient-file): always offer a new portal code and call it access code | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-01 | triaid-webapp | develop | `f921f8f` | fix(iam): keep the patient token on portal requests when a staff session is open | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-01 | triaid-webapp | develop | `c6792d6` | refactor(patient-registration, iam)!: the patient portal lives inside its bounded contexts | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-02 | triaid-platform | develop | `3594c67` | feat(iam): patient identity with a 12-hour token | 24/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-02 | triaid-platform | develop | `34cc4ea` | feat(iam): patient sign-in endpoint | 24/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-03 | triaid-platform | develop | `51c739b` | feat(patient): enable the portal on admission | 24/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-03 | triaid-platform | develop | `907669d` | feat(patient): return the access code on registration | 24/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-03 | triaid-platform | develop | `01a22a0` | feat(portal): close referral on attended and expose vitals | 24/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-04 | triaid-platform | develop | `f541642` | feat(portal): overview and live queue endpoints | 24/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-04 | triaid-platform | develop | `1b0b9f1` | refactor(patient-registration): assemble the portal overview through a port per context | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-02 | triaid-platform | develop | `75899b5` | feat(iam): patient identity with a 12-hour token | 24/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-02 | triaid-platform | develop | `eed83a7` | feat(iam): patient sign-in endpoint | 24/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-03 | triaid-platform | develop | `aba18ed` | feat(patient): enable the portal on admission | 24/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-03 | triaid-platform | develop | `fc0f7bb` | feat(patient): return the access code on registration | 24/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-03 | triaid-platform | develop | `608b11c` | feat(portal): close referral on attended and expose vitals | 24/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-04 | triaid-platform | develop | `8851999` | feat(portal): overview and live queue endpoints | 24/11/2026 | Ochoa Prado, Enrique Augusto |
+| T-04 | triaid-platform | develop | `a2e4c51` | refactor(patient-registration): assemble the portal overview through a port per context | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-05 | triaid-webapp | develop | `b354493` | feat(portal): add sign-in, status, turn and voucher views | 23/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-05 | triaid-webapp | develop | `d3aa331` | feat(portal): show vitals and attended state across the views | 24/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-06 | triaid-webapp | develop | `698ee69` | feat(portal): reuse the staff language switch in the header | 23/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-06 | triaid-webapp | develop | `5c0115f` | fix(portal): move language switch right and drop tab focus ring | 23/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-06 | triaid-webapp | develop | `5b426b1` | style(portal): move the language switch into the header | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-07 | triaid-webapp | develop | `b354493` | feat(portal): add sign-in, status, turn and voucher views | 23/11/2026 | Ochoa Prado, Enrique Augusto |
-| T-08 | triaid-platform | develop | `599109d` | feat(vouchers): seal QR codes with AES-GCM | 25/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-08 | triaid-platform | develop | `fc81da9` | feat(portal): expose the sealed voucher token | 25/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-08 | triaid-platform | develop | `0428309` | feat(vouchers): seal QR codes with AES-GCM | 25/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-08 | triaid-platform | develop | `8eb6981` | feat(portal): expose the sealed voucher token | 25/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-08 | triaid-webapp | develop | `c470581` | feat(vouchers): render the sealed token on both QRs | 25/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-09 | triaid-webapp | develop | `2f69a24` | build: add qrcode for the voucher | 23/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-09 | triaid-webapp | develop | `f55873b` | feat: start the camera on open and accept an uploaded QR | 25/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-09 | triaid-webapp | develop | `78b40f3` | feat(patient-registration): show the admission QR next to the issued portal code | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-09 | triaid-webapp | develop | `2bcb1ad` | feat(specialty-assignment): send the voucher by e-mail | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-09 | triaid-webapp | develop | `98740de` | style(voucher): keep the data in two columns and the QR centered on phones | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-10 | triaid-platform | develop | `0d08719` | feat(vouchers): resolve a scanned code into its patient | 25/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-10 | triaid-platform | develop | `21a92c7` | feat(vouchers): resolve a scanned code into its patient | 25/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-10 | triaid-webapp | develop | `3c950fc` | feat: scan the voucher at admission and download the QR | 25/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-10 | triaid-webapp | develop | `023b05a` | feat(vouchers): render a scannable QR on the referral voucher | 25/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-11 | triaid-platform | develop | `bbeb928` | feat(patient): add email and portal credentials | 24/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-11 | triaid-platform | develop | `d9bfaba` | feat(patient): add email and portal credentials | 24/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-11 | triaid-webapp | develop | `64e93ca` | style(forms): lay out optional fields like the email | 24/11/2026 | Ochoa Prado, Enrique Augusto |
-| T-11 | triaid-platform | develop | `79e3a33` | feat(specialty-assignment): deliver the voucher by e-mail through Resend | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-12 | triaid-platform | develop | `3bf07bb` | feat(specialty-assignment): make the voucher auditable | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-11 | triaid-platform | develop | `a60a981` | feat(specialty-assignment): deliver the voucher by e-mail through Resend | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-12 | triaid-platform | develop | `4e370e5` | feat(specialty-assignment): make the voucher auditable | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-13 | triaid-platform | develop | `36918da` | refactor(alert): remove unused query and command assembler classes | 25/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-13 | triaid-platform | develop | `19bbac7` | feat(incident): add GetIncidentByIdQuery record for retrieving incident by ID | 25/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-13 | triaid-platform | develop | `6c947d6` | feat(incident): add ListAllIncidentsQuery record for retrieving all incidents | 25/11/2026 | Castro Solorza, Nicolás Eduardo |
@@ -1159,12 +1159,12 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-16 | triaid-webapp | develop | `7ca7b03` | fix(incidents): escalate the episode to Trauma Shock and raise one incident per patient | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-16 | triaid-webapp | develop | `8685e1c` | fix(incidents): hide escalated incidents with the closed filter | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-16 | triaid-webapp | develop | `b67b0b0` | fix(incidents, referrals): keep pre-tenancy referrals visible and play the closing motion when escalating | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-17 | triaid-platform | develop | `b5a325b` | fix(specialty-assignment): seed the Trauma Shock specialty | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-17 | triaid-platform | develop | `e5fc601` | fix(specialty-assignment): seed the Trauma Shock specialty | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-18 | triaid-webapp | develop | `d314a26` | feat(reports): add the NT-158 level distribution chart | 24/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-18 | triaid-platform | develop | `55c1ec0` | refactor(incident): add audit timestamps to Incident aggregate | 25/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-18 | triaid-webapp | develop | `a315a12` | fix(panel, patients, reports, patient-file): show a skeleton instead of intermediate states while sources load | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-19 | triaid-webapp | develop | `ff1da28` | fix(incidents): store triggers as language-neutral keys and translate them on display | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
-| T-20 | triaid-platform | develop | `81ccbbc` | feat(triage-classification): add the assigned state so an approved suggestion persists | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-20 | triaid-platform | develop | `bc36dd9` | feat(triage-classification): add the assigned state so an approved suggestion persists | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-20 | triaid-webapp | develop | `8478873` | feat(patient-file): show what happened on each visit, and translate device names | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-21 | triaid-webapp | develop | `d20c8c5` | feat(iam): sign the staff in with a JWT sent on every request | 25/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-22 | triaid-webapp | develop | `6d7eb73` | feat(iam): show the staff as person cards with translated roles | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
@@ -1172,16 +1172,16 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-22 | triaid-webapp | develop | `4830077` | feat(iam): match the staff list to the patients list | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-22 | triaid-webapp | develop | `969ba63` | fix(i18n): translate the devices hint, the profile role and shift, and the staff form options in Spanish | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-23 | triaid-webapp | develop | `53743ef` | fix(subscription): keep the trial when the auto-charge fails | 24/11/2026 | Ochoa Prado, Enrique Augusto |
-| T-23 | triaid-platform | develop | `ffb8007` | chore(subscription): drop the institutional plan from the catalog | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-23 | triaid-platform | develop | `b1d4504` | chore(subscription): drop the institutional plan from the catalog | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-23 | triaid-webapp | develop | `02aa0fe` | feat(plans): offer the Essential and Professional plans only | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-23 | triaid-webapp | develop | `db36a79` | fix(register): center the plan step button and describe the institutional plan with what the product has | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-24 | triaid-webapp | develop | `0e3b2a8` | feat(portal): wire routes, session guard and i18n | 23/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-24 | triaid-webapp | develop | `53743ef` | fix(subscription): keep the trial when the auto-charge fails | 24/11/2026 | Ochoa Prado, Enrique Augusto |
-| T-25 | triaid-platform | develop | `4ce1755` | fix(specialty-assignment): tag referrals with the institution of the staff member when referring | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-25 | triaid-platform | develop | `04bb8be` | feat(tenancy): tag patients and episodes with their institution and scope clinical reads to it | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-25 | triaid-platform | develop | `7692659` | feat(patient): make the dni and e-mail unique per institution | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-26 | triaid-platform | develop | `7692659` | feat(patient): make the dni and e-mail unique per institution | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-27 | triaid-platform | develop | `43cc6b5` | feat(localization): answer API messages in the client's language | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-25 | triaid-platform | develop | `190b754` | fix(specialty-assignment): tag referrals with the institution of the staff member when referring | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-25 | triaid-platform | develop | `484fb4c` | feat(tenancy): tag patients and episodes with their institution and scope clinical reads to it | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-25 | triaid-platform | develop | `a3744fe` | feat(patient): make the dni and e-mail unique per institution | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-26 | triaid-platform | develop | `a3744fe` | feat(patient): make the dni and e-mail unique per institution | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-27 | triaid-platform | develop | `fd4fe90` | feat(localization): answer API messages in the client's language | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-27 | triaid-webapp | develop | `97cd2c7` | feat(api): send the UI language to the API so its messages follow it | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-28 | triaid-webapp | develop | `ba7fe4e` | fix(i18n): name the triage reason shown when no urgency criterion applies | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-28 | triaid-webapp | develop | `c823a20` | refactor(i18n): nest the locale catalogs and drop the custom message resolver | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
@@ -1203,33 +1203,30 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-29 | triaid-webapp | develop | `0a33e2b` | style(mobile): stack the referral actions and keep the sidebar sign-out clear of the system navigation bar | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-29 | triaid-webapp | develop | `f3d14e5` | fix(mobile): keep the sidebar sign-out reachable under the browser toolbar | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-29 | triaid-webapp | develop | `7990cf7` | fix(mobile): pin the account block and sign-out below a scrolling sidebar menu | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
-| T-30 | triaid-platform | develop | `93bb624` | refactor: keep every bounded context behind the ports its clients declare | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-31 | triaid-platform | develop | `44ce342` | docs(api): document every endpoint for Scalar | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-31 | triaid-platform | develop | `43955e1` | docs: add project README and MIT license | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-32 | triaid-platform | develop | `dfba6c7` | fix(api): trust the proxy headers so Scalar uses the public https address | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-webapp | develop | `68b4eb1` | docs(changelog): add version 3.1.0 entry | 21/11/2026 | Castro Solorza, Nicolás Eduardo |
-| T-33 | triaid-webapp | develop | `d8240af` | docs(changelog): add version 3.2.0 entry | 21/11/2026 | Castro Solorza, Nicolás Eduardo |
-| T-33 | triaid-webapp | develop | `e559fb8` | docs(changelog): add version 3.3.0 entry | 21/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-30 | triaid-platform | develop | `8cbf05c` | refactor: keep every bounded context behind the ports its clients declare | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-31 | triaid-platform | develop | `a0229b3` | docs(api): document every endpoint for Scalar | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-31 | triaid-platform | develop | `119cc12` | docs: add project README and MIT license | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-32 | triaid-platform | develop | `d598982` | fix(api): trust the proxy headers so Scalar uses the public https address | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-33 | triaid-webapp | develop | `bc03e3f` | docs(changelog): add version 3.4.0 entry | 22/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-33 | triaid-platform | develop | `a6b2943` | docs(changelog): add version 1.1.0 entry | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `1b08a25` | docs(changelog): add version 1.2.0 entry | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `0c62564` | docs(changelog): add version 1.2.0 entry | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-33 | triaid-webapp | develop | `300855d` | docs(changelog): add version 3.5.0 entry | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `5d12e69` | docs(changelog): add version 1.3.0 entry | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `ada639c` | docs(changelog): add version 1.4.0 entry | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `ba88b58` | docs(changelog): add version 1.5.0 entry | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `e035e65` | docs(changelog): add version 1.3.0 entry | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `8646ca5` | docs(changelog): add version 1.4.0 entry | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `7209986` | docs(changelog): add version 1.5.0 entry | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-33 | triaid-webapp | develop | `cb6b33c` | docs(changelog): add version 3.6.0 entry | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `299685d` | docs(changelog): add version 1.6.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `cb2758d` | docs(changelog): add version 1.7.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `47ff4d6` | docs(changelog): add version 1.8.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `16b5c32` | docs(changelog): add version 1.9.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `be8dabc` | docs(changelog): add version 1.10.0 entry | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
-| T-33 | triaid-platform | develop | `f43664a` | docs(changelog): add version 1.11.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `5e4ba8b` | docs(changelog): add version 1.12.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `b729624` | docs(changelog): add version 1.13.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `f5cc7f9` | docs(changelog): add version 1.13.1 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `2d59f85` | docs(changelog): add version 1.14.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `991f310` | docs(changelog): add version 1.15.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-33 | triaid-platform | develop | `05a5f69` | docs(changelog): drop the duplicated separators between entries | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `6388d39` | docs(changelog): add version 1.6.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `245c984` | docs(changelog): add version 1.7.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `d478db4` | docs(changelog): add version 1.8.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `d877bf5` | docs(changelog): add version 1.9.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `5264279` | docs(changelog): add version 1.10.0 entry | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
+| T-33 | triaid-platform | develop | `ce6f3a2` | docs(changelog): add version 1.11.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `12a23a9` | docs(changelog): add version 1.12.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `f98a76e` | docs(changelog): add version 1.13.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `57ecddd` | docs(changelog): add version 1.13.1 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `2a646f4` | docs(changelog): add version 1.14.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `a1408b6` | docs(changelog): add version 1.15.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | develop | `0d706de` | docs(changelog): drop the duplicated separators between entries | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-33 | triaid-webapp | develop | `e39096c` | docs(changelog): add version 3.7.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-33 | triaid-webapp | develop | `ac42d68` | docs(changelog): add version 3.9.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-33 | triaid-webapp | develop | `7af68c8` | docs(changelog): add version 3.8.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
@@ -1240,7 +1237,6 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-33 | triaid-webapp | develop | `615af50` | docs(changelog): add version 3.14.0 entry | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-33 | triaid-webapp | develop | `de99b47` | docs(changelog): order the entries newest first and fix the 3.13.0 and 3.14.0 dates | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-33 | triaid-webapp | develop | `563c3fa` | docs(changelog): add version 3.15.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
-
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
 Las siguientes capturas muestran el flujo completo del Sprint 4 verificado de punta a punta sobre el stack desplegado (API en Render y aplicación web en Firebase).
