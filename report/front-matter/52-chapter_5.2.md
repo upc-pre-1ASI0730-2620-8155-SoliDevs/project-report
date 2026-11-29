@@ -1083,6 +1083,7 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-11 | triaid-webapp | develop | `64e93ca` | style(forms): lay out optional fields like the email | 24/11/2026 | Ochoa Prado, Enrique Augusto |
 | T-11 | triaid-platform | develop | `a60a981` | feat(specialty-assignment): deliver the voucher by e-mail through Resend | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-11 | triaid-platform | develop | `d478db4` | docs(changelog): add version 1.8.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-12 | triaid-platform | develop | `4e370e5` | feat(specialty-assignment): make the voucher auditable | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-13 | triaid-platform | develop | `36918da` | refactor(alert): remove unused query and command assembler classes | 25/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-13 | triaid-platform | develop | `b8fbabd` | refactor(alert): rename Alert class to Incident and update related properties | 25/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-13 | triaid-platform | develop | `ace3015` | refactor(incident): rename AcknowledgeAlertCommand to AcknowledgeIncidentCommand and update namespaces | 25/11/2026 | Castro Solorza, Nicolás Eduardo |
@@ -1143,6 +1144,7 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-13 | triaid-platform | develop | `3720d02` | fix(incidents): value-conversion mapping, legacy table upgrade and ORM hydration | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-13 | triaid-platform | develop | `a6b2943` | docs(changelog): add version 1.1.0 entry | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-13 | triaid-platform | develop | `0c62564` | docs(changelog): add version 1.2.0 entry | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-14 | triaid-platform | develop | `3720d02` | fix(incidents): value-conversion mapping, legacy table upgrade and ORM hydration | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-15 | triaid-webapp | develop | `ae03814` | refactor(incidents)!: rename the alerting context to incidents | 22/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-15 | triaid-webapp | develop | `e54eb6d` | refactor(incidents): rename the alert vocabulary in the ui and i18n | 22/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-15 | triaid-webapp | develop | `bc03e3f` | docs(changelog): add version 3.4.0 entry | 22/11/2026 | Castro Solorza, Nicolás Eduardo |
@@ -1152,7 +1154,6 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-15 | triaid-webapp | develop | `26be4cb` | feat(incidents): point to the renamed incidents endpoint | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-15 | triaid-webapp | develop | `300855d` | docs(changelog): add version 3.5.0 entry | 26/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-15 | triaid-webapp | develop | `d857b6d` | fix(triage): show the blood pressure once in the out-of-range notice and keep one open incident per patient | 27/11/2026 | Huayta Fuentes, Hernan Gabriel |
-| T-15 | triaid-platform | develop | `4e370e5` | feat(specialty-assignment): make the voucher auditable | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-15 | triaid-platform | develop | `ce6f3a2` | docs(changelog): add version 1.11.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-15 | triaid-webapp | develop | `6aaea5b` | fix(i18n): say incidentes instead of incidencias in Spanish | 28/11/2026 | Castro Solorza, Nicolás Eduardo |
 | T-16 | triaid-webapp | develop | `a0dd146` | fix(incidents): keep resolved and escalated incidents as closed cards | 24/11/2026 | Ochoa Prado, Enrique Augusto |
@@ -1238,6 +1239,8 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-31 | triaid-platform | develop | `0d706de` | docs(changelog): drop the duplicated separators between entries | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-32 | triaid-platform | develop | `d598982` | fix(api): trust the proxy headers so Scalar uses the public https address | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-32 | triaid-platform | develop | `57ecddd` | docs(changelog): add version 1.13.1 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-platform | main | `bcc2b46` | chore(release): prepare version 2.0.0 | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
+| T-33 | triaid-webapp | main | `70d72a5` | docs(changelog): add version 4.0.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
