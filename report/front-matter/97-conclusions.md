@@ -36,26 +36,26 @@ En esta sección, se presenta un video que documenta de manera audiovisual el pr
 ### Enlaces de Publicación
 | Elemento                  | Detalle                                                             |
 |---------------------------|---------------------------------------------------------------------|
-| Título del video          | `` |
-| Plataforma de publicación | Microsoft Stream / SharePoint y YouTube                             |
-| URL Microsoft Stream      |                                           |
-| URL Youtube               |                                           |
-| Duración                  |                                                            |
-| Fecha de publicación |                                                           |
+| Título del video          | `upc-pre-202620-1asi0730-8155-SoliDevs-about-the-team-tb2` |
+| Plataforma de publicación | Microsoft Clipchamp y YouTube |
+| URL Microsoft Clipchamp   | https://shorturl.at/BmBeQ |
+| URL Youtube               | https://youtu.be/zI8g8O-8DOQ |
+| Duración                  | 6:24 min |
+| Fecha de publicación | 30/11/2026 |
 
 ### Evidencia fotográfica del video
-La siguiente captura corresponde al Video About-the-Team publicado para el cierre TF:
+La siguiente captura corresponde al Video About-the-Team publicado para el cierre TB2:
 <p align="left">
-   <img src="">
+   <img src="../assets/team_members/about-the-team-tb2.png" width="700">
 </p>
 
 ### Pauta de Secuencias de Contenido (Timing)
-A continuación, se detalla la estructura del video indicando el momento exacto de inicio de cada bloque, el cual incluye el desarrollo del proyecto y los testimonios ante cámara de cada integrante:
+A continuación, se detalla la estructura del video indicando el momento exacto de inicio de cada bloque: la introducción sobre el trabajo en equipo durante el ciclo y el testimonio ante cámara de cada integrante.
 
-| Timing (hh:mm:ss)   | Secuencia de contenido                                                                                                                                           | Detalles                                                                                                                                                         |
-|---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 00:00:00 - 00:0: |  |  |
-| 00:0:0 - 00:0:0 | Testimonio de                                                                                                                  |                                                                     |
-| 00:0: - 00:0:0 | Testimonio de                                                                                                                       |                                                                    |
-| 00:0: - 00:0: | Testimonio de                                                                                                                      |                                                                      |
-| 00:0: - 00:0:0 | Testimonio de                                                                                                                    |                                                                  |
+| Timing (hh:mm:ss)   | Secuencia de contenido | Detalles |
+|---------------------|------------------------|----------|
+| 00:00:00 - 00:01:19 | Introducción: el trabajo de equipo durante el ciclo | Reuniones de coordinación y verificación conjunta del frontend, los endpoints y los bounded contexts desarrollados a lo largo de los sprints. |
+| 00:01:19 - 00:02:21 | Testimonio de Nicolás Castro | Team leader: organización de las actividades, bounded context Incidents (frontend y backend) y gestión de las tareas del equipo. |
+| 00:02:21 - 00:03:38 | Testimonio de Hernan Huayta | Bounded contexts Triage Classification y Specialty Assignment; desempeño del equipo y manejo de las dificultades en las reuniones. |
+| 00:04:08 - 00:05:12 | Testimonio de Mitchell Adriano | Bounded context Devices: tensiómetro, oxímetro, pulsímetro y termómetro sincronizados con el paciente y con los contextos de triaje e incidentes. |
+| 00:05:12 - 00:06:24 | Testimonio de Enrique Ochoa | Módulo de registro de pacientes y apertura de episodios; competencias fortalecidas y mejora del trabajo en equipo con ramas y revisiones. |

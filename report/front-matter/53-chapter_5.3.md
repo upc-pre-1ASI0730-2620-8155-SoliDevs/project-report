@@ -62,7 +62,7 @@ Raúl Castro Rojas, 52 años, residente en La Victoria, especialista de triaje q
 
 <div align="center"><img src="../assets/interviews/Validacion_RaulCastro.png" width="700"></div>
 
-*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 40:42 · Duración 16:00
+*URL del video consolidado:* [TriAid-validacion-interviews](https://shorturl.at/jR8FA) · Inicio 40:42 · Duración 16:00
 
 #### Segmento 2: Pacientes que acuden a emergencia
 
@@ -106,7 +106,7 @@ Pepe Alberto Iglesias Salazar, 29 años, residente en El Agustino, técnico de e
 
 <div align="center"><img src="../assets/interviews/Validacion_PepeIglesias.png" width="700"></div>
 
-*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 56:42 · Duración 15:08
+*URL del video consolidado:* [TriAid-validacion-interviews](https://shorturl.at/jR8FA) · Inicio 56:42 · Duración 15:08
 
 #### Segmento 2: Pacientes que acuden a emergencia
 
@@ -118,7 +118,7 @@ Leticia Yesenia Solorza Herrera, 48 años (nacida el 18 de mayo de 1979), reside
 
 <div align="center"><img src="../assets/interviews/Validacion_LeticiaSolorza.png" width="700"></div>
 
-*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 00:00 · Duración 15:01
+*URL del video consolidado:* [TriAid-validacion-interviews](https://shorturl.at/jR8FA) · Inicio 00:00 · Duración 15:01
 
 **Entrevista 2 — Pinedo Sánchez, Sebastián Martín (19 años, Lima)**
 
@@ -126,7 +126,7 @@ Sebastián Martín Pinedo Sánchez, 19 años (nacido el 11 de noviembre de 2006)
 
 <div align="center"><img src="../assets/interviews/Validacion_SebastianPinedo.png" width="700"></div>
 
-*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 15:01 · Duración 12:10
+*URL del video consolidado:* [TriAid-validacion-interviews](https://shorturl.at/jR8FA) · Inicio 15:01 · Duración 12:10
 
 **Entrevista 3 — Hernández López, Pedro Yampier (20 años, San Juan de Lurigancho)**
 
@@ -134,7 +134,7 @@ Pedro Yampier Hernández López, 20 años (nacido el 24 de julio de 2006), resid
 
 <div align="center"><img src="../assets/interviews/Validacion_PedroHernandez.png" width="700"></div>
 
-*URL del video consolidado:* [por publicar en Microsoft Stream](#) · Inicio 27:11 · Duración 13:31
+*URL del video consolidado:* [TriAid-validacion-interviews](https://shorturl.at/jR8FA) · Inicio 27:11 · Duración 13:31
 
 ### 5.3.3. Evaluaciones según heurísticas
 
