@@ -11,3 +11,8 @@ Thumbs.db
 *.pdf
 *.docx
 !exports/*.pdf
+
+# artifacts of the PDF build
+report/assets/_fixed/
+report/assets/remote/
+TriAid-Informe-TB2.pdf
