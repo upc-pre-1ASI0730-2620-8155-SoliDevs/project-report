@@ -225,7 +225,7 @@ Para la documentación del informe se definieron las siguientes convenciones:
 
 ## 5.1.4. Software Deployment Configuration.
 
-En esta sección se especifica la configuración y los pasos necesarios para el despliegue de los productos digitales de la solución Tri-Aid. El despliegue de la Landing Page se ha configurado para garantizar que los cambios realizados en el repositorio de código fuente se reflejen de manera automática en el entorno de producción.
+En esta sección se especifica la configuración y los pasos necesarios para el despliegue de los productos digitales de la solución Tri-Aid. El despliegue de la Landing Page, de los Web Services y de la Web Application se ha configurado para garantizar que los cambios realizados en el repositorio de código fuente se reflejen de manera automática en el entorno de producción.
 
 ## Despliegue de la Landing Page
 
