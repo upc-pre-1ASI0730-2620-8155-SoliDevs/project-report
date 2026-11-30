@@ -217,6 +217,10 @@ def main():
             '--toc', '--toc-depth', '3',
             '-M', 'toc-title=Table of Contents',
             '-M', 'lang=es',
+            '-V', 'papersize=a4',
+            '-V', 'margin=top:2.5cm,bottom:2.5cm,x:2.2cm',
+            '-V', 'mainfont=Liberation Sans',
+            '-V', 'fontsize=11pt',
             '--syntax-highlighting', 'tango',
         ]
         print('pandoc → typst …')
