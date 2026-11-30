@@ -80,12 +80,14 @@ Herramienta de comunicación utilizada para la coordinación del equipo durante 
 
 La gestión del código fuente del proyecto se realizó mediante la plataforma GitHub, la cual fue utilizada como sistema de control de versiones para organizar y dar seguimiento a todos los cambios realizados durante el desarrollo.
 
-El proyecto cuenta con dos repositorios principales:
+El proyecto cuenta con un repositorio por cada producto de la solución, además del repositorio del informe:
 
 - Repositorio del informe (documentación): https://github.com/upc-pre-1ASI0730-2620-8155-SoliDevs/project-report
 - Repositorio de la Landing Page: https://github.com/upc-pre-1ASI0730-2620-8155-SoliDevs/landing-page
+- Repositorio de los Web Services: https://github.com/upc-pre-1ASI0730-2620-8155-SoliDevs/triaid-platform
+- Repositorio de la Frontend Web Application: https://github.com/upc-pre-1ASI0730-2620-8155-SoliDevs/SoliDevs-WebApplication_Tri-aid
 
-En el repositorio del informe se gestionaron todos los avances relacionados a la documentación del proyecto, mientras que en el repositorio de la Landing Page se desarrolló la parte visual y funcional del producto.
+En el repositorio del informe se gestionaron todos los avances relacionados a la documentación del proyecto. En el repositorio de la Landing Page se desarrolló el sitio de presentación del producto, en el de los Web Services la API REST en ASP.NET Core organizada por bounded contexts, y en el de la Frontend Web Application la aplicación en Vue que usa el personal de triaje, junto con el portal del paciente.
 
 ### GitFlow Workflow
 
@@ -95,6 +97,8 @@ Las ramas utilizadas en el proyecto fueron:
 
 - **main**: contiene la versión estable del proyecto.
 - **develop**: rama principal de trabajo donde se integran los avances del equipo.
+- **release**: rama que se crea desde develop para preparar una nueva versión; al cerrarse se integra a main y la versión se marca con un tag.
+- **hotfix**: rama que se crea desde main para corregir un error urgente en producción; al cerrarse se integra a main y a develop.
 
 La rama develop fue utilizada como base para el desarrollo continuo del proyecto, permitiendo consolidar los cambios antes de integrarlos a la versión final.
 
@@ -114,6 +118,18 @@ feature/cap4-3-landing-ui
 
 Estas ramas permitieron desarrollar cada funcionalidad y sección de manera independiente sin afectar la estabilidad del proyecto.
 
+- Release branches:
+  release/número-de-versión
+
+Ejemplos reales del proyecto:
+release/v1.0.0 y release/2.0.0 en los Web Services  
+release/v3.0.0 y release/4.0.0 en la Frontend Web Application  
+
+- Hotfix branches:
+  hotfix/número-de-versión
+
+Esta convención queda definida para corregir errores urgentes en producción; durante el proyecto no fue necesario crear ninguna rama de este tipo.
+
 ### Semantic Versioning
 
 Para el control de versiones del proyecto se adoptó el uso de Semantic Versioning (SemVer), siguiendo la estructura:
@@ -127,9 +143,13 @@ Donde:
 
 Ejemplos reales del registro de versiones del informe:
 v0.1.0 (creación del repositorio)  
-v1.0.0 (Student Outcome)  
-v2.0.0 (Information Architecture)  
-v3.0.0 (sección 4.4 Web Applications UX/UI Design)  
+v1.0.0 (primer release del front-matter)  
+v2.0.0 (entrega del TB1)  
+v3.0.0 (entrega del AV2)  
+
+Ejemplos reales de los releases de los productos:
+v1.0.0 y v2.0.0 de los Web Services  
+v3.0.0 y v4.0.0 de la Frontend Web Application  
 
 Esto permite mantener un control claro sobre la evolución del proyecto.
 
@@ -164,7 +184,7 @@ El uso de estas convenciones permitió identificar fácilmente el tipo de cambio
 
 ## 5.1.3 Source Code Style Guide & Conventions
 
-Con el objetivo de garantizar la consistencia, legibilidad y mantenibilidad del proyecto, el equipo definió una guía de estilo basada en las tecnologías utilizadas en el desarrollo de la Landing Page y de la documentación del informe.
+Con el objetivo de garantizar la consistencia, legibilidad y mantenibilidad del proyecto, el equipo definió una guía de estilo basada en las tecnologías utilizadas en la solución: HTML, CSS y JavaScript en la Landing Page, Vue en la Frontend Web Application, C# con ASP.NET Core en los Web Services, Gherkin en las User Stories y Markdown en la documentación del informe. Para todos los lenguajes se usa la nomenclatura en inglés.
 
 Esta guía establece estándares que permiten mantener un código limpio, organizado y comprensible para todos los integrantes del equipo.
 
@@ -213,6 +233,48 @@ Para la lógica del cliente se definieron las siguientes convenciones:
 - Nombres de funciones y variables en camelCase
 - Organización del código en módulos independientes
 - Comentarios solo cuando la lógica lo requiera
+
+### Vue
+
+Para la Frontend Web Application se aplicaron las siguientes convenciones, consistentes con la Vue Style Guide:
+
+- Componentes de un solo archivo (`.vue`) con `<script setup>` y Composition API
+- Nombres de archivos en kebab-case, por ejemplo `patient-list.vue` e `incidents-center-view.vue`
+- Organización de carpetas por bounded context y por capas: `domain`, `application`, `infrastructure` y `presentation`
+- Sufijos que indican el rol del archivo, por ejemplo `incident.entity.js`, `incident-store.js` e `incidents-api.js`
+- Textos de la interfaz centralizados en archivos de idioma (`es.json` y `en.json`)
+
+### C# (ASP.NET Core)
+
+Para los Web Services se aplicaron las siguientes convenciones, consistentes con las C# Coding Conventions y las Microsoft ASP.NET Core Coding Guidelines:
+
+- PascalCase para namespaces, clases, records, métodos y propiedades; camelCase para parámetros y variables locales
+- Namespaces que reflejan el bounded context y la capa, por ejemplo `TriAidPlatform.API.Iam.Interfaces.Rest`
+- Sufijos según el rol de cada clase: `Command`, `Resource`, `Assembler`, `Repository`, `CommandService`, `QueryService` y `Controller`
+- Comandos y resources como `record`, por ejemplo `CreateDeviceCommand` y `DeviceResource`
+- Métodos asíncronos de los repositorios con el sufijo `Async`, por ejemplo `FindByIdAsync`, y método `Handle` en los servicios para atender cada comando o consulta
+- Tablas y columnas de la base de datos en snake_case mediante la convención configurada en Entity Framework Core
+- Documentación de controladores y endpoints con comentarios que usan las etiquetas `<summary>`, `<param>` y `<returns>`
+
+Ejemplo:
+
+```csharp
+public record CreateDeviceCommand(
+    string? SerialNumber,
+    EDeviceType Type,
+    string Model,
+    bool Online,
+    DateTime? LastUse,
+    string? Institution);
+```
+
+### Gherkin
+
+Para los criterios de aceptación de las User Stories se aplicaron las siguientes convenciones, consistentes con las Gherkin Conventions for Readable Specifications:
+
+- Cada criterio se escribe como un escenario numerado con un título corto
+- Estructura Dado que / Cuando / Entonces para el contexto, la acción y el resultado esperado
+- Cada escenario tiene un solo Dado que, un solo Cuando y un solo Entonces, de modo que describe un único comportamiento
 
 ### Markdown (documentación)
 
