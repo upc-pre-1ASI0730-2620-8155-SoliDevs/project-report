@@ -184,7 +184,7 @@ El uso de estas convenciones permitió identificar fácilmente el tipo de cambio
 
 ## 5.1.3 Source Code Style Guide & Conventions
 
-Con el objetivo de garantizar la consistencia, legibilidad y mantenibilidad del proyecto, el equipo definió una guía de estilo basada en las tecnologías utilizadas en el desarrollo de la Landing Page y de la documentación del informe.
+Con el objetivo de garantizar la consistencia, legibilidad y mantenibilidad del proyecto, el equipo definió una guía de estilo basada en las tecnologías utilizadas en la solución: HTML, CSS y JavaScript en la Landing Page, Vue en la Frontend Web Application, C# con ASP.NET Core en los Web Services, Gherkin en las User Stories y Markdown en la documentación del informe. Para todos los lenguajes se usa la nomenclatura en inglés.
 
 Esta guía establece estándares que permiten mantener un código limpio, organizado y comprensible para todos los integrantes del equipo.
 
