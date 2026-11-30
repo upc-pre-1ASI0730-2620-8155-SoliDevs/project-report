@@ -1251,6 +1251,7 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | Repositorio | Versión | Corrección | Commits |
 | :--- | :--- | :--- | :--- |
 | triaid-platform (Web Services) | 1.16.0 | Acepta una especialidad distinta de la sugerida en la primera derivación cuando el personal envía el motivo (US32) | `d32e715` |
+| triaid-platform (Web Services) | 1.17.0 | `PUT /episodes/{id}` valida que el cuerpo sea el objeto `vitals` (responde `400` en vez de ignorarlo) y no expone episodios de otra institución | `e132b1d` |
 | SoliDevs-WebApplication_Tri-aid | 3.17.0 | La derivación envía el motivo del cambio de especialidad | `16817e1` |
 | SoliDevs-WebApplication_Tri-aid | 3.18.0 | Portal del Paciente: la prioridad se muestra solo cuando el personal confirma la clasificación | `73f4327` |
 | SoliDevs-WebApplication_Tri-aid | 3.18.1 | Recarga automática cuando un despliegue deja obsoletos los módulos cargados | `916e45f` |
