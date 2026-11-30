@@ -225,7 +225,7 @@ Para la documentación del informe se definieron las siguientes convenciones:
 
 ## 5.1.4. Software Deployment Configuration.
 
-En esta sección se especifica la configuración y los pasos necesarios para el despliegue de los productos digitales de la solución Tri-Aid. El despliegue de la Landing Page se ha configurado para garantizar que los cambios realizados en el repositorio de código fuente se reflejen de manera automática en el entorno de producción.
+En esta sección se especifica la configuración y los pasos necesarios para el despliegue de los productos digitales de la solución Tri-Aid. El despliegue de la Landing Page, de los Web Services y de la Web Application se ha configurado para garantizar que los cambios realizados en el repositorio de código fuente se reflejen de manera automática en el entorno de producción.
 
 ## Despliegue de la Landing Page
 
@@ -235,7 +235,7 @@ En esta sección se especifica la configuración y los pasos necesarios para el 
   <img src="../assets/development_environment/repoLanding.png" width="700"/>
 </p>
 
-2. El código fuente desarrollado en VS Code fue sincronizado con la rama main del repositorio mediante comandos de Git.
+2. El código fuente desarrollado en WebStorm fue sincronizado con la rama main del repositorio mediante comandos de Git.
 
 <p align="center">
   <img src="../assets/development_environment/pagesLanding.png" width="700"/>
@@ -245,4 +245,40 @@ En esta sección se especifica la configuración y los pasos necesarios para el 
 
 <p align="center">
   <img src="../assets/development_environment/deployLanding.png" width="700"/>
+</p>
+
+## Despliegue de los Web Services
+
+1. El repositorio `triaid-platform` incluye un `Dockerfile` de dos etapas: la primera usa la imagen `mcr.microsoft.com/dotnet/sdk:10.0` para restaurar y publicar la API en modo Release, y la segunda usa `mcr.microsoft.com/dotnet/aspnet:10.0` para ejecutarla en el puerto que asigna la plataforma mediante la variable `PORT`.
+
+2. En Render se creó un Web Service con entorno Docker conectado al repositorio de GitHub, de modo que cada push a la rama configurada genera un nuevo despliegue. La API queda publicada en https://triaid-api.onrender.com, con su documentación en Scalar.
+
+<p align="center">
+  <img src="../assets/endpoints/render_backend.png" width="700"/>
+</p>
+
+3. Base de datos: se usa MySQL gestionado en Aiven, accesible por TLS. La cadena de conexión se configura en `ConnectionStrings:DefaultConnection` como variable del servicio, y el esquema y los datos iniciales (planes, especialidades y síntomas) se crean automáticamente al arrancar la API.
+
+<p align="center">
+  <img src="../assets/endpoints/db_cloud.png" width="700"/>
+</p>
+
+## Despliegue de la Web Application en Firebase Hosting
+
+1. El repositorio `SoliDevs-WebApplication_Tri-aid` incluye el archivo `firebase.json`, que publica la carpeta `dist` generada por Vite y redirige todas las rutas a `index.html` para que funcione como Single Page Application.
+
+2. El archivo `.env.production` define `VITE_TRIAGE_PLATFORM_API_URL` con la URL de los Web Services desplegados en Render, junto con las rutas de cada bounded context, de modo que el código no cambia entre entornos.
+
+3. El build y la publicación se ejecutan con `npm run build` y `firebase deploy --only hosting,database` sobre el proyecto `triaid-solidevs`. La aplicación queda disponible en https://triaid-solidevs.web.app.
+
+## Despliegue de la Web Application en AWS Amplify
+
+1. En la consola de AWS Amplify, en la región N. Virginia (us-east-1), se creó la aplicación `triaid-webapp` y se conectó al repositorio de GitHub de la Web Application, eligiendo la rama `main` como rama de producción.
+
+2. En la configuración de compilación se usó el build de Vite: comando `npm run build` y carpeta de salida `dist`.
+
+3. En Environment variables se agregaron `VITE_TRIAGE_PLATFORM_API_URL`, con la URL de los Web Services, y `node=22`. Con esto, cada release que llega a `main` se despliega automáticamente.
+
+<p align="center">
+  <img src="../assets/sprint4/amplify-release.png" width="700"/>
 </p>
