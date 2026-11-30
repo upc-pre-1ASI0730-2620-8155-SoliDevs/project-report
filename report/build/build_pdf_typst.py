@@ -92,21 +92,13 @@ RULES = '''```{=typst}
 #set page(paper: "a4", margin: (top: 2.5cm, bottom: 2.5cm, x: 2.2cm))
 #set table(stroke: 0.4pt + rgb("#bbbbbb"), inset: 4.5pt, fill: (_, row) => if row == 0 { rgb("#e8f3ec") })
 #show table: it => block(width: 100%, breakable: true, it)
-// Pandoc centers every table; a centered table cannot break across pages.
-#show align: it => if it.alignment == center and it.body.func() == table { it.body } else { it }
+// Pandoc wraps every table in a figure and a centered alignment; neither can
+// break across pages, so both are unwrapped for tables (a body may be a sequence).
+#let has-table(c) = if c.func() == table { true } else if "children" in c.fields() { c.children.any(ch => ch.func() == table) } else { false }
+#show figure: it => if it.kind == table or has-table(it.body) { it.body } else { it }
+#show align: it => if it.alignment == center and has-table(it.body) { it.body } else { it }
 ```
 '''
-
-# Image widths given in pixels are turned into fractions of the text width so
-# no picture leaves the page.
-def scale_width(m):
-    value = m.group(2)
-    if value.endswith('%'):
-        pct = float(value[:-1])
-        return f'{m.group(1)}{min(pct, 100):.0f}%'
-    px = float(value)
-    pct = min(px / 720 * 100, 100)
-    return f'{m.group(1)}{pct:.0f}%'
 
 
 def width_spec(value: str) -> str:
@@ -145,6 +137,21 @@ def fixed_path(rel: str) -> str:
     return f'/assets/_fixed/{target.name}'
 
 
+def wrap_code(m) -> str:
+    """Typst never wraps code lines: lines longer than the page are split after
+    their statement separators (the code reads the same)."""
+    out = []
+    for line in m.group(2).split('\n'):
+        while len(line) > 100:
+            cut = max(line.rfind('; ', 0, 100), line.rfind('} ', 0, 100), line.rfind(' {', 0, 100))
+            if cut < 30:
+                break
+            out.append(line[:cut + 1])
+            line = '    ' + line[cut + 1:].lstrip()
+        out.append(line)
+    return m.group(1) + '\n'.join(out) + m.group(3)
+
+
 def preprocess(text: str) -> str:
     # Page breaks written as raw HTML become Typst page breaks.
     text = re.sub(r'<div style="page-break-(?:after|before): ?always;?"></div>',
@@ -172,19 +179,6 @@ def preprocess(text: str) -> str:
         return f'{m.group(1)}{fixed_path(path)}{m.group(3)}'
     text = re.sub(r'(!\[[^\]]*\]\(|src=")([^ )"]+)([")])', md_ref, text)
     text = re.sub(r'\{width="?(\d+%?|\d+)"?\}', lambda m: width_spec(m.group(1)), text)
-    # Typst never wraps code lines: lines longer than the page are split after
-    # their statement separators (the code reads the same).
-    def wrap_code(m):
-        out = []
-        for line in m.group(2).split('\n'):
-            while len(line) > 100:
-                cut = max(line.rfind('; ', 0, 100), line.rfind('} ', 0, 100), line.rfind(' {', 0, 100))
-                if cut < 30:
-                    break
-                out.append(line[:cut + 1])
-                line = '    ' + line[cut + 1:].lstrip()
-            out.append(line)
-        return m.group(1) + '\n'.join(out) + m.group(3)
     text = re.sub(r'(^```[a-zA-Z+#]*\n)(.*?)\n(```)', wrap_code, text, flags=re.S | re.M)
     text = text.replace('🔗', 'Enlace: ')
     return text
@@ -193,12 +187,12 @@ def preprocess(text: str) -> str:
 def main():
     files = sorted(p for p in FRONT.glob('*.md') if p.name not in SKIP)
     parts = [RULES]
-    before = ROOT / 'build' / '_before.typst'
-    # include-before-body is inserted verbatim: the cover goes without the fences.
-    before.write_text(re.sub(r'^```\{=typst\}\n|\n```$', '', COVER.strip()) + '\n', encoding='utf-8')
     for p in files:
         parts.append(f'\n\n<!-- {p.name} -->\n\n' + preprocess(p.read_text(encoding='utf-8')))
     body = '\n'.join(parts)
+    # include-before-body is inserted verbatim: the cover goes without the fences.
+    before = ROOT / 'build' / '_before.typst'
+    before.write_text(re.sub(r'^```\{=typst\}\n|\n```$', '', COVER.strip()) + '\n', encoding='utf-8')
 
     with tempfile.NamedTemporaryFile('w', suffix='.md', delete=False, encoding='utf-8', dir=ROOT) as tmp:
         tmp.write(body)
@@ -225,8 +219,14 @@ def main():
         ]
         print('pandoc → typst …')
         subprocess.run(['mise', 'exec', 'typst@latest', '--'] + cmd, check=True)
+        text = typ.read_text(encoding='utf-8')
         # Pandoc lets Typst localize the outline title; the report keeps the English one.
-        typ.write_text(typ.read_text(encoding='utf-8').replace('#outline(\n  title: auto,', '#outline(\n  title: [Table of Contents],'), encoding='utf-8')
+        text = text.replace('#outline(\n  title: auto,', '#outline(\n  title: [Table of Contents],')
+        # Pandoc wraps every table in a figure and a centered alignment; neither
+        # can break across pages, so table wrappers are removed in the source.
+        text = re.sub(r'#figure\(\n  align\(center\)\[#table\(', '#table(', text)
+        text = re.sub(r'(\n  \)\]\n  , kind: table\n  \))', '\n)', text)
+        typ.write_text(text, encoding='utf-8')
         print('typst → pdf …')
         subprocess.run(['mise', 'exec', 'typst@latest', '--', 'typst', 'compile', '--root', str(ROOT), str(typ), str(staged)], check=True)
     finally:
@@ -234,6 +234,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(staged), OUT)
     print(f'OK {OUT}')
+
 
 if __name__ == '__main__':
     main()
