@@ -97,6 +97,8 @@ Las ramas utilizadas en el proyecto fueron:
 
 - **main**: contiene la versión estable del proyecto.
 - **develop**: rama principal de trabajo donde se integran los avances del equipo.
+- **release**: rama que se crea desde develop para preparar una nueva versión; al cerrarse se integra a main y la versión se marca con un tag.
+- **hotfix**: rama que se crea desde main para corregir un error urgente en producción; al cerrarse se integra a main y a develop.
 
 La rama develop fue utilizada como base para el desarrollo continuo del proyecto, permitiendo consolidar los cambios antes de integrarlos a la versión final.
 
@@ -115,6 +117,18 @@ feature/cap4-database-design
 feature/cap4-3-landing-ui  
 
 Estas ramas permitieron desarrollar cada funcionalidad y sección de manera independiente sin afectar la estabilidad del proyecto.
+
+- Release branches:
+  release/número-de-versión
+
+Ejemplos reales del proyecto:
+release/v1.0.0 y release/2.0.0 en los Web Services  
+release/v3.0.0 y release/4.0.0 en la Frontend Web Application  
+
+- Hotfix branches:
+  hotfix/número-de-versión
+
+Esta convención queda definida para corregir errores urgentes en producción; durante el proyecto no fue necesario crear ninguna rama de este tipo.
 
 ### Semantic Versioning
 
