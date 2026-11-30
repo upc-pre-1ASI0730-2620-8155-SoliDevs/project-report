@@ -244,6 +244,30 @@ Para la Frontend Web Application se aplicaron las siguientes convenciones, consi
 - Sufijos que indican el rol del archivo, por ejemplo `incident.entity.js`, `incident-store.js` e `incidents-api.js`
 - Textos de la interfaz centralizados en archivos de idioma (`es.json` y `en.json`)
 
+### C# (ASP.NET Core)
+
+Para los Web Services se aplicaron las siguientes convenciones, consistentes con las C# Coding Conventions y las Microsoft ASP.NET Core Coding Guidelines:
+
+- PascalCase para namespaces, clases, records, métodos y propiedades; camelCase para parámetros y variables locales
+- Namespaces que reflejan el bounded context y la capa, por ejemplo `TriAidPlatform.API.Iam.Interfaces.Rest`
+- Sufijos según el rol de cada clase: `Command`, `Resource`, `Assembler`, `Repository`, `CommandService`, `QueryService` y `Controller`
+- Comandos y resources como `record`, por ejemplo `CreateDeviceCommand` y `DeviceResource`
+- Métodos asíncronos de los repositorios con el sufijo `Async`, por ejemplo `FindByIdAsync`, y método `Handle` en los servicios para atender cada comando o consulta
+- Tablas y columnas de la base de datos en snake_case mediante la convención configurada en Entity Framework Core
+- Documentación de controladores y endpoints con comentarios que usan las etiquetas `<summary>`, `<param>` y `<returns>`
+
+Ejemplo:
+
+```csharp
+public record CreateDeviceCommand(
+    string? SerialNumber,
+    EDeviceType Type,
+    string Model,
+    bool Online,
+    DateTime? LastUse,
+    string? Institution);
+```
+
 ### Markdown (documentación)
 
 Para la documentación del informe se definieron las siguientes convenciones:
