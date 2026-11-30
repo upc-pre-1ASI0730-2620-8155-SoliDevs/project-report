@@ -270,3 +270,15 @@ En esta sección se especifica la configuración y los pasos necesarios para el 
 2. El archivo `.env.production` define `VITE_TRIAGE_PLATFORM_API_URL` con la URL de los Web Services desplegados en Render, junto con las rutas de cada bounded context, de modo que el código no cambia entre entornos.
 
 3. El build y la publicación se ejecutan con `npm run build` y `firebase deploy --only hosting,database` sobre el proyecto `triaid-solidevs`. La aplicación queda disponible en https://triaid-solidevs.web.app.
+
+## Despliegue de la Web Application en AWS Amplify
+
+1. En la consola de AWS Amplify, en la región N. Virginia (us-east-1), se creó la aplicación `triaid-webapp` y se conectó al repositorio de GitHub de la Web Application, eligiendo la rama `main` como rama de producción.
+
+2. En la configuración de compilación se usó el build de Vite: comando `npm run build` y carpeta de salida `dist`.
+
+3. En Environment variables se agregaron `VITE_TRIAGE_PLATFORM_API_URL`, con la URL de los Web Services, y `node=22`. Con esto, cada release que llega a `main` se despliega automáticamente.
+
+<p align="center">
+  <img src="../assets/sprint4/amplify-release.png" width="700"/>
+</p>
