@@ -143,9 +143,13 @@ Donde:
 
 Ejemplos reales del registro de versiones del informe:
 v0.1.0 (creación del repositorio)  
-v1.0.0 (Student Outcome)  
-v2.0.0 (Information Architecture)  
-v3.0.0 (sección 4.4 Web Applications UX/UI Design)  
+v1.0.0 (primer release del front-matter)  
+v2.0.0 (entrega del TB1)  
+v3.0.0 (entrega del AV2)  
+
+Ejemplos reales de los releases de los productos:
+v1.0.0 y v2.0.0 de los Web Services  
+v3.0.0 y v4.0.0 de la Frontend Web Application  
 
 Esto permite mantener un control claro sobre la evolución del proyecto.
 
