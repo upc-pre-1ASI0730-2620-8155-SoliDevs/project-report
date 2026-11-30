@@ -140,8 +140,7 @@ Pedro Yampier Hernández López, 20 años (nacido el 24 de julio de 2006), resid
 
 ---
 
-
-Esta sección contiene el proceso de evaluación de las sesiones de validación basado en heurísticas, considerando heurísticas de usabilidad, arquitectura de información e inclusive design de la experiencia propuesta en la plataforma Tri-Aid.
+Esta sección documenta la evaluación de la experiencia de usuario de Tri-Aid a partir de las cinco sesiones de validación registradas en §5.3.2 (dos con personal de triaje y tres con pacientes), observando a los usuarios reales operar el producto desplegado y contrastando sus reacciones con las heurísticas de usabilidad, los principios de arquitectura de información y las pautas de inclusive design.
 
 #### UX Heuristics & Principles Evaluation
 
@@ -151,18 +150,32 @@ Esta sección contiene el proceso de evaluación de las sesiones de validación 
 **CURSO:** Aplicaciones Web
 **SECCIÓN:** 8155
 **PROFESORES:** Angel Augusto Velasquez Nuñez
-**AUDITOR:** Equipo SoliDevs
+**AUDITOR:** Alva Ayala, Mitchell Adriano (Equipo SoliDevs)
 
-**SITE / APP A EVALUAR:**
-TriAid - Plataforma Web
+**SITE / APP A EVALUAR:** Tri-Aid — Plataforma Web (Panel de Triaje y Portal del Paciente, release 4.0.0, sobre el despliegue productivo)
+
+**CLIENTE(S):** Personal de triaje de servicios de emergencia (técnicos de enfermería y especialistas de triaje de hospitales y clínicas) y pacientes que acuden a urgencias, representados por los cinco entrevistados de §5.3.2.
 
 **TAREAS A EVALUAR:**
-El alcance de esta Auditoria incluye la revisión de la usabilidad de las siguientes tareas:
-1. Soporte de idiomas español e inglés.
-2. Identificación Valores anómalos en pacientes.
-3. Búsqueda y registro de un nuevo dispositivo (sensor IoT).
-4. Revisión y gestión del historial de alertas.
-5. Ordenamiento de botones.
+El alcance de esta auditoría incluye la revisión de la usabilidad de las siguientes tareas, ejecutadas por los entrevistados sobre el producto real:
+
+| Id | Segmento | Tarea |
+| :--- | :--- | :--- |
+| A1 | Personal | Iniciar sesión y ubicar en el panel a los pacientes pendientes de clasificar |
+| A2 | Personal | Registrar un paciente y entregarle el código de acceso al portal |
+| A3 | Personal | Abrir la ficha, registrar signos vitales y vincular los dispositivos del episodio |
+| A4 | Personal | Revisar la prioridad sugerida y confirmar la clasificación |
+| A5 | Personal | Derivar al paciente a una especialidad, cambiándola con motivo cuando corresponde |
+| A6 | Personal | Reconocer o escalar un incidente clínico desde el centro de incidentes |
+| P1 | Paciente | Iniciar sesión en el portal con DNI y código de acceso |
+| P2 | Paciente | Consultar su estado, su turno en la cola y su comprobante |
+| P3 | Paciente | Cambiar el idioma de la interfaz entre español e inglés |
+
+**TAREAS EXCLUIDAS:**
+- El pago real de una suscripción (pasarela de cobro): la validación se hizo con el plan de prueba, porque implica movimientos financieros.
+- El envío del comprobante por correo electrónico a buzones reales: se verificó el flujo con cuentas del equipo.
+- La lectura desde dispositivos médicos físicos: se evaluó la simulación de lectura, ya que el hardware no forma parte del alcance del ciclo.
+- El escaneo del código QR desde la cámara del teléfono: se verificó el resultado en la pantalla de admisión.
 
 **ESCALA DE SEVERIDAD:**
 Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
@@ -175,41 +188,84 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 | **4** | Problema muy grave: un error de gran impacto que impide al usuario continuar con el uso de la herramienta. Es imperativo que sea corregido antes del lanzamiento. |
 
 **TABLA RESUMEN:**
-| # | Problema | Escala de severidad | Heurística/Principio violada(o) |
-| :--- | :--- | :--- | :--- |
-| 1 | Seccion Devices no presenta una traduccion al idioma ingles | 2 | Usability: Consistencia y estándares |
-| 2 | Los Botones dentro de la seccion Incidents presentan desorden en sus posiciones| 2 | Usability: Prevención de errores|
-| 3 | En la seccion registro de pacientes, no valida los datos del paciente registrado para su posterior consulta | 3 | Usability: Ayudar a los usuarios a reconocer, diagnosticar y recuperarse de los errores|
-| 4 | Seccion Incidents muestra ventana de comfirmacion al recibir lecturas anomalos en pacientes rarentizado el proceso| 2 | Usability: Flexibilidad y eficiencia de uso |
-| 5 | Vista de pacientes ya tratados no muestra los datos de la primera visita | 3 | Usability: Reconocer mejor que recordar |
-|
+| # | Problema | Escala de severidad | Heurística/Principio violada(o) | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | La sección Dispositivos permanecía en español al cambiar el idioma a inglés | 2 | Usabilidad: Consistencia y estándares | Corregido en v3.9.0 |
+| 2 | El escalamiento de un incidente crítico a atención inmediata exige pasar por una ventana de confirmación | 3 | Usabilidad: Flexibilidad y eficiencia de uso | Abierto — prioridad alta |
+| 3 | El registro de pacientes no valida el formato del correo electrónico en el servidor | 2 | Usabilidad: Prevención de errores | Abierto — prioridad baja |
+| 4 | La ficha de un paciente con visitas previas no mostraba su historial | 3 | Usabilidad: Reconocer mejor que recordar | Corregido en v4.0.0 |
+| 5 | Los dispositivos deben crearse y vincularse uno por uno antes de leer los signos vitales | 3 | Arquitectura de información: Facilidad de uso y eficiencia | Abierto — prioridad alta |
+| 6 | El portal del paciente se abre con el DNI y un código de acceso que el personal ve en pantalla | 3 | Inclusive design: Privacidad y seguridad | Abierto — prioridad alta |
+| 7 | La notificación de un incidente se apoya solo en un sonido que se pierde en el ruido del servicio | 2 | Inclusive design: Múltiples formas de presentación | Abierto — prioridad baja |
+| 8 | El selector de idioma del portal pasa desapercibido para el paciente | 2 | Arquitectura de información: Visibilidad y navegación | Abierto — prioridad baja |
+| 9 | Los subtítulos del video de la Landing Page tienen poco contraste sobre la imagen | 1 | Inclusive design: Contraste en contenido audiovisual | Abierto — disponibilidad de tiempo |
 
-**PROBLEMA #1: Una sección permanece siempre en español pese a cambiar el idioma a inglés.**
+---
+
+**PROBLEMA #1: Una sección permanecía siempre en español pese a cambiar el idioma a inglés.**
 -   **Severidad:** 2
 -   **Heurística violada:** Usabilidad - Consistencia y estándares
--   **Problema:** Toda la interfaz traduce los elementos visuales al cambiar entre español e inglés, excepto una sección que se queda fija en español. Esto rompe la coherencia interna de la aplicación y genera dudas sobre el funcionamiento del selector de idioma.
+-   **Problema:** Toda la interfaz traduce los elementos visuales al cambiar entre español e inglés, excepto la sección Dispositivos, que se quedaba fija en español. Esto rompía la coherencia interna de la aplicación y generaba dudas sobre el funcionamiento del selector de idioma.
 -   **Recomendación:** Auditar esa sección para eliminar textos fijos y vincular todas sus etiquetas y mensajes a las claves del sistema de internacionalización (`i18n`).
+-   **Corrección:** Etiquetas, encabezados y mensajes de la vista de Dispositivos migrados a las claves de `i18n` (web app v3.9.0); verificado con el selector en inglés.
 
-**PROBLEMA #2: Posición inconsistente de los botones en ventanas de confirmación al mover datos.**
--   **Severidad:** 2
--   **Heurística violada:** Usabilidad - Consistencia y estándares
--   **Problema:** En el flujo donde los datos se envían a apartados específicos según su valor numérico, los botones de confirmación cambian de posición entre ventanas. Esto rompe la predictibilidad y favorece clics accidentales por costumbre.
--   **Recomendación:** Estandarizar el orden y ubicación de los botones de acción en todos los modales de confirmación mediante un componente reutilizable con reglas fijas para acciones primarias y secundarias.
-
-**PROBLEMA #3: Ausencia de restricciones y validaciones de formato en el registro de usuarios.**
--   **Severidad:** 3
--   **Heurística violada:** Usabilidad - Prevención de errores
--   **Problema:** El formulario para agregar fichas de usuarios acepta cualquier tipo de entrada sin validar formatos ni estructuras obligatorias (por ejemplo, permitir cualquier palabra sin `@` en el campo de correo electrónico). Esto impide mantener un orden confiable de los datos y facilita el ingreso de información errónea.
--   **Recomendación:** Implementar validaciones estrictas de formato y obligatoriedad tanto en el cliente como en el servidor 
-
-**PROBLEMA #4: Ventana de confirmación bloqueante en datos críticos y derivación médica de emergencia.**
+**PROBLEMA #2: Ventana de confirmación bloqueante antes de escalar un incidente crítico.**
 -   **Severidad:** 3
 -   **Heurística violada:** Usabilidad - Flexibilidad y eficiencia de uso
--   **Problema:** Ante datos de alta prioridad o lecturas médicas críticas que exigen derivación inmediata a emergencia (donde existe riesgo vital), la aplicación sigue mostrando una ventana de confirmación previa. Ese paso adicional retrasa la respuesta urgente y compromete la rapidez del flujo crítico.
--   **Recomendación:** Eliminar el modal bloqueante para lecturas o eventos críticos, disparando la alerta o derivación de emergencia de forma inmediata y ofreciendo, en todo caso, una opción posterior de corrección o reclasificación si corresponde.
+-   **Problema:** Ante lecturas críticas que exigen derivación inmediata a Trauma Shock (donde existe riesgo vital), el centro de incidentes muestra una ventana de confirmación previa al escalamiento. Ese paso adicional retrasa la respuesta urgente; el personal de triaje entrevistado completó el flujo, pero la urgencia se atiende "sin pensar" y cada clic cuenta.
+-   **Recomendación:** Escalar de forma inmediata al pulsar la acción y ofrecer, en todo caso, una opción posterior de corrección o reversa si corresponde.
 
-**PROBLEMA #5: Ficha de paciente ya atendido no carga su historial y fuerza un registro como primera vez.**
+<div align="center"><img src="../assets/sprint4/incidents-center.png" width="700"></div>
+
+**PROBLEMA #3: Ausencia de validación de formato del correo electrónico en el servidor.**
+-   **Severidad:** 2
+-   **Heurística violada:** Usabilidad - Prevención de errores
+-   **Problema:** El formulario de registro usa `type="email"`, de modo que el navegador advierte el error en el cliente; sin embargo, la API acepta un correo sin `@` si la petición se envía directamente (verificado contra el despliegue productivo). Un registro hecho desde otro cliente dejaría un dato que luego impide el envío del comprobante por correo.
+-   **Recomendación:** Validar el formato del correo (y las longitudes del DNI y el teléfono) también en el servidor, respondiendo `400` con un mensaje por campo, y mostrar ese mensaje junto al campo en el formulario.
+
+<div align="center"><img src="../assets/web_applications/cap2-registro.png" width="700"></div>
+
+**PROBLEMA #4: Ficha de paciente con visitas previas no cargaba su historial.**
 -   **Severidad:** 3
 -   **Heurística violada:** Usabilidad - Reconocer mejor que recordar
--   **Problema:** Al intentar revisar la ficha de un paciente que ya tuvo una primera visita y fue atendido, los datos previos no cargan y la interfaz se comporta como si fuera un registro inicial. Esto obliga a reconstruir o reingresar información ya existente y confunde sobre el estado real del paciente.
--   **Recomendación:** Cargar automáticamente los datos y el historial clínico previo al abrir la ficha de un paciente existente
+-   **Problema:** Al abrir la ficha de un paciente que ya tenía una primera visita, los datos previos no cargaban y la interfaz se comportaba como si fuera un registro inicial, obligando a reconstruir información ya existente.
+-   **Recomendación:** Cargar automáticamente los datos y el historial de visitas previas al abrir la ficha de un paciente existente.
+-   **Corrección:** La ficha del paciente incorporó el historial de visitas con el episodio, el nivel de prioridad, la especialidad y el estado de cada atención (web app v4.0.0).
+
+**PROBLEMA #5: Los dispositivos deben crearse y vincularse uno por uno antes de poder leer los signos vitales.**
+-   **Severidad:** 3
+-   **Heurística violada:** Arquitectura de información - Facilidad de uso y eficiencia
+-   **Problema:** Fue la tarea que más les costó a los dos entrevistados del personal de triaje: al llegar a Signos vitales el catálogo no tenía dispositivos disponibles, tuvieron que ir a la sección Dispositivos, crearlos y volver a la ficha para vincularlos de a uno ("sería un poco más fácil si se añadieran automáticamente"). En un servicio de emergencia eso son minutos que el paciente no tiene.
+-   **Recomendación:** Ofrecer los dispositivos disponibles de la institución directamente en el episodio (uno por tipo) con una acción "vincular todos", y permitir crear un dispositivo sin salir de la ficha.
+
+**PROBLEMA #6: El acceso al portal se apoya en un código que el personal ve en pantalla.**
+-   **Severidad:** 3
+-   **Heurística violada:** Inclusive design - Privacidad y seguridad
+-   **Problema:** El paciente entra al portal con su DNI y el código de acceso que el personal le entrega, pero ese código aparece en la pantalla del registro, de modo que cualquier persona que conozca el DNI y el código podría consultar el estado y el comprobante. Una paciente entrevistada lo señaló directamente: preferiría "un código de acceso personal, algo más privado".
+-   **Recomendación:** Permitir que el paciente defina su propia clave de acceso al recibir el código (o un PIN enviado a su teléfono), de modo que el código de registro sirva solo para la primera sesión.
+
+<div align="center"><img src="../assets/sprint4/portal-login.png" width="700"></div>
+
+**PROBLEMA #7: La notificación de incidentes depende de un sonido que se pierde en el ruido del servicio.**
+-   **Severidad:** 2
+-   **Heurística violada:** Inclusive design - Múltiples formas de presentación
+-   **Problema:** El aviso de una incidencia se apoya en un sonido y en el contador de la campanilla. Un especialista de triaje con años de servicio indicó que en emergencia "hay mucho ruido de ambiente" y que un sonido no basta; propuso un parpadeo del punto rojo o una barra luminosa.
+-   **Recomendación:** Reforzar la señal visual del incidente pendiente (parpadeo del indicador y resaltado en el panel) y mantener el sonido como refuerzo, de modo que la alerta se perciba con o sin audio.
+
+**PROBLEMA #8: El selector de idioma del portal pasa desapercibido.**
+-   **Severidad:** 2
+-   **Heurística violada:** Arquitectura de información - Visibilidad y navegación
+-   **Problema:** El cambio de idioma existe tanto en el panel como en el portal, pero en el portal el control queda pequeño y en una esquina; una entrevistada comentó que no lo encontró hasta que se lo indicaron.
+-   **Recomendación:** Dar al selector un tamaño y contraste mayores en el portal (por ejemplo, dentro de la cabecera con el nombre del idioma activo) y conservar el idioma elegido entre sesiones.
+
+**PROBLEMA #9: Subtítulos del video de la Landing Page con poco contraste.**
+-   **Severidad:** 1
+-   **Heurística violada:** Inclusive design - Contraste en contenido audiovisual
+-   **Problema:** Los subtítulos del video institucional se dibujan en gris claro sobre la imagen; un entrevistado señaló que en la calle no se leían bien. No impide avanzar, pero afecta a personas con baja visión o con luz directa.
+-   **Recomendación:** Usar subtítulos en blanco con contorno o fondo semitransparente, conforme al contraste mínimo WCAG 2.2 AA (4.5:1) para texto superpuesto.
+
+**OBSERVACIONES QUE NO CONSTITUYEN PROBLEMAS DE USABILIDAD:**
+- La solicitud de los pacientes de consultar el diagnóstico y las recomendaciones del médico al final de la atención, y la de que el propio hospital registre al paciente antes de que llegue a urgencias, corresponden a funcionalidades nuevas y se registraron en el Product Backlog como historias candidatas (§3.3); la preferencia por otros temas o colores de la interfaz quedó como mejora visual de baja prioridad.
+
+**RESUMEN DE LA EVALUACIÓN:**
+De los nueve problemas identificados, dos fueron corregidos dentro del ciclo (v3.9.0 y v4.0.0) y los siete restantes quedan priorizados para el siguiente release; tres de ellos (escalamiento sin confirmación, vinculación automática de dispositivos y clave propia del paciente) son de severidad alta porque afectan directamente la rapidez del triaje o la privacidad del paciente. Los cinco entrevistados completaron las tareas asignadas sin ayuda del equipo, lo que confirma que la arquitectura de información del panel y del portal es comprensible para usuarios sin capacitación previa.
