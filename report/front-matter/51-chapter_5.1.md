@@ -234,6 +234,16 @@ Para la lógica del cliente se definieron las siguientes convenciones:
 - Organización del código en módulos independientes
 - Comentarios solo cuando la lógica lo requiera
 
+### Vue
+
+Para la Frontend Web Application se aplicaron las siguientes convenciones, consistentes con la Vue Style Guide:
+
+- Componentes de un solo archivo (`.vue`) con `<script setup>` y Composition API
+- Nombres de archivos en kebab-case, por ejemplo `patient-list.vue` e `incidents-center-view.vue`
+- Organización de carpetas por bounded context y por capas: `domain`, `application`, `infrastructure` y `presentation`
+- Sufijos que indican el rol del archivo, por ejemplo `incident.entity.js`, `incident-store.js` e `incidents-api.js`
+- Textos de la interfaz centralizados en archivos de idioma (`es.json` y `en.json`)
+
 ### Markdown (documentación)
 
 Para la documentación del informe se definieron las siguientes convenciones:
