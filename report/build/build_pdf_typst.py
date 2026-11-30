@@ -89,6 +89,7 @@ COVER = '''```{=typst}
 
 # Applied right after the cover, so they override pandoc's template.
 RULES = '''```{=typst}
+#set page(paper: "a4", margin: (top: 2.5cm, bottom: 2.5cm, x: 2.2cm))
 #set table(stroke: 0.4pt + rgb("#bbbbbb"), inset: 4.5pt, fill: (_, row) => if row == 0 { rgb("#e8f3ec") })
 #show table: it => block(width: 100%, breakable: true, it)
 // Pandoc centers every table; a centered table cannot break across pages.
@@ -218,7 +219,6 @@ def main():
             '-M', 'toc-title=Table of Contents',
             '-M', 'lang=es',
             '-V', 'papersize=a4',
-            '-V', 'margin=top:2.5cm,bottom:2.5cm,x:2.2cm',
             '-V', 'mainfont=Liberation Sans',
             '-V', 'fontsize=11pt',
             '--syntax-highlighting', 'tango',
