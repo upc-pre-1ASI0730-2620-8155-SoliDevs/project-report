@@ -235,7 +235,7 @@ En esta sección se especifica la configuración y los pasos necesarios para el 
   <img src="../assets/development_environment/repoLanding.png" width="700"/>
 </p>
 
-2. El código fuente desarrollado en VS Code fue sincronizado con la rama main del repositorio mediante comandos de Git.
+2. El código fuente desarrollado en WebStorm fue sincronizado con la rama main del repositorio mediante comandos de Git.
 
 <p align="center">
   <img src="../assets/development_environment/pagesLanding.png" width="700"/>
