@@ -80,12 +80,14 @@ Herramienta de comunicación utilizada para la coordinación del equipo durante 
 
 La gestión del código fuente del proyecto se realizó mediante la plataforma GitHub, la cual fue utilizada como sistema de control de versiones para organizar y dar seguimiento a todos los cambios realizados durante el desarrollo.
 
-El proyecto cuenta con dos repositorios principales:
+El proyecto cuenta con un repositorio por cada producto de la solución, además del repositorio del informe:
 
 - Repositorio del informe (documentación): https://github.com/upc-pre-1ASI0730-2620-8155-SoliDevs/project-report
 - Repositorio de la Landing Page: https://github.com/upc-pre-1ASI0730-2620-8155-SoliDevs/landing-page
+- Repositorio de los Web Services: https://github.com/upc-pre-1ASI0730-2620-8155-SoliDevs/triaid-platform
+- Repositorio de la Frontend Web Application: https://github.com/upc-pre-1ASI0730-2620-8155-SoliDevs/SoliDevs-WebApplication_Tri-aid
 
-En el repositorio del informe se gestionaron todos los avances relacionados a la documentación del proyecto, mientras que en el repositorio de la Landing Page se desarrolló la parte visual y funcional del producto.
+En el repositorio del informe se gestionaron todos los avances relacionados a la documentación del proyecto. En el repositorio de la Landing Page se desarrolló el sitio de presentación del producto, en el de los Web Services la API REST en ASP.NET Core organizada por bounded contexts, y en el de la Frontend Web Application la aplicación en Vue que usa el personal de triaje, junto con el portal del paciente.
 
 ### GitFlow Workflow
 
