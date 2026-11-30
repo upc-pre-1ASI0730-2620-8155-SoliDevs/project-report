@@ -1246,6 +1246,17 @@ En esta sección se presentan los commits que evidencian el trabajo realizado du
 | T-34 | triaid-webapp | develop | `3f41e94` | refactor(portal): end the care timeline at the specialty handoff | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 | T-34 | triaid-webapp | develop | `6afb48c` | docs(changelog): add version 3.16.0 entry | 28/11/2026 | Huayta Fuentes, Hernan Gabriel |
 
+**Correcciones posteriores al cierre del sprint.** Durante la validación con el producto desplegado (29 y 30 de noviembre) se detectaron y corrigieron los siguientes defectos sobre la rama `develop`; se registran fuera del Sprint Backlog por haberse resuelto después de la revisión, y cada versión tiene su entrada en el changelog del repositorio correspondiente.
+
+| Repositorio | Versión | Corrección | Commits |
+| :--- | :--- | :--- | :--- |
+| triaid-platform (Web Services) | 1.16.0 | Acepta una especialidad distinta de la sugerida en la primera derivación cuando el personal envía el motivo (US32) | `d32e715` |
+| SoliDevs-WebApplication_Tri-aid | 3.17.0 | La derivación envía el motivo del cambio de especialidad | `16817e1` |
+| SoliDevs-WebApplication_Tri-aid | 3.18.0 | Portal del Paciente: la prioridad se muestra solo cuando el personal confirma la clasificación | `73f4327` |
+| SoliDevs-WebApplication_Tri-aid | 3.18.1 | Recarga automática cuando un despliegue deja obsoletos los módulos cargados | `916e45f` |
+| SoliDevs-WebApplication_Tri-aid | 3.18.2 | Portal del Paciente: horas de llegada, clasificación y derivación en la zona horaria local | `beb596b` |
+| SoliDevs-WebApplication_Tri-aid | 3.18.3 / 3.18.4 | Sección Dispositivos resaltada en el menú y servida en `/devices` | `19cdc35`, `5b34ab3` |
+
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
 Las siguientes capturas muestran el flujo completo del Sprint 4 verificado de punta a punta sobre el stack desplegado (API en Render y aplicación web en Firebase).
