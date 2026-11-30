@@ -246,3 +246,19 @@ En esta sección se especifica la configuración y los pasos necesarios para el 
 <p align="center">
   <img src="../assets/development_environment/deployLanding.png" width="700"/>
 </p>
+
+## Despliegue de los Web Services
+
+1. El repositorio `triaid-platform` incluye un `Dockerfile` de dos etapas: la primera usa la imagen `mcr.microsoft.com/dotnet/sdk:10.0` para restaurar y publicar la API en modo Release, y la segunda usa `mcr.microsoft.com/dotnet/aspnet:10.0` para ejecutarla en el puerto que asigna la plataforma mediante la variable `PORT`.
+
+2. En Render se creó un Web Service con entorno Docker conectado al repositorio de GitHub, de modo que cada push a la rama configurada genera un nuevo despliegue. La API queda publicada en https://triaid-api.onrender.com, con su documentación en Scalar.
+
+<p align="center">
+  <img src="../assets/endpoints/render_backend.png" width="700"/>
+</p>
+
+3. Base de datos: se usa MySQL gestionado en Aiven, accesible por TLS. La cadena de conexión se configura en `ConnectionStrings:DefaultConnection` como variable del servicio, y el esquema y los datos iniciales (planes, especialidades y síntomas) se crean automáticamente al arrancar la API.
+
+<p align="center">
+  <img src="../assets/endpoints/db_cloud.png" width="700"/>
+</p>
