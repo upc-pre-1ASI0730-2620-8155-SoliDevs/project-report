@@ -262,3 +262,11 @@ En esta sección se especifica la configuración y los pasos necesarios para el 
 <p align="center">
   <img src="../assets/endpoints/db_cloud.png" width="700"/>
 </p>
+
+## Despliegue de la Web Application en Firebase Hosting
+
+1. El repositorio `SoliDevs-WebApplication_Tri-aid` incluye el archivo `firebase.json`, que publica la carpeta `dist` generada por Vite y redirige todas las rutas a `index.html` para que funcione como Single Page Application.
+
+2. El archivo `.env.production` define `VITE_TRIAGE_PLATFORM_API_URL` con la URL de los Web Services desplegados en Render, junto con las rutas de cada bounded context, de modo que el código no cambia entre entornos.
+
+3. El build y la publicación se ejecutan con `npm run build` y `firebase deploy --only hosting,database` sobre el proyecto `triaid-solidevs`. La aplicación queda disponible en https://triaid-solidevs.web.app.
