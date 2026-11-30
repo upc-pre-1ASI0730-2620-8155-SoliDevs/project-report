@@ -2,6 +2,7 @@
 
 | Versión | Fecha    | Autor                           | Descripción de modificación |
 |:--------|:---------|:--------------------------------|:----------------------------|
+| 3.10.0  | 29/11/26 | Ochoa Prado, Enrique Augusto | Sección 5.1.2: repositorios de todos los productos, convenciones de ramas release y hotfix y ejemplos de Semantic Versioning corregidos. Sección 5.1.3: guías de estilo de Vue, C# y Gherkin |
 | 3.9.0   | 29/11/26 | Ochoa Prado, Enrique Augusto | Sección 5.1.4: configuración de despliegue de los Web Services en Render con MySQL en Aiven y de la Web Application en Firebase Hosting y AWS Amplify |
 | 3.8.0   | 29/11/26 | Huayta Fuentes, Hernan Gabriel / Ochoa Prado, Enrique Augusto / Castro Solorza, Nicolás Eduardo / Alva Ayala, Mitchell Adriano | Student Outcome: acciones y conclusiones del equipo para la entrega final (TB2) en ambos criterios del ABET – EAC – Student Outcome 5. |
 | 3.7.0   | 29/11/26 | Huayta Fuentes, Hernan Gabriel | Sección 4.7: diagramas de clases y diccionarios regenerados desde el código con alcance de miembros y asociaciones; historias US54 y US55 incorporadas al Product Backlog y Sprint 4 alineado a sus identificadores (velocity 59 SP). |
