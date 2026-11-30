@@ -191,14 +191,14 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 | # | Problema | Escala de severidad | Heurística/Principio violada(o) | Estado |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | La sección Dispositivos permanecía en español al cambiar el idioma a inglés | 2 | Usabilidad: Consistencia y estándares | Corregido en v3.9.0 |
-| 2 | El escalamiento de un incidente crítico a atención inmediata exige pasar por una ventana de confirmación | 3 | Usabilidad: Flexibilidad y eficiencia de uso | Abierto — prioridad alta |
-| 3 | El registro de pacientes no valida el formato del correo electrónico en el servidor | 2 | Usabilidad: Prevención de errores | Abierto — prioridad baja |
+| 2 | El escalamiento de un incidente crítico a atención inmediata exige pasar por una ventana de confirmación | 3 | Usabilidad: Flexibilidad y eficiencia de uso | Pendiente al cierre |
+| 3 | El registro de pacientes no valida el formato del correo electrónico en el servidor | 2 | Usabilidad: Prevención de errores | Pendiente al cierre |
 | 4 | La ficha de un paciente con visitas previas no mostraba su historial | 3 | Usabilidad: Reconocer mejor que recordar | Corregido en v4.0.0 |
-| 5 | Los dispositivos deben crearse y vincularse uno por uno antes de leer los signos vitales | 3 | Arquitectura de información: Facilidad de uso y eficiencia | Abierto — prioridad alta |
-| 6 | El portal del paciente se abre con el DNI y un código de acceso que el personal ve en pantalla | 3 | Inclusive design: Privacidad y seguridad | Abierto — prioridad alta |
-| 7 | La notificación de un incidente se apoya solo en un sonido que se pierde en el ruido del servicio | 2 | Inclusive design: Múltiples formas de presentación | Abierto — prioridad baja |
-| 8 | El selector de idioma del portal pasa desapercibido para el paciente | 2 | Arquitectura de información: Visibilidad y navegación | Abierto — prioridad baja |
-| 9 | Los subtítulos del video de la Landing Page tienen poco contraste sobre la imagen | 1 | Inclusive design: Contraste en contenido audiovisual | Abierto — disponibilidad de tiempo |
+| 5 | Los dispositivos deben crearse y vincularse uno por uno antes de leer los signos vitales | 3 | Arquitectura de información: Facilidad de uso y eficiencia | Pendiente al cierre |
+| 6 | El portal del paciente se abre con el DNI y un código de acceso que el personal ve en pantalla | 3 | Inclusive design: Privacidad y seguridad | Pendiente al cierre |
+| 7 | La notificación de un incidente se apoya solo en un sonido que se pierde en el ruido del servicio | 2 | Inclusive design: Múltiples formas de presentación | Pendiente al cierre |
+| 8 | El selector de idioma del portal pasa desapercibido para el paciente | 2 | Arquitectura de información: Visibilidad y navegación | Pendiente al cierre |
+| 9 | Los subtítulos del video de la Landing Page tienen poco contraste sobre la imagen | 1 | Inclusive design: Contraste en contenido audiovisual | Pendiente al cierre |
 
 ---
 
@@ -268,4 +268,4 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 - La solicitud de los pacientes de consultar el diagnóstico y las recomendaciones del médico al final de la atención, y la de que el propio hospital registre al paciente antes de que llegue a urgencias, corresponden a funcionalidades nuevas y se registraron en el Product Backlog como historias candidatas (§3.3); la preferencia por otros temas o colores de la interfaz quedó como mejora visual de baja prioridad.
 
 **RESUMEN DE LA EVALUACIÓN:**
-De los nueve problemas identificados, dos fueron corregidos dentro del ciclo (v3.9.0 y v4.0.0) y los siete restantes quedan priorizados para el siguiente release; tres de ellos (escalamiento sin confirmación, vinculación automática de dispositivos y clave propia del paciente) son de severidad alta porque afectan directamente la rapidez del triaje o la privacidad del paciente. Los cinco entrevistados completaron las tareas asignadas sin ayuda del equipo, lo que confirma que la arquitectura de información del panel y del portal es comprensible para usuarios sin capacitación previa.
+De los nueve problemas identificados, dos fueron corregidos dentro del ciclo (v3.9.0 y v4.0.0) y los siete restantes quedan registrados como trabajo futuro con su recomendación; tres de ellos (escalamiento sin confirmación, vinculación automática de dispositivos y clave propia del paciente) son de severidad alta porque afectan directamente la rapidez del triaje o la privacidad del paciente. Los cinco entrevistados completaron las tareas asignadas sin ayuda del equipo, lo que confirma que la arquitectura de información del panel y del portal es comprensible para usuarios sin capacitación previa.
