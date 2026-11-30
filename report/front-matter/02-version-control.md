@@ -2,6 +2,7 @@
 
 | Versión | Fecha    | Autor                           | Descripción de modificación |
 |:--------|:---------|:--------------------------------|:----------------------------|
+| 4.0.0    | 30/11/26 | Huayta Fuentes, Hernan Gabriel / Ochoa Prado, Enrique Augusto / Castro Solorza, Nicolás Eduardo / Alva Ayala, Mitchell Adriano | Entrega final (TB2): Sprint 4 con el Portal del Paciente, el comprobante con QR y los incidentes; validación con cinco entrevistas y evaluación según heurísticas; conclusiones y recomendaciones de cierre; videos de validación, About-the-Team y exposición. |
 | 3.14.0   | 30/11/26 | Huayta Fuentes, Hernan Gabriel | Sección 5.3.2: enlace del video consolidado de las entrevistas de validación; sección 97 y Anexo B: registro del video About-the-Team del TB2 (enlaces, captura y timing por integrante); Anexo A: enlace del video de exposición TB2. |
 | 3.13.0   | 30/11/26 | Huayta Fuentes, Hernan Gabriel | Sección 97: conclusiones y recomendaciones reescritas para el cierre del ciclo a partir del producto final y de la validación con usuarios. |
 | 3.12.0   | 30/11/26 | Alva Ayala, Mitchell Adriano | Sección 5.3.3: evaluación según heurísticas a partir de las cinco sesiones de validación (clientes, tareas evaluadas y excluidas, nueve problemas con severidad, recomendación y estado). |
