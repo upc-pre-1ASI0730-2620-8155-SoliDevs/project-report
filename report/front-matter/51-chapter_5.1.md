@@ -268,6 +268,14 @@ public record CreateDeviceCommand(
     string? Institution);
 ```
 
+### Gherkin
+
+Para los criterios de aceptación de las User Stories se aplicaron las siguientes convenciones, consistentes con las Gherkin Conventions for Readable Specifications:
+
+- Cada criterio se escribe como un escenario numerado con un título corto
+- Estructura Dado que / Cuando / Entonces para el contexto, la acción y el resultado esperado
+- Cada escenario tiene un solo Dado que, un solo Cuando y un solo Entonces, de modo que describe un único comportamiento
+
 ### Markdown (documentación)
 
 Para la documentación del informe se definieron las siguientes convenciones:
